@@ -58,36 +58,13 @@ def main():
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['window','species','year','method','published','forecast','absolute_error'])
         writer.writerows(rows)
-    page = """<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Winter and harvest test</title>
-<style>body{max-width:740px;margin:auto;font:15px/1.5 var(--font-sans,system-ui)}
-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-div{display:grid;grid-template-columns:6em 1fr 3.4em;align-items:center;font-size:14px}
-i{height:10px;background:var(--chart-1,#19796f)}span{text-align:right;font-variant-numeric:tabular-nums}
-h3{margin-bottom:4px}@media(max-width:510px){section{grid-template-columns:1fr}}</style>
-<body><strong>Northern Range · Mean absolute error in animals</strong>
-<br>Shorter bars indicate better one-year forecasts. Each panel has its own scale."""
-    for window, title in [('paired','Shared test years · 2015–2018'),('snow_only','Longer snow test · 2015–2022 for elk, through 2023 for wolves')]:
-        page += f'<h3>{title}</h3><section>'
+    for window in ('paired', 'snow_only'):
         for species in SPECIES:
             groups = {}
             for w, s, year, method, actual, prediction, error in rows:
                 if (w,s) == (window,species):
                     groups.setdefault(method, []).append(error)
-            scores = {k:mean(v) for k,v in groups.items()}
-            print(window,species,{k:round(v,2) for k,v in scores.items()})
-            page += f'<article><b>{species.title()}</b>'
-            for k, v in scores.items():
-                label = k.replace('_',' ').capitalize()
-                page += f'<div>{label}<i style="width:{100*v/max(scores.values())}%"></i><span>{v:.1f}</span></div>'
-            page += '</article>'
-        page += '</section>'
-    page += """<p>Unchanged repeats last year's count. Original uses the fitted predator–prey equations.
-Bias only corrects their average log error. Snow, harvest and both include that correction.
-Each window fits corrections separately using only pre-2015 outcomes.</p>
-<p>Four paired years give limited evidence. Snow is a single-station proxy and harvest covers a wider herd.</p></body></html>"""
-    (ROOT/'reports/drivers.html').write_text(page, encoding='utf8')
+            print(window,species,{k:round(mean(v),2) for k,v in groups.items()})
 
 
 if __name__ == '__main__':

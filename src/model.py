@@ -1,6 +1,10 @@
 """Wolf and elk dynamics and calibration, independent of data files and reports."""
 from math import exp, isfinite, log
 
+# Fixed assumptions, not fitted; see docs/METHODS.md.
+HALF_SATURATION_ELK = 5000  # elk at which the kill rate is half its maximum
+WOLVES_PER_ELK_KILLED = .02  # wolves gained per elk killed (one per 50 elk)
+
 
 def advance(state, params, steps=52):
     """Advance (elk, wolves) one year using simultaneous per-capita updates."""
@@ -13,9 +17,9 @@ def advance(state, params, steps=52):
     if not isfinite(capacity) or capacity <= 0:
         raise ValueError('Carrying capacity must be finite and positive')
     for _ in range(steps):
-        rate = kills / (e + 5000)
+        rate = kills / (e + HALF_SATURATION_ELK)
         e, w = (e * exp((growth * (1 - e/capacity) - w*rate)/steps),
-                w * exp((.02*rate*e - loss)/steps))
+                w * exp((WOLVES_PER_ELK_KILLED*rate*e - loss)/steps))
     return e, w
 
 

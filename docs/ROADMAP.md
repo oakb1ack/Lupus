@@ -6,7 +6,7 @@ Can the previous year's Northern Range wolf and elk indices plus available winte
 
 ## First experiment completed
 
-Run `python3 -m src.drivers` offline to rebuild [the comparison](../reports/drivers.html) and [year-by-year predictions](../reports/driver_predictions.csv). Run `python3 -B -m unittest` for checks. Python 3.10+ needs no third-party packages.
+Run `python3 -m src.drivers` offline to print the comparison and rebuild the [year-by-year predictions](../reports/driver_predictions.csv). Run `python3 -B -m unittest` for checks. Python 3.10+ needs no third-party packages.
 
 - [Population series](../data/northern_range.csv) from [Mech 2024, Table 2](https://doi.org/10.1002/wlb3.01358). See [baseline methods](METHODS.md). Treat published annual values as indices until raw survey methods and any smoothing are verified.
 - [Snow series](../data/winter.csv) from [NOAA Mammoth USC00489905](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00489905.dly). Run `python3 -m src.winter` to refresh and inspect changes before replacing the snapshot. [GHCN format](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt). Mean daily snow depth in mm from December through March ending in year t. Reject negative and quality-flagged values. Require 90% coverage. Winter 2006 has 85/121 days and is excluded from corrections. One station misses elevation and spatial variation.

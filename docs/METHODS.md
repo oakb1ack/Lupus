@@ -13,7 +13,7 @@ All parameters are illustrative. Fractional animals represent continuous abundan
 
 ## Historical test
 
-Open [the report](../reports/validation.html) or run `python3 -m src.validate` to regenerate it and [the forecasts](../reports/predictions.csv). No packages required.
+Run `python3 -m src.validate` to print the fitted parameters and error scores and regenerate [the forecasts](../reports/predictions.csv). No packages required.
 
 [Input data](../data/northern_range.csv) transcribed from [Mech (2024), Table 2](https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/wlb3.01358), credited to Yellowstone Center for Resources, NPS. Year labels follow the table. The missing 2023 elk entry stays blank. Treat the values as Northern Range indices. The table does not establish that elk observations are independent raw surveys or exclude smoothing using later years. Do not substitute park-wide wolf counts or whole-herd elk counts. [NPS describes detection and migration issues](https://www.nps.gov/yell/learn/nature/elk.htm).
 
@@ -23,7 +23,7 @@ Predictions start in 2015. One-year predictions use the previous published pair.
 
 Run `python3 -m unittest` for model and historical checks. Future model comparisons should use rolling forecast origins and reserve new survey years for independent confirmation. Prioritize survey dates, coverage, detectability, winter severity and harvest before fitting additional species.
 
-See the [winter and hunting comparison](../reports/drivers.html) and [data source notes](../data/README.md).
+See the [winter and hunting comparison](../reports/driver_predictions.csv) and [data source notes](../data/README.md).
 
 ## Continuous integration
 

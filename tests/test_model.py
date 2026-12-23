@@ -1,6 +1,7 @@
 import math
 import unittest
 
+from src import model
 from src.model import advance, fit
 
 PARAMS = (.18, 16000, 24, .25)
@@ -13,6 +14,16 @@ class ModelTests(unittest.TestCase):
         elk, wolves = advance((0, 50), PARAMS)
         self.assertEqual(elk, 0)
         self.assertAlmostEqual(wolves, 50 * math.exp(-.25))
+
+    def test_fixed_constants(self):
+        self.assertEqual(model.HALF_SATURATION_ELK, 5000)
+        self.assertEqual(model.WOLVES_PER_ELK_KILLED, .02)
+
+    def test_half_saturation_and_conversion(self):
+        # At 5,000 elk each wolf kills half its maximum of 24, and each kill adds 0.02 wolves.
+        elk, wolves = advance((5000, 10), (0, 16000, 24, 0), steps=1)
+        self.assertAlmostEqual(elk, 5000 * math.exp(-10 * 12 / 5000))
+        self.assertAlmostEqual(wolves, 10 * math.exp(.02 * 12))
 
     def test_bad_inputs(self):
         for state in ((-1, 0), (100, math.inf), (math.nan, 10)):
