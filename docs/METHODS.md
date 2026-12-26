@@ -5,11 +5,12 @@
 E and W are elk and wolf abundances. Time is in years. The model takes 52 steps a year, holding each population's per capita rate constant during a step.
 
 - Each wolf kills q = m E / (E + 5000) elk per year. At 5,000 elk the kill rate is half its maximum m.
-- Elk change at dE/dt = r E (1 − E/K) − q W. Growth slows as elk approach carrying capacity K.
+- Elk change at dE/dt = r E (1 − E/K) − q W − h E. Growth slows as elk approach carrying capacity K.
+- Optional elk removal h is a continuous rate per elk per year, set with `elk_removal` in `advance`. It defaults to zero. Acting alone, a rate of 0.1 removes 1 − exp(−0.1), about 9.5% of elk in a year. It is a hypothetical scenario input. Do not fit it to the harvest records, which cover a wider herd than the elk index.
 - Wolves change at dW/dt = W (0.02 q − loss). The model assumes one additional wolf per 50 elk killed. Loss is a continuous annual rate.
 - The comparison sets W to zero and keeps every other input identical.
 
-All parameters are illustrative. Fractional animals represent continuous abundance, so a rounded zero can recover. There is no migration, hunting, age structure, weather, other prey or other predator. The gap between scenarios measures the effect of wolves under these assumptions only.
+All parameters are illustrative. Fractional animals represent continuous abundance, so a rounded zero can recover. Hunting is excluded unless a removal rate is set. There is no migration, age structure, weather, other prey or other predator. The gap between scenarios measures the effect of wolves under these assumptions only.
 
 ## Historical test
 

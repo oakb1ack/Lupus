@@ -6,19 +6,22 @@ HALF_SATURATION_ELK = 5000  # elk at which the kill rate is half its maximum
 WOLVES_PER_ELK_KILLED = .02  # wolves gained per elk killed (one per 50 elk)
 
 
-def advance(state, params, steps=52):
-    """Advance (elk, wolves) one year using simultaneous per-capita updates."""
+def advance(state, params, steps=52, *, elk_removal=0):
+    """Advance (elk, wolves) one year using simultaneous per-capita updates.
+
+    elk_removal is a hypothetical continuous rate per elk per year, not fitted.
+    """
     if type(steps) is not int or steps < 1:
         raise ValueError('steps must be a positive integer')
     e, w = state
     growth, capacity, kills, loss = params
-    if not all(isfinite(x) and x >= 0 for x in (e, w, growth, kills, loss)):
+    if not all(isfinite(x) and x >= 0 for x in (e, w, growth, kills, loss, elk_removal)):
         raise ValueError('Populations and rates must be finite and nonnegative')
     if not isfinite(capacity) or capacity <= 0:
         raise ValueError('Carrying capacity must be finite and positive')
     for _ in range(steps):
         rate = kills / (e + HALF_SATURATION_ELK)
-        e, w = (e * exp((growth * (1 - e/capacity) - w*rate)/steps),
+        e, w = (e * exp((growth * (1 - e/capacity) - w*rate - elk_removal)/steps),
                 w * exp((WOLVES_PER_ELK_KILLED*rate*e - loss)/steps))
     return e, w
 
