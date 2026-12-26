@@ -5,6 +5,11 @@ from math import exp, isfinite, log
 HALF_SATURATION_ELK = 5000  # elk at which the kill rate is half its maximum
 WOLVES_PER_ELK_KILLED = .02  # wolves gained per elk killed (one per 50 elk)
 
+# Search limits for the fitted parameters, in the order fit returns them.
+PARAMETER_BOUNDS = {'growth': (0, .4), 'capacity': (5000, 30000),
+                    'kills': (0, 40), 'loss': (0, .6)}
+BOUND_TOLERANCE = 1e-6  # fraction of a parameter's range that counts as at a limit
+
 
 def advance(state, params, steps=52):
     """Advance (elk, wolves) one year using simultaneous per-capita updates."""
@@ -23,6 +28,16 @@ def advance(state, params, steps=52):
     return e, w
 
 
+def at_bounds(params):
+    """List (name, side, limit) for each fitted parameter at a search limit."""
+    found = []
+    for (name, (low, high)), value in zip(PARAMETER_BOUNDS.items(), params, strict=True):
+        for side, limit in (('lower', low), ('upper', high)):
+            if abs(value - limit) <= BOUND_TOLERANCE * (high - low):
+                found.append((name, side, limit))
+    return found
+
+
 def fit(training):
     if len(training) < 2 or any(
         len(pair) != 2 or any(x is None or not isfinite(x) or x <= 0 for x in pair)
@@ -36,7 +51,7 @@ def fit(training):
         return sum(log(a/b)**2 for x, y in pairs
                    for a, b in zip(advance(x, p), y))
 
-    bounds = [(0, .4), (5000, 30000), (0, 40), (0, .6)]
+    bounds = list(PARAMETER_BOUNDS.values())
     def search(start):
         p = start
         best = objective(p)
