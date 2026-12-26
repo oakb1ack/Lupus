@@ -12,6 +12,8 @@ E and W are elk and wolf abundances. Time is in years. The model takes 52 steps 
 
 All parameters are illustrative. Fractional animals represent continuous abundance, so a rounded zero can recover. Hunting is excluded unless a removal rate is set. There is no migration, age structure, weather, other prey or other predator. The gap between scenarios measures the effect of wolves under these assumptions only.
 
+`project` in `src/scenarios.py` repeats `advance` for a chosen number of years and returns every year, starting with the initial state. `compare` subtracts a baseline path from a scenario path year by year. Both paths are deterministic and carry no uncertainty.
+
 ## Historical test
 
 Run `python3 -m src.validate` to print the fitted parameters and error scores and regenerate [the forecasts](../reports/predictions.csv). No packages required.
