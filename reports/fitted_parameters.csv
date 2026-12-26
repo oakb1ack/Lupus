@@ -1,0 +1,5 @@
+parameter,value,unit,training_start,training_end
+growth,0.0528516,per year,1995,2014
+capacity,10311.5,elk,1995,2014
+kills,24.7715,elk per wolf per year,1995,2014
+loss,0.238574,per year,1995,2014
