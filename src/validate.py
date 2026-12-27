@@ -1,7 +1,8 @@
 """Historical evaluation of the simulator. Python 3, standard library only."""
 import csv
+import sys
 from math import sqrt
-from src.model import advance, fit
+from src.model import advance, at_bounds, fit
 from pathlib import Path
 from statistics import mean
 
@@ -50,6 +51,9 @@ def main():
     years = [y for y in sorted(data) if y <= CUTOFF]
     params = fit([data[y] for y in years])
     print('growth, capacity, kills, loss', params)
+    for name, side, limit in at_bounds(params):
+        print(f'Warning: fitted {name} is at its {side} limit of {limit}. '
+              'The data may not determine its value, or the limit may be too tight.', file=sys.stderr)
     rows = evaluate(data, params)
     methods = ['one_year', 'previous_count', 'from_2014', 'constant_2014']
     with (ROOT/'reports/predictions.csv').open('w', newline='') as f:
