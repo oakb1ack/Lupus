@@ -41,6 +41,7 @@ python3 -m src.drivers
 python3 -m src.availability
 python3 -m src.survey_calendar
 python3 -m src.recovery
+python3 -m src.recovery_seeds
 git diff --exit-code -- reports/
 ```
 
@@ -80,6 +81,10 @@ Run `python3 -m src.recovery` to reproduce the [synthetic diagnostic](../reports
 
 The four cases switch independent process and observation shocks on and off. Both use mean-one lognormal multipliers with log standard deviation 0.05. Process shocks change the population after each annual step. Observation shocks change only what the fitter sees. Separate random streams keep the underlying population identical when only observation error changes. This single seeded example is a diagnostic, not a distribution of expected errors.
 
-In the clean case, the generating parameters reproduce the trajectory exactly. The existing coordinate search estimates growth at about 0.222 instead of 0.200 despite small forecast errors. This demonstrates imperfect recovery by the current fitter. It does not establish that the moving trajectory has multiple exact solutions. With observation error alone the fitted growth reaches the upper bound of 0.4. Check bounds and repeat across seeds before interpreting coefficients.
+In the clean case, the generating parameters reproduce the trajectory exactly. The existing coordinate search estimates growth at about 0.222 instead of 0.200 despite small forecast errors. This demonstrates imperfect recovery by the current fitter. It does not establish that the moving trajectory has multiple exact solutions. With observation error alone the fitted growth reaches the upper bound of 0.4. Check bounds before interpreting coefficients.
+
+Run `python3 -m src.recovery_seeds` to repeat the four cases over 20 seeds and save the [median, quartiles and range](../reports/synthetic_recovery_seeds.csv) of each fitted parameter and forecast error. Seeds are two apart because each run uses its seed and the next one. The clean case has no shocks, so it is the same for every seed.
+
+Capacity is recovered most reliably: with shocks, the middle half of its estimates stays within 15% of the true 10,000. Growth, maximum kills and wolf loss are not recovered reliably. They usually come out too high, with even the lower quartile above the true value in all three cases with shocks. With both kinds of shock, median growth is at the upper limit of 0.4, twice the true value. In those three cases, the median elk forecast error is also larger with the fitted parameters than with the true ones. These results apply to this synthetic setup, not to the Yellowstone fit.
 
 A separate exact counterexample illustrates why intervention claims need independent evidence. At 5,000 elk and 50 wolves, growth/capacity pairs (0.2, 10,000) and (0.3, 7,500) both give a constant population with maximum kills 20 and loss 0.2. Halving initial wolves while leaving everything else unchanged produces different elk trajectories. No length of observation at that equilibrium alone identifies which response is correct.
