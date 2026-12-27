@@ -16,11 +16,11 @@ All parameters are illustrative. Fractional animals represent continuous abundan
 
 ## Historical test
 
-Run `python3 -m src.validate` to print the fitted parameters and error scores and regenerate [the forecasts](../reports/predictions.csv). No packages required.
+Run `python3 -m src.validate` to print the fitted parameters and error scores and regenerate [the forecasts](../reports/predictions.csv) and [the fitted parameters](../reports/fitted_parameters.csv). No packages required.
 
 [Input data](../data/northern_range.csv) transcribed from [Mech (2024), Table 2](https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/wlb3.01358), credited to Yellowstone Center for Resources, NPS. Year labels follow the table. The missing 2023 elk entry stays blank. Treat the values as Northern Range indices. The table does not establish that elk observations are independent raw surveys or exclude smoothing using later years. Do not substitute park-wide wolf counts or whole-herd elk counts. [NPS describes detection and migration issues](https://www.nps.gov/yell/learn/nature/elk.htm).
 
-The Python model uses the 52 steps and two fixed constants described above. Bounded coordinate search from three starting points fits the four remaining rates and capacity parameters within fixed bounds (`src/model.py`), minimizing summed squared log forecast errors over 19 one-year transitions ending in 1996–2014. These are effective coefficients, not field measurements. Several parameter combinations could explain similar changes.
+The Python model uses the 52 steps and two fixed constants described above. Bounded coordinate search from three starting points fits the four remaining rates and capacity parameters within fixed bounds (`src/model.py`), minimizing summed squared log forecast errors over 19 one-year transitions ending in 1996–2014. The saved parameters are rounded to six significant digits so the file is identical across platforms. The forecasts use the unrounded values. These are effective coefficients, not field measurements. Several parameter combinations could explain similar changes.
 
 Predictions start in 2015. One-year predictions use the previous published pair. Recursive predictions use only the 2014 pair. Each is compared with keeping its own starting counts unchanged. MAE averages absolute errors in animals. RMSE gives more weight to large errors. The short, correlated series does not support precise uncertainty estimates or causal conclusions. This retrospective test assesses prediction of published values only.
 
