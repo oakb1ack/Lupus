@@ -20,7 +20,7 @@ All parameters are illustrative. Fractional animals represent continuous abundan
 
 The published elk count fell from 16,274 in 1995 to 1,727 in 2022, a drop of 89%, with 2017 the only year that rose. Most of the fall came before 2012, and the count changed much less from year to year after that. The published wolf count rose from 21 in 1995 to 98 in 2003, reached a second high of 94 in 2007, fell to 34 by 2012, and has varied between 33 and 79 since, ending at 69 in 2023.
 
-These sentences describe the published values and do not say what caused them. The missing 2023 elk value is left as a gap. The figure is the only part of the project that needs a package. To rebuild it, run:
+These sentences describe the published values and do not say what caused them. The missing 2023 elk value is left as a gap. Figures are the only part of the project that needs a package. To rebuild this one, run:
 
 ```sh
 python3 -m pip install -r requirements-plots.txt
@@ -42,6 +42,14 @@ Predictions start in 2015. One-year predictions use the previous published pair.
 Run `python3 -m unittest` for model and historical checks. Future model comparisons should use rolling forecast origins and reserve new survey years for independent confirmation. Prioritize survey dates, coverage, detectability, winter severity and harvest before fitting additional species.
 
 See the [winter and hunting comparison](../reports/driver_predictions.csv) and [data source notes](../data/README.md).
+
+### Forecasts against published counts
+
+![Published counts, one-year forecasts and forecasts from 2014 for elk and wolves, in separate panels.](../reports/published_forecasts.png)
+
+**Caption.** Published counts (solid), one-year forecasts (dashed) and forecasts made from the 2014 counts alone (dotted), for elk (2015–2022) and wolves (2015–2023). An unchanged count was closer on average in every comparison. For one-year forecasts, the mean absolute error is 174 elk against 87 when repeating the previous count, and 13 wolves against 12. For forecasts from 2014, it is 346 elk against 248 when repeating the 2014 count, and 28 wolves against 14.
+
+With the [plotting package](#published-counts) installed, run `python3 -m src.plot_forecasts` to rebuild the figure from the committed forecasts.
 
 ### Why one-year elk forecasts are too low
 
