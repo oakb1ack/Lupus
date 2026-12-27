@@ -30,6 +30,7 @@ jobs:
       - name: Regenerate both analyses from the versioned inputs
         run: |
           python -m src.validate
+          python -m src.forecast_errors
           python -m src.drivers
           python -m src.availability
           python -m src.survey_calendar
