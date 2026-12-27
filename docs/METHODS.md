@@ -14,6 +14,19 @@ All parameters are illustrative. Fractional animals represent continuous abundan
 
 `project` in `src/scenarios.py` repeats `advance` for a chosen number of years and returns every year, starting with the initial state. `compare` subtracts a baseline path from a scenario path year by year. Both paths are deterministic and carry no uncertainty.
 
+## Published counts
+
+![Published Northern Range elk and wolf counts by year, in separate panels. Elk have no 2023 value.](../reports/published_counts.png)
+
+The published elk count fell from 16,274 in 1995 to 1,727 in 2022, a drop of 89%, with 2017 the only year that rose. Most of the fall came before 2012, and the count changed much less from year to year after that. The published wolf count rose from 21 in 1995 to 98 in 2003, reached a second high of 94 in 2007, fell to 34 by 2012, and has varied between 33 and 79 since, ending at 69 in 2023.
+
+These sentences describe the published values and do not say what caused them. The missing 2023 elk value is left as a gap. The figure is the only part of the project that needs a package. To rebuild it, run:
+
+```sh
+python3 -m pip install -r requirements-plots.txt
+python3 -m src.plot_counts
+```
+
 ## Historical test
 
 Run `python3 -m src.validate` to print the fitted parameters and error scores and regenerate [the forecasts](../reports/predictions.csv) and [the fitted parameters](../reports/fitted_parameters.csv). No packages required.
