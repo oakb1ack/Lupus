@@ -43,6 +43,32 @@ Run `python3 -m unittest` for model and historical checks. Future model comparis
 
 See the [winter and hunting comparison](../reports/driver_predictions.csv) and [data source notes](../data/README.md).
 
+### Why one-year elk forecasts are too low
+
+Run `python3 -m src.forecast_errors` after `src.validate` to rebuild the [signed errors by year](../reports/forecast_errors.csv). Errors are prediction minus published, so a negative value is an underestimate. Test errors come from the saved forecasts. Training errors use the same parameters, fitted through 2014. Nothing is refitted to the test years.
+
+| Elk forecasts | Years | Too low | Mean error | Mean error (%) | Published yearly change (%) | Forecast yearly change (%) |
+|---|---|---|---|---|---|---|
+| Training, 1996–2014 | 19 | 9 | +4 | +0.2 | −9.9 | −9.9 |
+| of which 1996–2003 | 8 | 2 | +109 | +1.0 | −8.9 | −8.0 |
+| of which 2004–2008 | 5 | 5 | −334 | −6.5 | −9.5 | −15.4 |
+| of which 2009–2012 | 4 | 0 | +246 | +8.1 | −15.2 | −8.5 |
+| of which 2013–2014 | 2 | 2 | −53 | −2.4 | −4.5 | −6.8 |
+| Test, 2015–2022 | 8 | 8 | −174 | −9.1 | −2.8 | −11.8 |
+
+The low forecasts did not start exactly at the 2014 cutoff. Elk forecasts are too low every year from 2013, although the 2013 and 2014 errors are small. An earlier run of low forecasts covers 2004–2008. Training errors average out near zero, but fitting pushes them that way, so this is not evidence that the model was unbiased. Errors in neighboring years tend to share a sign, so the eight test years are not eight independent failures.
+
+In the test years the published index fell by about 3% a year while the model kept forecasting falls of about 12%, close to the training average. Wolf forecasts are less one-sided: 6 of 9 test years are too low, with a mean error of −8 wolves.
+
+The following are hypotheses. None has been tested here, and more than one could apply.
+
+- **Predation is too strong when elk are scarce.** In the model, the risk to each elk from each wolf is highest at low elk numbers. The largest percentage error (−18% in 2021) follows the highest wolf count in the test period (79 in 2020). Eight years are too few to establish a relationship.
+- **Wolves use more of other prey.** Elk made up 87% of [detected wolf kills](../data/wolf_kills.csv) in 2000, 65% in 2014 and 58% in 2022. The model has no other prey. These detections cover the whole project area and are not kill rates.
+- **Hunting losses are built into the fitted rates.** The fit does not include hunting, so it may have counted it as predation or slow growth. The late-season harvest in the [baseline records](../data/harvest.csv) fell from 457 in 2004 to zero from 2010. These records cover a wider herd than the elk index.
+- **The elk index changed.** Migration, detection or processing could make later published values steadier. The [data audit](../data/AUDIT.md) has not established how the index was produced.
+
+Testing these needs independent evidence or new survey years. Do not choose between them by retuning the model on 2015–2022.
+
 ## Continuous integration
 
 GitHub Actions runs on pull requests and pushes to main or audit branches. Run these checks from the repository root with Python 3.14. The report check uses the committed observations and needs no network access.
@@ -50,6 +76,7 @@ GitHub Actions runs on pull requests and pushes to main or audit branches. Run t
 ```sh
 python3 -m unittest discover -v
 python3 -m src.validate
+python3 -m src.forecast_errors
 python3 -m src.drivers
 python3 -m src.availability
 python3 -m src.survey_calendar
