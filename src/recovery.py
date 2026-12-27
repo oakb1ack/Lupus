@@ -35,12 +35,12 @@ def future_mae(initial, params, targets):
     return tuple(mean(col) for col in zip(*errors))
 
 
-def experiment():
+def experiment(seed=42):
     for label, process_sd, observation_sd in (
         ('clean', 0, 0), ('process', .05, 0), ('observation', 0, .05), ('both', .05, .05)
     ):
         latent, measured = simulate((9000, 40), TRUTH, TRAIN_YEARS + TEST_YEARS,
-                                    process_sd, observation_sd)
+                                    process_sd, observation_sd, seed)
         inferred = fit(measured[:TRAIN_YEARS+1])
         # Give both forecasts the same observed starting point. Score latent abundance.
         initial = measured[TRAIN_YEARS]

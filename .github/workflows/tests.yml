@@ -34,10 +34,12 @@ jobs:
       - name: Regenerate both analyses from the versioned inputs
         run: |
           python -m src.validate
+          python -m src.forecast_errors
           python -m src.drivers
           python -m src.availability
           python -m src.survey_calendar
           python -m src.recovery
+          python -m src.recovery_seeds
           python -m src.snow_audit
           git diff --exit-code -- data/snow_comparison.csv
           git diff --exit-code -- reports/

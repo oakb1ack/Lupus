@@ -5,25 +5,69 @@
 E and W are elk and wolf abundances. Time is in years. The model takes 52 steps a year, holding each population's per capita rate constant during a step.
 
 - Each wolf kills q = m E / (E + 5000) elk per year. At 5,000 elk the kill rate is half its maximum m.
-- Elk change at dE/dt = r E (1 − E/K) − q W. Growth slows as elk approach carrying capacity K.
+- Elk change at dE/dt = r E (1 − E/K) − q W − h E. Growth slows as elk approach carrying capacity K.
+- Optional elk removal h is a continuous rate per elk per year, set with `elk_removal` in `advance`. It defaults to zero. Acting alone, a rate of 0.1 removes 1 − exp(−0.1), about 9.5% of elk in a year. It is a hypothetical scenario input. Do not fit it to the harvest records, which cover a wider herd than the elk index.
 - Wolves change at dW/dt = W (0.02 q − loss). The model assumes one additional wolf per 50 elk killed. Loss is a continuous annual rate.
 - The comparison sets W to zero and keeps every other input identical.
 
-All parameters are illustrative. Fractional animals represent continuous abundance, so a rounded zero can recover. There is no migration, hunting, age structure, weather, other prey or other predator. The gap between scenarios measures the effect of wolves under these assumptions only.
+All parameters are illustrative. Fractional animals represent continuous abundance, so a rounded zero can recover. Hunting is excluded unless a removal rate is set. There is no migration, age structure, weather, other prey or other predator. The gap between scenarios measures the effect of wolves under these assumptions only.
+
+`project` in `src/scenarios.py` repeats `advance` for a chosen number of years and returns every year, starting with the initial state. `compare` subtracts a baseline path from a scenario path year by year. Both paths are deterministic and carry no uncertainty.
+
+## Published counts
+
+![Published Northern Range elk and wolf counts by year, in separate panels. Elk have no 2023 value.](../reports/published_counts.png)
+
+The published elk count fell from 16,274 in 1995 to 1,727 in 2022, a drop of 89%, with 2017 the only year that rose. Most of the fall came before 2012, and the count changed much less from year to year after that. The published wolf count rose from 21 in 1995 to 98 in 2003, reached a second high of 94 in 2007, fell to 34 by 2012, and has varied between 33 and 79 since, ending at 69 in 2023.
+
+These sentences describe the published values and do not say what caused them. The missing 2023 elk value is left as a gap. The figure is the only part of the project that needs a package. To rebuild it, run:
+
+```sh
+python3 -m pip install -r requirements-plots.txt
+python3 -m src.plot_counts
+```
 
 ## Historical test
 
-Run `python3 -m src.validate` to print the fitted parameters and error scores and regenerate [the forecasts](../reports/predictions.csv). No packages required.
+Run `python3 -m src.validate` to print the fitted parameters and error scores and regenerate [the forecasts](../reports/predictions.csv) and [the fitted parameters](../reports/fitted_parameters.csv). No packages required.
 
 [Input data](../data/northern_range.csv) transcribed from [Mech (2024), Table 2](https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/wlb3.01358), credited to Yellowstone Center for Resources, NPS. Year labels follow the table. The missing 2023 elk entry stays blank. Treat the values as Northern Range indices. The table does not establish that elk observations are independent raw surveys or exclude smoothing using later years. Do not substitute park-wide wolf counts or whole-herd elk counts. [NPS describes detection and migration issues](https://www.nps.gov/yell/learn/nature/elk.htm).
 
-The Python model uses the 52 steps and two fixed constants described above. Bounded coordinate search from three starting points fits the four remaining rates and capacity parameters within fixed bounds (`src/model.py`), minimizing summed squared log forecast errors over 19 one-year transitions ending in 1996–2014. These are effective coefficients, not field measurements. Several parameter combinations could explain similar changes.
+The Python model uses the 52 steps and two fixed constants described above. Bounded coordinate search from three starting points fits the four remaining rates and capacity parameters within fixed bounds (`src/model.py`), minimizing summed squared log forecast errors over 19 one-year transitions ending in 1996–2014. The saved parameters are rounded to six significant digits so the file is identical across platforms. The forecasts use the unrounded values. These are effective coefficients, not field measurements. Several parameter combinations could explain similar changes.
+
+`src.validate` prints a warning when a fitted parameter is at one of its limits. That usually means the data did not determine its value, though the limit could also be too tight. The current fit gives no warning, but this alone does not show that its values are well determined.
 
 Predictions start in 2015. One-year predictions use the previous published pair. Recursive predictions use only the 2014 pair. Each is compared with keeping its own starting counts unchanged. MAE averages absolute errors in animals. RMSE gives more weight to large errors. The short, correlated series does not support precise uncertainty estimates or causal conclusions. This retrospective test assesses prediction of published values only.
 
 Run `python3 -m unittest` for model and historical checks. Future model comparisons should use rolling forecast origins and reserve new survey years for independent confirmation. Prioritize survey dates, coverage, detectability, winter severity and harvest before fitting additional species.
 
 See the [winter and hunting comparison](../reports/driver_predictions.csv) and [data source notes](../data/README.md).
+
+### Why one-year elk forecasts are too low
+
+Run `python3 -m src.forecast_errors` after `src.validate` to rebuild the [signed errors by year](../reports/forecast_errors.csv). Errors are prediction minus published, so a negative value is an underestimate. Test errors come from the saved forecasts. Training errors use the same parameters, fitted through 2014. Nothing is refitted to the test years.
+
+| Elk forecasts | Years | Too low | Mean error | Mean error (%) | Published yearly change (%) | Forecast yearly change (%) |
+|---|---|---|---|---|---|---|
+| Training, 1996–2014 | 19 | 9 | +4 | +0.2 | −9.9 | −9.9 |
+| of which 1996–2003 | 8 | 2 | +109 | +1.0 | −8.9 | −8.0 |
+| of which 2004–2008 | 5 | 5 | −334 | −6.5 | −9.5 | −15.4 |
+| of which 2009–2012 | 4 | 0 | +246 | +8.1 | −15.2 | −8.5 |
+| of which 2013–2014 | 2 | 2 | −53 | −2.4 | −4.5 | −6.8 |
+| Test, 2015–2022 | 8 | 8 | −174 | −9.1 | −2.8 | −11.8 |
+
+The low forecasts did not start exactly at the 2014 cutoff. Elk forecasts are too low every year from 2013, although the 2013 and 2014 errors are small. An earlier run of low forecasts covers 2004–2008. Training errors average out near zero, but fitting pushes them that way, so this is not evidence that the model was unbiased. Errors in neighboring years tend to share a sign, so the eight test years are not eight independent failures.
+
+In the test years the published index fell by about 3% a year while the model kept forecasting falls of about 12%, close to the training average. Wolf forecasts are less one-sided: 6 of 9 test years are too low, with a mean error of −8 wolves.
+
+The following are hypotheses. None has been tested here, and more than one could apply.
+
+- **Predation is too strong when elk are scarce.** In the model, the risk to each elk from each wolf is highest at low elk numbers. The largest percentage error (−18% in 2021) follows the highest wolf count in the test period (79 in 2020). Eight years are too few to establish a relationship.
+- **Wolves use more of other prey.** Elk made up 87% of [detected wolf kills](../data/wolf_kills.csv) in 2000, 65% in 2014 and 58% in 2022. The model has no other prey. These detections cover the whole project area and are not kill rates.
+- **Hunting losses are built into the fitted rates.** The fit does not include hunting, so it may have counted it as predation or slow growth. The late-season harvest in the [baseline records](../data/harvest.csv) fell from 457 in 2004 to zero from 2010. These records cover a wider herd than the elk index.
+- **The elk index changed.** Migration, detection or processing could make later published values steadier. The [data audit](../data/AUDIT.md) has not established how the index was produced.
+
+Testing these needs independent evidence or new survey years. Do not choose between them by retuning the model on 2015–2022.
 
 ## Continuous integration
 
@@ -32,10 +76,12 @@ GitHub Actions runs on pull requests and pushes to main or audit branches. Run t
 ```sh
 python3 -m unittest discover -v
 python3 -m src.validate
+python3 -m src.forecast_errors
 python3 -m src.drivers
 python3 -m src.availability
 python3 -m src.survey_calendar
 python3 -m src.recovery
+python3 -m src.recovery_seeds
 git diff --exit-code -- reports/
 ```
 
@@ -75,6 +121,10 @@ Run `python3 -m src.recovery` to reproduce the [synthetic diagnostic](../reports
 
 The four cases switch independent process and observation shocks on and off. Both use mean-one lognormal multipliers with log standard deviation 0.05. Process shocks change the population after each annual step. Observation shocks change only what the fitter sees. Separate random streams keep the underlying population identical when only observation error changes. This single seeded example is a diagnostic, not a distribution of expected errors.
 
-In the clean case, the generating parameters reproduce the trajectory exactly. The existing coordinate search estimates growth at about 0.222 instead of 0.200 despite small forecast errors. This demonstrates imperfect recovery by the current fitter. It does not establish that the moving trajectory has multiple exact solutions. With observation error alone the fitted growth reaches the upper bound of 0.4. Check bounds and repeat across seeds before interpreting coefficients.
+In the clean case, the generating parameters reproduce the trajectory exactly. The existing coordinate search estimates growth at about 0.222 instead of 0.200 despite small forecast errors. This demonstrates imperfect recovery by the current fitter. It does not establish that the moving trajectory has multiple exact solutions. With observation error alone the fitted growth reaches the upper bound of 0.4. Check bounds before interpreting coefficients.
+
+Run `python3 -m src.recovery_seeds` to repeat the four cases over 20 seeds and save the [median, quartiles and range](../reports/synthetic_recovery_seeds.csv) of each fitted parameter and forecast error. Seeds are two apart because each run uses its seed and the next one. The clean case has no shocks, so it is the same for every seed.
+
+Capacity is recovered most reliably: with shocks, the middle half of its estimates stays within 15% of the true 10,000. Growth, maximum kills and wolf loss are not recovered reliably. They usually come out too high, with even the lower quartile above the true value in all three cases with shocks. With both kinds of shock, median growth is at the upper limit of 0.4, twice the true value. In those three cases, the median elk forecast error is also larger with the fitted parameters than with the true ones. These results apply to this synthetic setup, not to the Yellowstone fit.
 
 A separate exact counterexample illustrates why intervention claims need independent evidence. At 5,000 elk and 50 wolves, growth/capacity pairs (0.2, 10,000) and (0.3, 7,500) both give a constant population with maximum kills 20 and loss 0.2. Halving initial wolves while leaving everything else unchanged produces different elk trajectories. No length of observation at that equilibrium alone identifies which response is correct.

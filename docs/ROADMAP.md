@@ -1,4 +1,4 @@
-# Lupus | Yellowstone research plan
+# Loba | Yellowstone research plan
 
 ## First prediction test
 

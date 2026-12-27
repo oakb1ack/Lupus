@@ -39,6 +39,35 @@ class ModelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fit(series)
 
+    def test_zero_removal_changes_nothing(self):
+        for state in ((8000, 50), (16000, 0), (0, 50)):
+            self.assertEqual(advance(state, PARAMS, elk_removal=0), advance(state, PARAMS))
+
+    def test_removal_lowers_elk_without_wolves(self):
+        unhunted, _ = advance((8000, 0), PARAMS)
+        hunted, wolves = advance((8000, 0), PARAMS, elk_removal=.1)
+        self.assertLess(hunted, unhunted)
+        self.assertEqual(wolves, 0)
+
+    def test_removal_is_a_yearly_per_capita_rate(self):
+        # With no growth or wolves, only removal acts, whatever the herd or step size.
+        for elk in (100, 8000):
+            for steps in (1, 52):
+                result, _ = advance((elk, 0), (0, 16000, 24, .25), steps, elk_removal=.1)
+                self.assertAlmostEqual(result, elk * math.exp(-.1))
+
+    def test_removal_affects_wolves_only_through_elk(self):
+        # Updates are simultaneous, so one step changes elk but not yet wolves.
+        for steps, compare in ((1, self.assertEqual), (52, self.assertLess)):
+            _, hunted = advance((8000, 50), PARAMS, steps, elk_removal=.1)
+            _, unhunted = advance((8000, 50), PARAMS, steps)
+            compare(hunted, unhunted)
+
+    def test_bad_removal(self):
+        for removal in (-.1, math.nan, math.inf, -math.inf):
+            with self.subTest(removal=removal), self.assertRaises(ValueError):
+                advance((8000, 50), PARAMS, elk_removal=removal)
+
     def test_convergence_and_positivity(self):
         coarse = fine = (8000, 50)
         for _ in range(30):
