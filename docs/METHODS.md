@@ -5,19 +5,24 @@
 E and W are elk and wolf abundances. Time is in years. The model takes 52 steps a year, holding each population's per capita rate constant during a step.
 
 - Each wolf kills q = m E / (E + 5000) elk per year. At 5,000 elk the kill rate is half its maximum m.
-- Elk change at dE/dt = r E (1 − E/K) − q W. Growth slows as elk approach carrying capacity K.
+- Elk change at dE/dt = r E (1 − E/K) − q W − h E. Growth slows as elk approach carrying capacity K.
+- Optional elk removal h is a continuous rate per elk per year, set with `elk_removal` in `advance`. It defaults to zero. Acting alone, a rate of 0.1 removes 1 − exp(−0.1), about 9.5% of elk in a year. It is a hypothetical scenario input. Do not fit it to the harvest records, which cover a wider herd than the elk index.
 - Wolves change at dW/dt = W (0.02 q − loss). The model assumes one additional wolf per 50 elk killed. Loss is a continuous annual rate.
 - The comparison sets W to zero and keeps every other input identical.
 
-All parameters are illustrative. Fractional animals represent continuous abundance, so a rounded zero can recover. There is no migration, hunting, age structure, weather, other prey or other predator. The gap between scenarios measures the effect of wolves under these assumptions only.
+All parameters are illustrative. Fractional animals represent continuous abundance, so a rounded zero can recover. Hunting is excluded unless a removal rate is set. There is no migration, age structure, weather, other prey or other predator. The gap between scenarios measures the effect of wolves under these assumptions only.
+
+`project` in `src/scenarios.py` repeats `advance` for a chosen number of years and returns every year, starting with the initial state. `compare` subtracts a baseline path from a scenario path year by year. Both paths are deterministic and carry no uncertainty.
 
 ## Historical test
 
-Run `python3 -m src.validate` to print the fitted parameters and error scores and regenerate [the forecasts](../reports/predictions.csv). No packages required.
+Run `python3 -m src.validate` to print the fitted parameters and error scores and regenerate [the forecasts](../reports/predictions.csv) and [the fitted parameters](../reports/fitted_parameters.csv). No packages required.
 
 [Input data](../data/northern_range.csv) transcribed from [Mech (2024), Table 2](https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/wlb3.01358), credited to Yellowstone Center for Resources, NPS. Year labels follow the table. The missing 2023 elk entry stays blank. Treat the values as Northern Range indices. The table does not establish that elk observations are independent raw surveys or exclude smoothing using later years. Do not substitute park-wide wolf counts or whole-herd elk counts. [NPS describes detection and migration issues](https://www.nps.gov/yell/learn/nature/elk.htm).
 
-The Python model uses the 52 steps and two fixed constants described above. Bounded coordinate search from three starting points fits the four remaining rates and capacity parameters within fixed bounds (`src/model.py`), minimizing summed squared log forecast errors over 19 one-year transitions ending in 1996–2014. These are effective coefficients, not field measurements. Several parameter combinations could explain similar changes.
+The Python model uses the 52 steps and two fixed constants described above. Bounded coordinate search from three starting points fits the four remaining rates and capacity parameters within fixed bounds (`src/model.py`), minimizing summed squared log forecast errors over 19 one-year transitions ending in 1996–2014. The saved parameters are rounded to six significant digits so the file is identical across platforms. The forecasts use the unrounded values. These are effective coefficients, not field measurements. Several parameter combinations could explain similar changes.
+
+`src.validate` prints a warning when a fitted parameter is at one of its limits. That usually means the data did not determine its value, though the limit could also be too tight. The current fit gives no warning, but this alone does not show that its values are well determined.
 
 Predictions start in 2015. One-year predictions use the previous published pair. Recursive predictions use only the 2014 pair. Each is compared with keeping its own starting counts unchanged. MAE averages absolute errors in animals. RMSE gives more weight to large errors. The short, correlated series does not support precise uncertainty estimates or causal conclusions. This retrospective test assesses prediction of published values only.
 
