@@ -4,51 +4,51 @@ This is an outline. The bullets say what each section will cover and will be rep
 
 ## Question
 
-> In a predator–prey model fitted to published counts of wolves (*Canis lupus*) and elk (*Cervus canadensis*) in Yellowstone National Park’s Northern Range, how do simulated populations change with fewer or no wolves, or with added elk removal, and how much do those results depend on uncertain parameters?
+> In a predator–prey model fitted to published counts of wolves (*Canis lupus*) and elk (*Cervus canadensis*) in Yellowstone National Park’s Northern Range, how do simulated populations change with fewer or no wolves, or with added elk removal, and how sensitive are those differences to changes in the model inputs?
 
-- Introduce the Northern Range, the return of wolves and the disagreement over why elk declined, with sources ([#67](https://github.com/oakb1ack/Lupus/issues/67)).
-- Explain that the scenarios are the main focus and the forecast test is a check on the model. The scenarios describe the model and do not show what wolves caused in Yellowstone.
+- Locate the Northern Range and distinguish it from the wider elk herd area; give sourced dates for wolf reintroduction and summarize the competing explanations for the elk decline (wolves, hunting and climate) ([#67](https://github.com/oakb1ack/Lupus/issues/67)).
+- End the context with the research question. Explain that the forecast test checks the model and that the scenarios vary specified inputs while holding the others fixed; neither estimates wolves’ causal effect in Yellowstone.
 
 ## Data
 
-- Describe the published elk and wolf counts for 1995–2023, their source and the missing 2023 elk value ([#58](https://github.com/oakb1ack/Lupus/issues/58)).
-- Explain why they are treated as indices: the survey methods, any smoothing and the release dates are not confirmed.
+- Identify the source and attribution for the annual Northern Range series, its years and population definitions, and the blank 2023 elk value; show the values as published rather than filling the gap ([#58](https://github.com/oakb1ack/Lupus/issues/58)).
+- Explain why the values are treated as indices rather than verified abundance: survey coverage and methods, possible smoothing, and the dates observations became public are not confirmed, so independence and real-time availability cannot be assumed.
 
 ## Model
 
-- Give the two equations, define each symbol with its unit, and separate the four fitted parameters from the two fixed constants ([#58](https://github.com/oakb1ack/Lupus/issues/58)).
-- Explain how the model was fitted to 1995–2014, and compare the fitted values with published estimates ([#42](https://github.com/oakb1ack/Lupus/issues/42)).
+- Present the elk and wolf equations; define each state, rate and unit; explain logistic elk growth, saturating kills, wolf gains and losses, and the 52 within-year updates. Mark the four estimated parameters separately from the fixed 5,000-elk half-saturation and 0.02 wolf-per-elk conversion constants ([#58](https://github.com/oakb1ack/Lupus/issues/58)).
+- Make calibration reproducible: state the 1995–2014 training interval, 19 one-year transitions, summed squared log-error objective, bounded coordinate search and multiple starts; then compare fitted values with sourced biological estimates, including unit conversions and parameters without a good published match ([#42](https://github.com/oakb1ack/Lupus/issues/42)).
 
 ## Validation
 
-- Report forecast errors for 2015–2022 (elk) and 2015–2023 (wolves) beside those from an unchanged count, which was closer on average in every comparison. Include the run of elk forecasts that were too low ([#59](https://github.com/oakb1ack/Lupus/issues/59)).
-- Show how well the fitting method recovers known parameters from synthetic data, and say what this means for trusting the scenarios.
+- Define the retrospective forecast test clearly: fit through 2014, then score elk forecasts for 2015–2022 and wolf forecasts for 2015–2023 without refitting to those years. Compare each model method with the matching unchanged-count baseline using MAE, RMSE and signed errors; identify the consecutive elk underestimates and state that the simple baseline is closer on average ([#59](https://github.com/oakb1ack/Lupus/issues/59)).
+- Report synthetic parameter-recovery results alongside forecast error, including which parameters the fitter does and does not recover reliably. Explain that recovery diagnoses the calibration procedure and identifiability in these synthetic cases; it does not validate the ecological model or establish real-world parameter values.
 
 ## Scenarios
 
-- Define the baseline and the two single-change scenarios, wolf numbers and elk removal, then report each difference from the baseline. The starting year, levels and length are still to be agreed ([#49](https://github.com/oakb1ack/Lupus/issues/49)).
-- Say whether the direction of each result holds when the parameters change ([#54](https://github.com/oakb1ack/Lupus/issues/54)). Call this a sensitivity range, not a confidence interval.
+- State the approved baseline’s start year, initial elk and wolf counts, fitted parameters and projection length; define the two one-factor scenarios (reduced or zero wolves, and added elk removal) with their exact levels and duration. Report absolute paths and scenario-minus-baseline changes for both species at the agreed time points, with all other settings held constant ([#49](https://github.com/oakb1ack/Lupus/issues/49)).
+- Show sensitivity by changing each fitted parameter and each fixed constant by ±20%, comparing every scenario with a baseline using the same changed values. Rank which inputs alter the direction or size of conclusions; call the tested span a sensitivity range, not a confidence interval ([#54](https://github.com/oakb1ack/Lupus/issues/54)).
 
 ## Limitations
 
-- Cover the unconfirmed survey methods, the weak forecast results, and parameters that the data may not determine ([#60](https://github.com/oakb1ack/Lupus/issues/60)).
-- List what the model leaves out: migration, age structure, weather, other prey and other predators. Note that the fitted baseline may already include some past hunting.
+- Separate data limits (uncertain survey methods and release dates), predictive limits (the model loses to an unchanged-count baseline), and parameter limits (multiple fits may behave differently); explain how each limits interpretation of the scenarios ([#60](https://github.com/oakb1ack/Lupus/issues/60)).
+- Describe omitted processes—migration, age structure, weather, other prey and predators—and clarify that the fitted rates may absorb past hunting. Connect these assumptions to the model’s purpose and avoid implying that a scenario reproduces the full Yellowstone system.
 
 ## Conclusion
 
-- Answer the question in one paragraph, for this model only, with the size and direction of each scenario result and how far it can be trusted ([#60](https://github.com/oakb1ack/Lupus/issues/60)).
-- Name the two or three most useful next steps.
+- Answer the question with the direction and magnitude of each scenario contrast, whether those conclusions persist across the sensitivity runs, and the main validation and data limits. Tie every numerical claim to a committed report file and frame all conclusions as conditional on this model ([#60](https://github.com/oakb1ack/Lupus/issues/60)).
+- Prioritize two or three next steps that address the largest limitations (for example, verify survey timing and coverage, improve parameter evidence, or test predictions against later independent counts) rather than proposing more model complexity by default.
 
 ## References
 
-- List every data source and outside claim in one format, with each link opened and checked ([#61](https://github.com/oakb1ack/Lupus/issues/61)). Start with Mech (2024), Table 2, the source of the counts.
-- Credit NPS, Montana FWP and NOAA where their data are used.
+- Use one citation style for every dataset and source behind an outside factual claim; begin with Mech (2024), Table 2, for the population series, and check each DOI or link against the claim it supports ([#61](https://github.com/oakb1ack/Lupus/issues/61)).
+- Credit NPS, Montana FWP and NOAA for the specific data they supplied; ensure each in-text citation has a reference and remove uncited references.
 
 ## Figures and tables
 
 Ready means the source file is in the repository. The tables still need to be laid out for the report. File names for missing items come from their issues, except those marked with an asterisk, which are suggestions.
 
-| Item | Section | File | Status |
+| Item | Section | Backing or planned file | Status |
 |---|---|---|---|
 | Figure 1. Published counts | Data | [`reports/published_counts.png`](../reports/published_counts.png) | Ready |
 | Table 1. Fitted parameters | Model | [`reports/fitted_parameters.csv`](../reports/fitted_parameters.csv) | Ready |
