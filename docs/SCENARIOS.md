@@ -26,22 +26,36 @@ Each run changes one input and is compared with the same baseline.
 | B. Added elk removal | Removal rate `h`, every year | 0 | 0.02 and 0.04 per year |
 
 - **A** is a one-time change. Afterwards wolves follow the model equation, so 30 can rise or fall and 0 stays at 0.
-- **B** acting alone would remove about 2.0% or 3.9% of elk a year. Both rates stay below fitted growth (0.053), even when growth is cut by 20% in the sensitivity test. At or above the growth rate, elk would decline towards zero even without wolves.
+- **B** acting alone would remove about 2.0% or 3.9% of elk a year. Both rates are below fitted growth (0.053), but the counts only loosely determine growth. If growth were at or below the removal rate, elk would decline towards zero even without wolves. The wider sensitivity test includes such cases.
 
 ## Outputs
 
 - **Main result:** elk in year 20, as scenario minus baseline, in animals and as a percentage of the baseline.
 - **Also report:** both species every year, their differences at years 5, 10 and 20, and the lowest elk number with its year.
-- **Sensitivity:** change each parameter and constant by ±20%, one at a time, and rerun the baseline too. A direction holds only if the main result keeps its sign in every run. Report the range of sizes as well.
+- **Sensitivity:** run both tests below, rerunning the baseline with the same changed values. A direction holds only if the main result keeps its sign in every run. Report the range of sizes for each test separately.
 
 Report every level, including small or unexpected effects. Describe values below one animal as "below one", not as extinction.
+
+### Sensitivity tests
+
+1. **One at a time:** change each fitted parameter and fixed constant by ±20%.
+2. **Wider growth and capacity:** use the four pairs below, keeping the other values fixed. Each raises the total training error by less than 1%, so the fit barely separates them from the fitted pair ([#73](https://github.com/oakb1ack/Lupus/issues/73)).
+
+| Growth (per year) | Capacity (elk) | Why |
+|---|---|---|
+| 0 | 10,311.5 (fitted) | Lowest growth |
+| 0.105 | 10,311.5 (fitted) | Highest growth within 1% |
+| 0.01 | 5,000 | Lowest capacity searched, with its best growth |
+| 0.025 | 30,000 | Highest capacity searched, with its best growth |
+
+Zero growth is an extreme case, not a realistic herd. It raises the squared elk error by 23%, but wolves supply most of the total error. These pairs are test cases, not a confidence interval.
 
 ## What stays the same, and the evidence
 
 | Assumption | Evidence and limits |
 |---|---|
 | Starting counts | [Mech (2024), Table 2](https://doi.org/10.1002/wlb3.01358). The wolf value matches an NPS pack total. The elk value has no matching survey in the [audit](../data/AUDIT.md), and both await review. |
-| Fitted parameters | Fitted to 1995–2014 counts only. [Synthetic tests](METHODS.md#synthetic-parameter-recovery) recover capacity best and the other three unreliably. |
+| Fitted parameters | Fitted to 1995–2014 counts only. [Synthetic tests](METHODS.md#synthetic-parameter-recovery) recover capacity best and the other three unreliably. In the Yellowstone fit, growth and capacity are both loosely determined. |
 | Fixed constants | Illustrative. No source is recorded yet ([#42](https://github.com/oakb1ack/Lupus/issues/42)). |
 | Wolf levels | Chosen as half and none, not taken from a management plan. |
 | Removal levels | Hypothetical, not estimated from harvest records. The fitted rates may already include some past hunting, so B means removal added to whatever they contain. |
