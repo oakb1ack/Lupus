@@ -14,13 +14,70 @@ All parameters are illustrative. Fractional animals represent continuous abundan
 
 `project` in `src/scenarios.py` repeats `advance` for a chosen number of years and returns every year, starting with the initial state. `compare` subtracts a baseline path from a scenario path year by year. Both paths are deterministic and carry no uncertainty.
 
+## Worked example
+
+### What the four parameters do
+
+- **Growth** (r, per year) is how fast the elk herd would grow with plenty of room and no wolves. At 0.18, a small herd grows by about 20% a year, because exp(0.18) ≈ 1.197.
+- **Capacity** (K, elk) is the herd size at which growth stops. Growth slows as the herd approaches it, and a herd above it shrinks even without wolves.
+- **Maximum kills** (m, elk per wolf per year) is the most elk one wolf would kill in a year if elk were unlimited. Actual kills are lower: half the maximum at 5,000 elk and two-thirds at 10,000.
+- **Wolf loss** (loss, per year) is how fast wolves would decline with no elk to eat. At 0.25, about 22% are lost in a year, because exp(−0.25) ≈ 0.779.
+
+### One weekly step by hand
+
+Start with E = 10,000 elk and W = 50 wolves. Use growth 0.18, capacity 16,000, maximum kills 24 and loss 0.25. These are illustrative values, not the [fitted parameters](../reports/fitted_parameters.csv).
+
+The model works with yearly rates per animal, then applies 1/52 of each rate for one step. Both rates use the populations at the start of the step.
+
+1. **Kills per wolf.** q = 24 × 10,000 / (10,000 + 5,000) = 16 elk per year.
+2. **Elk growth.** 0.18 × (1 − 10,000/16,000) = 0.18 × 0.375 = 0.0675 per year.
+3. **Elk killed by wolves.** 16 × 50 = 800 elk per year. Per elk, that is 800 / 10,000 = 0.08 per year.
+4. **Net elk rate.** 0.0675 − 0.08 = −0.0125 per year. Wolves remove slightly more elk than growth adds.
+5. **Net wolf rate.** 0.02 × 16 − 0.25 = 0.32 − 0.25 = 0.07 per year. Wolves gain more from kills than they lose.
+6. **Elk after one step.** 10,000 × exp(−0.0125/52) = 10,000 × 0.9997596 = 9,997.60 elk.
+7. **Wolves after one step.** 50 × exp(0.07/52) = 50 × 1.0013471 = 50.07 wolves.
+
+In one week the model loses about 2.4 elk and gains about 0.07 wolves. Fractions are expected because the model treats abundance as continuous.
+
+### Check against Python
+
+`advance` returns a whole year, so its result cannot be compared with one weekly step. Setting `steps=1` does not help, because that takes the whole year in a single step. Instead, this code calculates the weekly step from the equations, then repeats it 52 times to compare with `advance`. Run it with `python3` from the repository root.
+
+```python
+from math import exp
+from src.model import advance
+
+def weekly_step(elk, wolves):
+    kills_per_wolf = 24 * elk / (elk + 5000)
+    elk_rate = 0.18 * (1 - elk / 16000) - kills_per_wolf * wolves / elk
+    wolf_rate = 0.02 * kills_per_wolf - 0.25
+    return elk * exp(elk_rate / 52), wolves * exp(wolf_rate / 52)
+
+state = (10000, 50)
+for week in range(1, 53):
+    state = weekly_step(*state)
+    if week in (1, 52):
+        print(f'Week {week}: {state[0]:,.2f} elk, {state[1]:.2f} wolves')
+
+elk, wolves = advance((10000, 50), (0.18, 16000, 24, 0.25), steps=52)
+print(f'advance: {elk:,.2f} elk, {wolves:.2f} wolves')
+```
+
+```text
+Week 1: 9,997.60 elk, 50.07 wolves
+Week 52: 9,852.05 elk, 53.59 wolves
+advance: 9,852.05 elk, 53.59 wolves
+```
+
+Week 1 matches the hand calculation, and week 52 matches `advance`. The yearly elk loss of about 148 is more than 52 times the first week's 2.4, because the rates are recalculated every week as wolves increase and elk decline. `tests/test_worked_example.py` runs this code and checks the numbers.
+
 ## Published counts
 
 ![Published Northern Range elk and wolf counts by year, in separate panels. Elk have no 2023 value.](../reports/published_counts.png)
 
 The published elk count fell from 16,274 in 1995 to 1,727 in 2022, a drop of 89%, with 2017 the only year that rose. Most of the fall came before 2012, and the count changed much less from year to year after that. The published wolf count rose from 21 in 1995 to 98 in 2003, reached a second high of 94 in 2007, fell to 34 by 2012, and has varied between 33 and 79 since, ending at 69 in 2023.
 
-These sentences describe the published values and do not say what caused them. The missing 2023 elk value is left as a gap. The figure is the only part of the project that needs a package. To rebuild it, run:
+These sentences describe the published values and do not say what caused them. The missing 2023 elk value is left as a gap. Figures are the only part of the project that needs a package. To rebuild this one, run:
 
 ```sh
 python3 -m pip install -r requirements-plots.txt
@@ -42,6 +99,14 @@ Predictions start in 2015. One-year predictions use the previous published pair.
 Run `python3 -m unittest` for model and historical checks. Future model comparisons should use rolling forecast origins and reserve new survey years for independent confirmation. Prioritize survey dates, coverage, detectability, winter severity and harvest before fitting additional species.
 
 See the [winter and hunting comparison](../reports/driver_predictions.csv) and [data source notes](../data/README.md).
+
+### Forecasts against published counts
+
+![Published counts, one-year forecasts and forecasts from 2014 for elk and wolves, in separate panels.](../reports/published_forecasts.png)
+
+**Caption.** Published counts (solid), one-year forecasts (dashed) and forecasts made from the 2014 counts alone (dotted), for elk (2015–2022) and wolves (2015–2023). An unchanged count was closer on average in every comparison. For one-year forecasts, the mean absolute error is 174 elk against 87 when repeating the previous count, and 13 wolves against 12. For forecasts from 2014, it is 346 elk against 248 when repeating the 2014 count, and 28 wolves against 14.
+
+With the [plotting package](#published-counts) installed, run `python3 -m src.plot_forecasts` to rebuild the figure from the committed forecasts.
 
 ### Why one-year elk forecasts are too low
 
