@@ -147,7 +147,10 @@ python3 -m src.availability
 python3 -m src.survey_calendar
 python3 -m src.recovery
 python3 -m src.recovery_seeds
+python3 -m src.snow_audit
+git diff --exit-code -- data/snow_comparison.csv
 git diff --exit-code -- reports/
+test -z "$(git ls-files --others --exclude-standard reports/)"
 ```
 
 Review changes to generated reports alongside the inputs or code that caused them. The audit tests preserve known disagreements between sources. Update the corresponding evidence when a discrepancy is resolved.
