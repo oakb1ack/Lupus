@@ -12,12 +12,16 @@ PUBLISHED = dict(label='Published count', color=INK, linestyle='-', marker='o', 
 LINE = dict(linewidth=2, markersize=6, markeredgecolor='white', markeredgewidth=.8)
 
 
-def panels(years):
-    """Return a figure with one lettered panel per species, sharing the year axis."""
+def blank(height):
+    """Return an empty figure of the shared width."""
     # Imported here so the rest of the project runs without matplotlib.
     from matplotlib.figure import Figure
+    return Figure(figsize=(WIDTH, height), dpi=DPI, facecolor='white', layout='constrained')
 
-    figure = Figure(figsize=(WIDTH, 6), dpi=DPI, facecolor='white', layout='constrained')
+
+def panels(years):
+    """Return a figure with one lettered panel per species, sharing the year axis."""
+    figure = blank(6)
     axes = figure.subplots(2, 1, sharex=True)
     for letter, ax, species in zip('AB', axes, SPECIES):
         ax.set_title(f'{letter}  {species.capitalize()}', loc='left', color=INK, fontsize=12,

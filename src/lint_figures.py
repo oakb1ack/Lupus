@@ -36,6 +36,11 @@ def contrast(first, second):
     return (light+.05) / (dark+.05)
 
 
+def panel_axes(figure):
+    """Return the axes that show data, leaving out color bars."""
+    return [ax for ax in figure.axes if ax.get_label() != '<colorbar>']
+
+
 def visible_texts(figure):
     """Return the nonempty text that is drawn, leaving out ticks beyond the axis limits."""
     from matplotlib.text import Text
@@ -93,9 +98,13 @@ def check_figure(figure):
         if first.padded(-1).overlaps(second.padded(-1)):
             yield 'text-overlap', f'"{a.get_text()}" overlaps "{b.get_text()}"'
 
-    for number, ax in enumerate(figure.axes):
+    axes = panel_axes(figure)
+    for ax in figure.axes:
+        if ax not in axes and not (ax.get_xlabel().strip() or ax.get_ylabel().strip()):
+            yield 'axis-label', 'a color bar has no label'
+    for number, ax in enumerate(axes):
         letter = chr(ord('A')+number)
-        if len(figure.axes) > 1 and ax.get_title('left').split()[:1] != [letter]:
+        if len(axes) > 1 and ax.get_title('left').split()[:1] != [letter]:
             yield 'panel-letter', f'start the left title of panel {number+1} with "{letter}"'
         for name, shared in (('x', ax.get_shared_x_axes()), ('y', ax.get_shared_y_axes())):
             if not any(getattr(other, f'get_{name}label')().strip()
@@ -191,7 +200,8 @@ def lint():
         module = importlib.import_module(f'src.{source.stem}')
         figure, name = module.build(), module.FIGURE.name
         known.add(name)
-        letters = 'ABCDEFGHIJ'[:len(figure.axes)] if len(figure.axes) > 1 else ''
+        count = len(panel_axes(figure))
+        letters = 'ABCDEFGHIJ'[:count] if count > 1 else ''
         problems = [*check_figure(figure), *check_file(module.FIGURE, figure),
                     *check_captions(name, pages, letters)]
         for label, style in series_styles(figure).items():

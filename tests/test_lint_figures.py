@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from src import lint_figures as lf
-from src.figures import panels, write
+from src.figures import blank, panels, write
 from src.validate import ROOT
 
 HAS_MATPLOTLIB = importlib.util.find_spec('matplotlib') is not None
@@ -103,6 +103,16 @@ class FigureTests(unittest.TestCase):
                 self.setUp()
                 self.top.plot(YEARS, [3, 2, 1], color='blue', linewidth=2, **style)
                 self.assertEqual(self.rules(), set())
+
+    def test_color_bar_needs_a_label_but_no_panel_letter(self):
+        figure = blank(4)
+        ax = figure.subplots()
+        ax.spines[['top', 'right']].set_visible(False)
+        ax.set(xlabel='Year', ylabel='Rate')
+        bar = figure.colorbar(ax.pcolormesh([[1, 2], [3, 4]]))
+        self.assertEqual([rule for rule, _ in lf.check_figure(figure)], ['axis-label'])
+        bar.set_label('Error')
+        self.assertEqual(list(lf.check_figure(figure)), [])
 
     def test_saved_file_must_match_the_figure(self):
         with tempfile.TemporaryDirectory() as folder:

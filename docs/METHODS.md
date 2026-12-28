@@ -130,6 +130,20 @@ The Python model uses the 52 steps and two fixed constants described above. Boun
 
 Predictions start in 2015. One-year predictions use the previous published pair. Recursive predictions use only the 2014 pair. Each is compared with keeping its own starting counts unchanged. MAE averages absolute errors in animals. RMSE gives more weight to large errors. The short, correlated series does not support precise uncertainty estimates or causal conclusions. This retrospective test assesses prediction of published values only.
 
+### How growth and capacity trade off
+
+![Heatmap of training error for growth from 0 to 0.4 and capacity from 5,000 to 30,000 elk. A pale band of low error runs across every capacity.](../reports/fit_surface.png)
+
+**Caption.** Increase in the total training error, 1995–2014, compared with the fitted parameters. The circle marks the fitted growth and capacity. The dashed line shows the best growth value for each capacity. Maximum kills and wolf loss stay at their fitted values.
+
+There is one lowest point, but it lies in a long, flat valley rather than a clear dip. Total error stays within 1% of the minimum for some growth value at every capacity tested, and at the fitted capacity for any growth from 0 to 0.105 a year.
+
+This is only one slice of the problem. Letting maximum kills and wolf loss change too could only make the valley wider.
+
+The valley is so flat partly because wolves supply 96% of the total error, and growth and capacity barely affect one-year wolf forecasts. Elk errors are more informative. Setting growth to zero raises the squared elk error by 23%, although the total rises by less than 1%. So the elk counts do favor some growth, but the fit gives that evidence little weight. Treat the fitted growth and capacity as loosely determined.
+
+With the [plotting package](#published-counts) installed, run `python3 -m src.plot_fit_surface` to rebuild the figure.
+
 Run `python3 -m unittest` for model and historical checks. Future model comparisons should use rolling forecast origins and reserve new survey years for independent confirmation. Prioritize survey dates, coverage, detectability, winter severity and harvest before fitting additional species.
 
 See the [winter and hunting comparison](../reports/driver_predictions.csv) and [data source notes](../data/README.md).
@@ -186,7 +200,7 @@ git diff --exit-code -- data/snow_comparison.csv
 git diff --exit-code -- reports/
 test -z "$(git ls-files --others --exclude-standard reports/)"
 python3 -m pip install -r requirements-plots.txt
-python3 -m unittest tests.test_lint_figures tests.test_plot_counts tests.test_plot_forecasts
+python3 -m unittest tests.test_lint_figures tests.test_plot_counts tests.test_plot_fit_surface tests.test_plot_forecasts
 python3 -m src.lint_figures
 ```
 
