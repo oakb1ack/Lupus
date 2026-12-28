@@ -91,13 +91,6 @@ class FigureTests(unittest.TestCase):
                 self.assertEqual(list(line.get_xdata()), years)
                 self.assertTrue(same(line.get_ydata(), values))
                 self.assertLess(max(v for v in values if not math.isnan(v)), ax.get_ylim()[1])
-        # The legend must not cover the title or any elk value.
-        figure.draw_without_rendering()
-        legend = figure.axes[0].get_legend().get_window_extent()
-        self.assertFalse(legend.overlaps(figure._suptitle.get_window_extent()))
-        for line in figure.axes[0].get_lines():
-            points = figure.axes[0].transData.transform(line.get_xydata())
-            self.assertFalse(any(legend.contains(x, y) for x, y in points))
         labels = [t.get_text() for t in figure.axes[0].get_legend().get_texts()]
         self.assertEqual(labels, [s['label'] for s in pf.STYLES.values()])
 

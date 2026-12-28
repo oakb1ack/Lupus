@@ -2,15 +2,14 @@
 import csv
 from math import isnan, nan
 
-from src.figures import BLUE, INK, MUTED, ORANGE, panels, shade_gap, write
+from src.figures import BLUE, INK, LINE, MUTED, ORANGE, PUBLISHED, panels, shade_gap, write
 from src.validate import CUTOFF, ROOT, SPECIES
 
 PREDICTIONS = ROOT/'reports/predictions.csv'
 FIGURE = ROOT/'reports/published_forecasts.png'
 # Line style and marker differ as well as color, so the lines work in black and white.
 STYLES = {
-    'published': dict(label='Published count', color=INK, linestyle='-', marker='o',
-                      zorder=3),
+    'published': PUBLISHED,
     'one_year': dict(label='One-year forecast', color=BLUE, linestyle='--', marker='s'),
     'from_2014': dict(label=f'Forecast from {CUTOFF}', color=ORANGE, linestyle=':', marker='^'),
 }
@@ -35,14 +34,11 @@ def lines(rows, species):
 
 def draw(rows):
     years, _ = lines(rows, SPECIES[0])
-    figure = panels('Forecasts against published counts',
-                    'Parameters fitted to 1995–2014. Published counts: Mech (2024), Table 2. '
-                    'Each panel has its own scale.', years)
+    figure = panels(years)
     for ax, species in zip(figure.axes, SPECIES):
         _, values = lines(rows, species)
         for name, style in STYLES.items():
-            ax.plot(years, values[name], linewidth=2, markersize=6, markeredgecolor='white',
-                    markeredgewidth=.8, **style)
+            ax.plot(years, values[name], **LINE, **style)
         ax.set_ylim(0, 1.12*max(n for line in values.values() for n in line if not isnan(n)))
         for year, count in zip(years, values['published']):
             if isnan(count):
@@ -53,6 +49,11 @@ def draw(rows):
     # Forecasts stay well above zero in the elk panel, which leaves room for the legend.
     figure.axes[0].legend(loc='lower left', frameon=False, labelcolor=INK, handlelength=3.5)
     return figure
+
+
+def build():
+    """Return the figure from the committed forecasts, for src.lint_figures."""
+    return draw(read_predictions())
 
 
 def save(rows, path):

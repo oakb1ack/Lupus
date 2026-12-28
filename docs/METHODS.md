@@ -75,6 +75,8 @@ Week 1 matches the hand calculation, and week 52 matches `advance`. The yearly e
 
 ![Published Northern Range elk and wolf counts by year, in separate panels. Elk have no 2023 value.](../reports/published_counts.png)
 
+**Caption.** Published Northern Range counts of (A) elk, 1995–2022, and (B) wolves, 1995–2023. Shading marks the missing 2023 elk value. Each panel has its own scale. Source: Mech (2024), Table 2.
+
 The published elk count fell from 16,274 in 1995 to 1,727 in 2022, a drop of 89%, with 2017 the only year that rose. Most of the fall came before 2012, and the count changed much less from year to year after that. The published wolf count rose from 21 in 1995 to 98 in 2003, reached a second high of 94 in 2007, fell to 34 by 2012, and has varied between 33 and 79 since, ending at 69 in 2023.
 
 These sentences describe the published values and do not say what caused them. The missing 2023 elk value is left as a gap. Figures are the only part of the project that needs a package. To rebuild this one, run:
@@ -83,6 +85,38 @@ These sentences describe the published values and do not say what caused them. T
 python3 -m pip install -r requirements-plots.txt
 python3 -m src.plot_counts
 ```
+
+### Figure checks
+
+All report figures share one format, set in `src/figures.py`. With the plotting package installed, run `python3 -m src.lint_figures` to list any problems.
+
+| Rule | What each figure needs | Basis |
+|---|---|---|
+| `size` | 7.5 inches wide, at most 8.75 high | PLOS maximum |
+| `resolution` | 300 dots per inch | PLOS |
+| `title-in-image` | Title and source in the caption, not the image | PLOS, Cambridge |
+| `text-size` | Text from 8 to 12 points | PLOS |
+| `font` | One font, DejaVu Sans | Project choice |
+| `line-width` | Lines at least 1 point wide | Cambridge |
+| `contrast` | Contrast with white of 3 for lines and 4.5 for text | WCAG |
+| `color-only` | Lines in a panel that differ by style or marker, not only color | Cambridge advice on color blindness, made stricter |
+| `background` | Plain white background | Cambridge |
+| `panel-letter` | A, B and so on at the start of each panel title | Both papers below |
+| `axis-label` | A label for every axis; panels may share one | Both papers below |
+| `frame` | No top or right border | Project choice |
+| `count-axis` | Axes labelled "Number of" start at zero | Project choice |
+| `series-style` | The same data drawn the same way in every figure | Project choice |
+| `legend-cover`, `text-overlap`, `text-cut-off` | Nothing hidden or cut off | Readability |
+| `caption` | Alt text and a caption that describes each panel letter | PLOS |
+| `file` | A saved image with the right size, drawn by a `src/plot_*.py` module | Reproducibility |
+
+The limits come from the [PLOS figure rules](https://journals.plos.org/plosone/s/figures), the [Cambridge artwork guide](https://cambridge.org/core/services/authors/journals-artwork-guide) and WCAG contrast rules for [graphics](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html) and [text](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html). Journals differ, so check the target journal before submitting. PLOS also requires TIFF or EPS files and Arial, Times or Symbol. We keep PNG files for the web and DejaVu Sans because it comes with matplotlib and looks the same on every computer.
+
+We also compared the format with figures in two published studies of Yellowstone-area elk: [Tallian et al. (2017)](https://qanr.usu.edu/wild/labs/macnulty-lab/files/tallian-et-al-2017-functional-ecology.pdf#page=5), Figs. 2 and 3, and a [2014 study of elk and wolf colonization](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0102330), Figs. 1 and 4. Both use lettered panels, labelled axes and no overall title in the image. Both also show 95% intervals around fitted lines. Our forecasts have no intervals yet, and this check does not look for them.
+
+The checks cover lines and text. They do not check the contrast of bars, shaded bands or scatter points, whether the saved image matches the latest data, or whether a figure is the right one for its point. Look at each figure before committing it.
+
+To add a figure, create `src/plot_<name>.py` with `FIGURE`, the PNG path, and `build()`, which returns the figure. The check finds it automatically.
 
 ## Historical test
 
@@ -104,7 +138,7 @@ See the [winter and hunting comparison](../reports/driver_predictions.csv) and [
 
 ![Published counts, one-year forecasts and forecasts from 2014 for elk and wolves, in separate panels.](../reports/published_forecasts.png)
 
-**Caption.** Published counts (solid), one-year forecasts (dashed) and forecasts made from the 2014 counts alone (dotted), for elk (2015–2022) and wolves (2015–2023). An unchanged count was closer on average in every comparison. For one-year forecasts, the mean absolute error is 174 elk against 87 when repeating the previous count, and 13 wolves against 12. For forecasts from 2014, it is 346 elk against 248 when repeating the 2014 count, and 28 wolves against 14.
+**Caption.** Published counts (solid), one-year forecasts (dashed) and forecasts made from the 2014 counts alone (dotted), for (A) elk, 2015–2022, and (B) wolves, 2015–2023. Shading marks the missing 2023 elk value. Each panel has its own scale. Parameters were fitted to 1995–2014. Published counts: Mech (2024), Table 2. An unchanged count was closer on average in every comparison. For one-year forecasts, the mean absolute error is 174 elk against 87 when repeating the previous count, and 13 wolves against 12. For forecasts from 2014, it is 346 elk against 248 when repeating the 2014 count, and 28 wolves against 14.
 
 With the [plotting package](#published-counts) installed, run `python3 -m src.plot_forecasts` to rebuild the figure from the committed forecasts.
 
@@ -151,6 +185,9 @@ python3 -m src.snow_audit
 git diff --exit-code -- data/snow_comparison.csv
 git diff --exit-code -- reports/
 test -z "$(git ls-files --others --exclude-standard reports/)"
+python3 -m pip install -r requirements-plots.txt
+python3 -m unittest tests.test_lint_figures tests.test_plot_counts tests.test_plot_forecasts
+python3 -m src.lint_figures
 ```
 
 Review changes to generated reports alongside the inputs or code that caused them. The audit tests preserve known disagreements between sources. Update the corresponding evidence when a discrepancy is resolved.
