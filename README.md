@@ -1,5 +1,6 @@
 # LOBA
 
+<!-- writing: allow long-sentence -->
 In a predator–prey model fitted to published counts of wolves (*Canis lupus*) and elk (*Cervus canadensis*) in Yellowstone National Park’s Northern Range, how do simulated populations change with fewer or no wolves, or with added elk removal, and how sensitive are those differences to changes in the model inputs?
 
 The model is exploratory and the population data are under review.

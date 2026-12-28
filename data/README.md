@@ -8,13 +8,13 @@ These files are staged separately from fitted model inputs. Blanks indicate excl
 
 Dryad indexed [wolf harvest](https://doi.org/10.5061/dryad.x3ffbg7tc) version 300077 and [elk survival](https://doi.org/10.5061/dryad.573n5tbcs) version 247066. File downloads were denied. No estimates were inferred from metadata.
 
-### Wolf demography · issue #3
+## Wolf demography · issue #3
 
 [Annual age composition](wolf_demography.csv) records Northern Range year-end estimates from [Yellowstone Wolf Project reports](https://www.nps.gov/yell/learn/science-publications-reports.htm) with direct PDF pages. The short [dated series](wolves.csv) provides an overlap check. Group sizes follow each table's row order, including loners where listed. A question mark preserves the unknown Cottonwood group in 2009. The 40 reported wolves are the sum of known rows. The 2014 summary reports 17 surviving northern pups but the regional adult total is unresolved. No subtraction from a different early-winter series was used.
 
 The 2008 table gives 56 wolves against the index of 57. Group composition and territorial assignment can change across years. These data describe surviving pups at year-end, without a consistent denominator for births, deaths or dispersal. They cannot provide pup survival probabilities or harvest mortality rates by themselves.
 
-### Elk telemetry and recruitment · issue #4
+## Elk telemetry and recruitment · issue #4
 
 [Collared cow elk](elk_telemetry.csv) are monitored individuals. Counts of deaths by cause describe recorded events. Zero means none reported in that category. In 2023 the report describes cows in YNP (pp. 12–13), three beacon failures and a subsequent live resighting. In 2024 the northern herd gained 19 new collars in December and one beacon failed. In 2025 collar deployment was postponed. Denominators change with monitoring. Do not estimate survival by dividing deaths by starting collars.
 
@@ -22,7 +22,7 @@ The [2019 helicopter survey, p.1](https://bloximages.chicago2.vip.townnews.com/h
 
 [Dryad methods](https://doi.org/10.5061/dryad.573n5tbcs) describe June–May exposure in 2000–09 and 2011–16. Follow-up can end with death, collar failure or disappearance. Two analysis formats cover the same elk. The [Zenodo companion](https://doi.org/10.5281/zenodo.8180553) supplies analysis scripts. Individual exposure and censoring records are still needed for survival estimation.
 
-### Candidate drivers · issue #6
+## Candidate drivers · issue #6
 
 1. [Wolf kill composition](wolf_kills.csv) provides a direct diet check. These project-wide detections include uncertain attributions and other prey in the denominator. Scavenging is excluded. Survey effort and time spent searching differ. They cannot establish kills per wolf per year. Test whether bison availability improves held-out elk predictions once matching summer bison counts, wolf exposure and regional winter kills are available.
 2. [Cougar estimates](https://www.nps.gov/yell/learn/upload/2025-YELL-Wolf-Cougar-Elk-Project-Annual-Report-508.pdf#page=2) combine camera detections and telemetry. The 34–46 range for 2021–24 represents multiple years in the northern study area. Do not repeat a midpoint as four observations.
@@ -30,7 +30,7 @@ The [2019 helicopter survey, p.1](https://bloximages.chicago2.vip.townnews.com/h
 
 These records remain outside calibration. See the [seasonal comparison notes](PREY.md) before joining records.
 
-### Harvest seasons · issue #2
+## Harvest seasons · issue #2
 
 [Early records](early_harvest.csv) use the ending year of a two-year season. [Lemke Table 1](https://arc.lib.montana.edu/ojs/index.php/IJS/article/download/3031/2674#page=4) reports fall and winter removals, including some illegal or wounded animals. [Table 32](https://defenders.org/sites/default/files/publications/wolves_and_people_in_yellowstone.pdf#page=56) supplies late harvest alone after 1997. Blank totals are unknown. Its 2003–04 entry of 702 differs from 457 labelled 2004 in the [baseline](harvest.csv). Resolve whether late seasons use licence years or winter endings before joining.
 
@@ -38,7 +38,7 @@ These records remain outside calibration. See the [seasonal comparison notes](PR
 
 Migrating herd members can cross the park boundary during hunting seasons. District harvest therefore cannot be assigned directly to the park population. Retain these data for review until exact annual district records, survey timing and geographic coverage are reconciled.
 
-### Winter coverage sensitivity · issue #5
+## Winter coverage sensitivity · issue #5
 
 Run `python3 -m src.snow_audit` to rebuild [snow coverage and paired differences](snow_comparison.csv) from NOAA. [Station metadata](https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt) places [Mammoth](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00489905.dly) at 1,890.7 m, [Tower Falls](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00489025.dly) at 1,912.6 m and [Gardiner](https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00243378.dly) at 1,607.8 m. These elevations do not establish historical station continuity.
 

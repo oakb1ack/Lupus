@@ -75,7 +75,7 @@ Week 1 matches the hand calculation, and week 52 matches `advance`. The yearly e
 
 ![Published Northern Range elk and wolf counts by year, in separate panels. Elk have no 2023 value.](../reports/published_counts.png)
 
-The published elk count fell from 16,274 in 1995 to 1,727 in 2022, a drop of 89%, with 2017 the only year that rose. Most of the fall came before 2012, and the count changed much less from year to year after that. The published wolf count rose from 21 in 1995 to 98 in 2003, reached a second high of 94 in 2007, fell to 34 by 2012, and has varied between 33 and 79 since, ending at 69 in 2023.
+The published elk count fell from 16,274 in 1995 to 1,727 in 2022, a drop of 89%, with 2017 the only year that rose. Most of the fall came before 2012, and the count changed much less from year to year after that. The published wolf count rose from 21 in 1995 to 98 in 2003, then reached a second high of 94 in 2007. It fell to 34 by 2012 and has varied between 33 and 79 since, ending at 69 in 2023.
 
 These sentences describe the published values and do not say what caused them. The missing 2023 elk value is left as a gap. Figures are the only part of the project that needs a package. To rebuild this one, run:
 
@@ -154,6 +154,23 @@ test -z "$(git ls-files --others --exclude-standard reports/)"
 ```
 
 Review changes to generated reports alongside the inputs or code that caused them. The audit tests preserve known disagreements between sources. Update the corresponding evidence when a discrepancy is resolved.
+
+### Writing checks
+
+The unit tests also check every Markdown file for writing that is hard to read. To list any problems with their line numbers, run `python3 -m src.lint_writing`. Add file names to check only those files.
+
+| Rule | What it flags |
+|---|---|
+| `long-sentence` | A sentence over 35 words |
+| `long-paragraph` | A paragraph or list item over 110 words |
+| `plain-words` | Wordy or filler phrases, with a shorter replacement |
+| `repeated-word` | The same word twice in a row |
+| `vague-link` | Link text such as "here" that does not say where it goes |
+| `image-text` | An image without alt text |
+| `heading-skip` | A heading that jumps a level |
+| `heading-repeat` | Two headings with the same text in one file |
+
+Code blocks and inline code are ignored. The limits catch the worst cases, so passing does not prove that a page reads well. To keep a deliberate exception, such as a quotation, put `<!-- writing: allow long-sentence -->` on the line above it.
 
 ### Training data availability
 

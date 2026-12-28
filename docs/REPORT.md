@@ -4,6 +4,7 @@ This is an outline. The bullets say what each section will cover and will be rep
 
 ## Question
 
+<!-- writing: allow long-sentence -->
 > In a predator–prey model fitted to published counts of wolves (*Canis lupus*) and elk (*Cervus canadensis*) in Yellowstone National Park’s Northern Range, how do simulated populations change with fewer or no wolves, or with added elk removal, and how sensitive are those differences to changes in the model inputs?
 
 - Locate the Northern Range and distinguish it from the wider elk herd area; give sourced dates for wolf reintroduction and summarize the competing explanations for the elk decline (wolves, hunting and climate) ([#67](https://github.com/oakb1ack/Lupus/issues/67)).
@@ -17,7 +18,7 @@ This is an outline. The bullets say what each section will cover and will be rep
 ## Model
 
 - Present the elk and wolf equations; define each state, rate and unit; explain logistic elk growth, saturating kills, wolf gains and losses, and the 52 within-year updates. Mark the four estimated parameters separately from the fixed 5,000-elk half-saturation and 0.02 wolf-per-elk conversion constants ([#58](https://github.com/oakb1ack/Lupus/issues/58)).
-- Make calibration reproducible: state the 1995–2014 training interval, 19 one-year transitions, summed squared log-error objective, bounded coordinate search and multiple starts; then compare fitted values with sourced biological estimates, including unit conversions and parameters without a good published match ([#42](https://github.com/oakb1ack/Lupus/issues/42)).
+- Make calibration reproducible: state the 1995–2014 training interval, 19 one-year transitions, summed squared log-error objective, bounded coordinate search and multiple starts. Then compare fitted values with sourced biological estimates, including unit conversions and parameters without a good published match ([#42](https://github.com/oakb1ack/Lupus/issues/42)).
 
 ## Validation
 
@@ -37,11 +38,11 @@ This is an outline. The bullets say what each section will cover and will be rep
 ## Conclusion
 
 - Answer the question with the direction and magnitude of each scenario contrast, whether those conclusions persist across the sensitivity runs, and the main validation and data limits. Tie every numerical claim to a committed report file and frame all conclusions as conditional on this model ([#60](https://github.com/oakb1ack/Lupus/issues/60)).
-- Prioritize two or three next steps that address the largest limitations (for example, verify survey timing and coverage, improve parameter evidence, or test predictions against later independent counts) rather than proposing more model complexity by default.
+- Prioritize two or three next steps that address the largest limitations, rather than proposing more model complexity by default. For example, verify survey timing and coverage, improve parameter evidence, or test predictions against later independent counts.
 
 ## References
 
-- Use one citation style for every dataset and source behind an outside factual claim; begin with Mech (2024), Table 2, for the population series, and check each DOI or link against the claim it supports ([#61](https://github.com/oakb1ack/Lupus/issues/61)).
+- Use one citation style for every dataset and source behind an outside factual claim. Begin with Mech (2024), Table 2, for the population series, and check each DOI or link against the claim it supports ([#61](https://github.com/oakb1ack/Lupus/issues/61)).
 - Credit NPS, Montana FWP and NOAA for the specific data they supplied; ensure each in-text citation has a reference and remove uncited references.
 
 ## Figures and tables
