@@ -1,6 +1,6 @@
 # Final report
 
-This is an outline. The bullets say what each section will cover and will be replaced by the finished text.
+This report is in progress. The Data and Model sections are written. The remaining bullets say what is still to come and will be replaced by the finished text.
 
 ## Question
 
@@ -11,13 +11,102 @@ This is an outline. The bullets say what each section will cover and will be rep
 
 ## Data
 
-- Identify the source and attribution for the annual Northern Range series, its years and population definitions, and the blank 2023 elk value; show the values as published rather than filling the gap ([#58](https://github.com/oakb1ack/Lupus/issues/58)).
-- Explain why the values are treated as indices rather than verified abundance: survey coverage and methods, possible smoothing, and the dates observations became public are not confirmed, so independence and real-time availability cannot be assumed.
+The model uses one published elk count and one published wolf count per year for Yellowstone’s Northern Range. Both come from Table 2 of [Mech (2024)](https://doi.org/10.1002/wlb3.01358), which credits the Yellowstone Center for Resources, National Park Service. The series covers 1995 to 2023, 29 years. We copied the values without adjusting them and kept the table’s year labels. Our copy is [`data/northern_range.csv`](../data/northern_range.csv).
+
+| Year | Elk | Wolves |
+|---|---|---|
+| 1995 | 16,274 | 21 |
+| 2014 | 2,179 | 42 |
+| 2023 | blank | 69 |
+
+![Published Northern Range elk and wolf counts by year, in separate panels. Elk have no 2023 value.](../reports/published_counts.png)
+
+**Figure 1.** Published Northern Range elk and wolf counts, 1995 to 2023. The [methods page](METHODS.md#published-counts) describes the trends.
+
+The table gives no elk value for 2023. We left it blank instead of estimating it, so elk results stop in 2022 while wolf results continue to 2023.
+
+We treat these numbers as indices, meaning that they track the size of each population but may not be exact totals. Three things are not confirmed:
+
+- **How the elk values were produced.** The source does not say whether they are separate raw surveys or were smoothed or filled in using other years. If they were, neighboring years are not independent.
+- **What each survey covered.** The source does not document the survey areas or dates behind the elk values, or whether they were corrected for missed animals. They are not counts of the whole northern herd, which also uses land outside the park.
+- **When each value became public.** The table was published in 2024, so we cannot assume that a forecaster had these exact values in earlier years.
+
+The [data audit](../data/AUDIT.md) records what has been checked against other sources.
 
 ## Model
 
-- Present the elk and wolf equations; define each state, rate and unit; explain logistic elk growth, saturating kills, wolf gains and losses, and the 52 within-year updates. Mark the four estimated parameters separately from the fixed 5,000-elk half-saturation and 0.02 wolf-per-elk conversion constants ([#58](https://github.com/oakb1ack/Lupus/issues/58)).
-- Make calibration reproducible: state the 1995–2014 training interval, 19 one-year transitions, summed squared log-error objective, bounded coordinate search and multiple starts; then compare fitted values with sourced biological estimates, including unit conversions and parameters without a good published match ([#42](https://github.com/oakb1ack/Lupus/issues/42)).
+### Equations
+
+The model follows two numbers, elk $E$ and wolves $W$. Elk grow toward a limit and are killed by wolves. Wolves increase when they kill elk and decline otherwise.
+
+First, the number of elk each wolf kills per year depends on how many elk there are:
+
+$$q = \frac{m E}{E + 5000}$$
+
+With few elk, kills rise almost in step with elk numbers. With many elk, kills level off near the maximum $m$. At 5,000 elk they are half the maximum.
+
+Next, the kill rate sets the yearly rate of change per animal, $a$ for elk and $b$ for wolves:
+
+$$a = r \left(1 - \frac{E}{K}\right) - \frac{q W}{E}$$
+
+$$b = 0.02 q - \text{loss}$$
+
+The first part of $a$ is elk growth, which slows as the herd nears the capacity $K$ and turns negative above it. The second part is the share of elk killed by wolves. In $b$, wolves gain from kills and lose at a constant rate.
+
+Each year is split into 52 equal steps. At every step the model calculates $q$, $a$ and $b$ from the current populations, then updates both populations together:
+
+$$E \leftarrow E \exp\left(\frac{a}{52}\right)$$
+
+$$W \leftarrow W \exp\left(\frac{b}{52}\right)$$
+
+| Symbol | Meaning | Unit |
+|---|---|---|
+| $E$ | Elk population | elk |
+| $W$ | Wolf population | wolves |
+| $q$ | Elk killed by each wolf | elk per wolf per year |
+| $a$ | Net rate of change per elk | per year |
+| $b$ | Net rate of change per wolf | per year |
+| $r$ | Elk growth rate with plenty of room and no wolves | per year |
+| $K$ | Elk capacity, where growth stops | elk |
+| $m$ | Most elk one wolf would kill in a year | elk per wolf per year |
+| $\text{loss}$ | Rate at which wolves decline without elk | per year |
+
+Two numbers are fixed assumptions and are not fitted: 5,000 elk, where kills reach half their maximum, and 0.02 wolves gained per elk killed, or one wolf per 50 elk. The [worked example](METHODS.md#worked-example) calculates one step by hand. The [model assumptions](METHODS.md#model-assumptions) list what is left out and describe the extra term used for added elk removal.
+
+### Fitting
+
+Four values are estimated from the counts: $r$, $K$, $m$ and $\text{loss}$. We look for the values that best predict each year’s counts from the year before:
+
+1. Start from the published elk and wolf counts for one year and run the model for one year.
+2. Compare the prediction with the next published counts. The error is the difference between their logarithms, so being 10% too high counts the same for 50 wolves as for 5,000 elk.
+3. Repeat for every pair of neighboring training years, then square the errors and add them up, with elk and wolves weighted equally.
+4. Change one value at a time, keep any change that lowers the total, and use smaller and smaller changes. Do this from three different starting guesses and keep the best result.
+
+The search stays inside limits set in advance.
+
+**Table 1.** Fitted values, rounded from [`reports/fitted_parameters.csv`](../reports/fitted_parameters.csv), and the limits of the search.
+
+| Parameter | Fitted value | Search limits |
+|---|---|---|
+| $r$ | 0.053 | 0 to 0.4 |
+| $K$ | 10,312 | 5,000 to 30,000 |
+| $m$ | 24.8 | 0 to 40 |
+| $\text{loss}$ | 0.239 | 0 to 0.6 |
+
+None of the fitted values is at a limit. They are the values that make this model follow these counts, not field measurements, and other combinations could fit about as well. For example, hunting is not in the model, so the fitted rates may include some of its effect.
+
+- Compare fitted values with sourced biological estimates, including unit conversions and parameters without a good published match ([#42](https://github.com/oakb1ack/Lupus/issues/42)).
+
+### Training and test years
+
+The model is fitted to the counts from 1995 to 2014, which give 19 one-year steps. Later counts are kept out of the fit and used to test it: elk for 2015 to 2022 (8 years) and wolves for 2015 to 2023 (9 years). Testing on years the model has not been fitted to shows whether it can predict, not just whether it can match counts it was given.
+
+We make two kinds of forecast for the test years, both with the same fitted values:
+
+- **One-year forecasts** start from the previous year’s published counts.
+- **Forecasts from 2014** start from the 2014 counts and run forward without using any later count.
+
+Each is compared with simply repeating its starting count. This is a test on past data, not a record of forecasts made at the time. The [historical test](METHODS.md#historical-test) section of the methods page gives the command that rebuilds the fit and forecasts.
 
 ## Validation
 
