@@ -10,13 +10,18 @@ permissions:
 
 jobs:
   python:
-    name: Python tests
+    # Branch protection on main requires a check named exactly "Python tests".
+    name: ${{ matrix.python-version == '3.14' && 'Python tests' || format('Python tests ({0})', matrix.python-version) }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.14']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.14'
+          python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -v
 
   reports:
