@@ -57,7 +57,7 @@ Ready means the source file is in the repository. The tables still need to be la
 | Table 3. Average forecast errors | Validation | [`reports/predictions.csv`](../reports/predictions.csv) | Ready |
 | Table 4. Direction of forecast errors | Validation | [`reports/forecast_errors.csv`](../reports/forecast_errors.csv) | Ready |
 | Table 5. Recovery of known parameters | Validation | [`reports/synthetic_recovery_seeds.csv`](../reports/synthetic_recovery_seeds.csv) | Ready |
-| Table 6. Baseline and scenario settings | Scenarios | `docs/SCENARIOS.md` | Missing, [#49](https://github.com/oakb1ack/Lupus/issues/49) |
+| Table 6. Baseline and scenario settings | Scenarios | [`docs/SCENARIOS.md`](SCENARIOS.md) | Missing, [#49](https://github.com/oakb1ack/Lupus/issues/49) |
 | Figure 3. Scenario paths (main figure) | Scenarios | `reports/scenarios.png`*, drawn from `reports/scenario_wolves.csv` and `reports/scenario_harvest.csv` | Missing, [#57](https://github.com/oakb1ack/Lupus/issues/57) |
 | Table 7. Scenario outcomes | Scenarios | `reports/scenario_summary.csv` | Missing, [#66](https://github.com/oakb1ack/Lupus/issues/66) |
 | Table 8. Sensitivity to parameters | Scenarios | `reports/scenario_sensitivity.csv`* | Missing, [#54](https://github.com/oakb1ack/Lupus/issues/54) |
