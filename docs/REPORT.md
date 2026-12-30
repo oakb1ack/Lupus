@@ -1,7 +1,9 @@
 <!-- writing: allow long-page -->
 # Final report
 
-This report is in progress. Every section is drafted. The summary is still to come ([#68](https://github.com/oakb1ack/Lupus/issues/68)).
+## Summary
+
+We asked how simulated elk and wolf numbers in Yellowstone’s Northern Range change with fewer wolves or added elk removal. We fitted a predator–prey model to published yearly counts from 1995 to 2014, then ran it for 20 years from the 2022 counts. With no wolves, the model ended with 296% more elk than the baseline, which starts with 60 wolves. Changing the model’s inputs moved that figure between 172% and 523%. Removing elk at a rate of 0.04 per year left 52% fewer elk. The biggest limitation is that the model predicted later counts worse than repeating an earlier count. The results describe the model, not the real park.
 
 ## Introduction
 
