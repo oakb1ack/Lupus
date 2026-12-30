@@ -47,7 +47,16 @@ git diff --stat reports/
 
 No listed files means that your results match ours exactly. On some computers, including Windows, `predictions.csv` may be listed because the last decimal places can differ, by far less than one animal. Git may also warn about line endings. Both are harmless. To undo any changes in `reports/`, run `git restore reports/`.
 
-To rebuild the other reports and figures, see the [full list of commands](docs/METHODS.md#continuous-integration).
+To rebuild the other reports, see the [full list of commands](docs/METHODS.md#continuous-integration). To rebuild the figures and the PDF of the report, run:
+
+```sh
+python3 -m pip install -r requirements-plots.txt -r requirements-pdf.txt
+python3 -m src.plot_counts
+python3 -m src.plot_fit_surface
+python3 -m src.plot_forecasts
+python3 -m src.plot_scenarios
+python3 -m src.report_pdf
+```
 
 ## Structure
 
