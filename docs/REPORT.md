@@ -22,7 +22,7 @@ The model uses one published elk count and one published wolf count per year for
 
 ![Published Northern Range elk and wolf counts by year, in separate panels. Elk have no 2023 value.](../reports/published_counts.png)
 
-**Figure 1.** Published Northern Range elk and wolf counts, 1995 to 2023. The [methods page](METHODS.md#published-counts) describes the trends.
+**Figure 1.** Published Northern Range counts of (A) elk, 1995 to 2022, and (B) wolves, 1995 to 2023. The [methods page](METHODS.md#published-counts) describes the trends.
 
 The table gives no elk value for 2023. We left it blank instead of estimating it, so elk results stop in 2022 while wolf results continue to 2023.
 
@@ -38,7 +38,7 @@ The [data audit](../data/AUDIT.md) records what has been checked against other s
 
 ### Equations
 
-The model follows two numbers, elk $E$ and wolves $W$. Elk grow toward a limit and are killed by wolves. Wolves increase when they kill elk and decline otherwise.
+The model follows two numbers, elk $E$ and wolves $W$. Elk grow toward a limit and are killed by wolves. Wolves gain from the elk they kill and are lost at a constant rate, so they increase only when kills are high enough.
 
 First, the number of elk each wolf kills per year depends on how many elk there are:
 
@@ -107,7 +107,7 @@ We make two kinds of forecast for the test years, both with the same fitted valu
 - **One-year forecasts** start from the previous year’s published counts.
 - **Forecasts from 2014** start from the 2014 counts and run forward without using any later count.
 
-Each is compared with simply repeating its starting count. This is a test on past data, not a record of forecasts made at the time. The [historical test](METHODS.md#historical-test) section of the methods page gives the command that rebuilds the fit and forecasts.
+Each is compared with repeating its starting count. This is a test on past data, not a record of forecasts made at the time. The [historical test](METHODS.md#historical-test) section of the methods page gives the command that rebuilds the fit and forecasts.
 
 ## Validation
 

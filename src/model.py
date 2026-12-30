@@ -41,18 +41,22 @@ def at_bounds(params):
     return found
 
 
+def training_error(params, training):
+    """Return the sum of squared log errors over one-year steps, the quantity fit minimizes."""
+    # Equal weight for proportional errors across species and years.
+    return sum(log(a/b)**2 for x, y in zip(training, training[1:])
+               for a, b in zip(advance(x, params), y))
+
+
 def fit(training):
     if len(training) < 2 or any(
         len(pair) != 2 or any(x is None or not isfinite(x) or x <= 0 for x in pair)
         for pair in training
     ):
         raise ValueError('Log-error fitting requires at least two positive population pairs')
-    # Equal weight for proportional errors across species and years.
-    pairs = list(zip(training, training[1:]))
 
     def objective(p):
-        return sum(log(a/b)**2 for x, y in pairs
-                   for a, b in zip(advance(x, p), y))
+        return training_error(p, training)
 
     bounds = list(PARAMETER_BOUNDS.values())
     def search(start):

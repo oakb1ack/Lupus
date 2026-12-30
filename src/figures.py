@@ -1,19 +1,31 @@
-"""Shared layout for the report figures. Drawing needs matplotlib; see requirements-plots.txt."""
+"""Shared layout for the report figures. Drawing needs matplotlib; see requirements-plots.txt.
+
+src/lint_figures.py checks every figure against the limits listed there.
+"""
 from src.validate import SPECIES
 
-BLUE, ORANGE = '#257de0', '#f47230'
+WIDTH, DPI, FONT = 7.5, 300, 'DejaVu Sans'  # inches, dots per inch, font shipped with matplotlib
+BLUE, ORANGE = '#257de0', '#d55e00'
 INK, MUTED, GRID = '#191919', '#666666', '#e4e4e4'
+# Published counts look the same in every figure.
+PUBLISHED = dict(label='Published count', color=INK, linestyle='-', marker='o', zorder=3)
+LINE = dict(linewidth=2, markersize=6, markeredgecolor='white', markeredgewidth=.8)
 
 
-def panels(title, note, years):
-    """Return a figure with one styled panel per species, sharing the year axis."""
+def blank(height):
+    """Return an empty figure of the shared width."""
     # Imported here so the rest of the project runs without matplotlib.
     from matplotlib.figure import Figure
+    return Figure(figsize=(WIDTH, height), dpi=DPI, facecolor='white', layout='constrained')
 
-    figure = Figure(figsize=(8, 6.4), dpi=200, facecolor='white', layout='constrained')
+
+def panels(years):
+    """Return a figure with one lettered panel per species, sharing the year axis."""
+    figure = blank(6)
     axes = figure.subplots(2, 1, sharex=True)
-    for ax, species in zip(axes, SPECIES):
-        ax.set_title(species.capitalize(), loc='left', color=INK, fontsize=12, fontweight='bold')
+    for letter, ax, species in zip('AB', axes, SPECIES):
+        ax.set_title(f'{letter}  {species.capitalize()}', loc='left', color=INK, fontsize=12,
+                     fontweight='bold')
         ax.set_ylabel(f'Number of {species}', color=MUTED)
         ax.yaxis.set_major_formatter('{x:,.0f}')
         ax.grid(axis='y', color=GRID, linewidth=.8)
@@ -23,8 +35,6 @@ def panels(title, note, years):
         ax.tick_params(colors=MUTED, length=0, labelbottom=True)
     axes[-1].set_xlim(min(years)-.7, max(years)+.7)
     axes[-1].set_xlabel('Year', color=MUTED)
-    figure.suptitle(title, x=.01, ha='left', color=INK, fontsize=14, fontweight='bold')
-    figure.supxlabel(note, x=.01, ha='left', color=MUTED, fontsize=9)
     return figure
 
 
