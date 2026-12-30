@@ -1,7 +1,7 @@
 <!-- writing: allow long-page -->
 # Final report
 
-This report is in progress. The Introduction, Data, Model, Validation and Scenarios sections are written, and the references cover the sources cited so far. The remaining bullets say what is still to come and will be replaced by the finished text.
+This report is in progress. Every section is drafted. The summary is still to come ([#68](https://github.com/oakb1ack/Lupus/issues/68)).
 
 ## Introduction
 
@@ -300,13 +300,52 @@ These explanations come from how the model is built. They are not findings about
 
 ## Limitations
 
-- Separate data limits (uncertain survey methods and release dates), predictive limits (the model loses to an unchanged-count baseline), and parameter limits (multiple fits may behave differently); explain how each limits interpretation of the scenarios ([#60](https://github.com/oakb1ack/Lupus/issues/60)).
-- Describe omitted processes—migration, age structure, weather, other prey and predators—and clarify that the fitted rates may absorb past hunting. Connect these assumptions to the model’s purpose and avoid implying that a scenario reproduces the full Yellowstone system.
+Each limit below affects how far the scenario results can be trusted.
+
+### The data
+
+We do not know how the elk values were surveyed, what area they cover, or whether they were smoothed or corrected. If the area is only the park, the model reads elk that moved away as elk that died. If the values were smoothed, neighboring years are not separate evidence, and the fit rests on less information than it seems to.
+
+We also could not confirm when each value was released. Our forecast test therefore uses past data, but does not show what someone could have predicted at the time.
+
+The scenarios depend on these counts twice: the model is fitted to them, and every run starts from the 2022 values.
+
+### What the model leaves out
+
+- **Migration.** Elk cannot leave or arrive, although most of the herd now winters outside the park ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)).
+- **Age structure.** Every elk is treated the same. In reality, losing elk of breeding age affects the herd more than losing old ones.
+- **Weather.** Every year has the same conditions, with no hard winters or droughts.
+- **Other prey.** Wolves in the model can eat only elk. Real wolves also eat other animals, including bison ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)), so the model may make them decline too quickly.
+- **Other predators.** Bears and cougars also kill elk, but the model has no separate place for them.
+- **Hunting.** Past hunting is not in the fit. The fitted growth and kill rates may have absorbed some of its effect, and some of the effect of bears and cougars.
+
+A scenario therefore changes one part of a simplified system. It does not reproduce Yellowstone.
+
+### The fitted values
+
+Several sets of values fit the counts almost equally well, but give scenario effects of different sizes. With no wolves, elk in year 20 were between 172% and 523% above the baseline, depending on the values used. The counts alone cannot tell us which size is right.
+
+The true uncertainty could be larger. Our tests cover only the values we chose, and all of them use the same equations. Two of the model’s numbers are assumptions with no direct published source.
+
+### Prediction
+
+The model lost to an unchanged count in all four [forecast comparisons](#forecast-errors), and those forecasts looked at most nine years ahead. The scenarios run for 20 years. Wolves also nearly disappear in the baseline, which published counts do not show. Every scenario is measured against that baseline, so its problems carry over to the results.
 
 ## Conclusion
 
-- Answer the question with the direction and magnitude of each scenario contrast, whether those conclusions persist across the sensitivity runs, and the main validation and data limits. Tie every numerical claim to a committed report file and frame all conclusions as conditional on this model ([#60](https://github.com/oakb1ack/Lupus/issues/60)).
-- Prioritize two or three next steps that address the largest limitations, rather than proposing more model complexity by default. For example, verify survey timing and coverage, improve parameter evidence, or test predictions against later independent counts.
+### Answer to the research question
+
+**In this model, fewer wolves lead to more elk, and added removal leads to fewer.** After 20 years, elk were 92% above the baseline when starting with 30 wolves and 296% above it with none. Removal rates of 0.02 and 0.04 per year left 30% and 52% fewer elk. These directions held in every sensitivity run, but they follow from the model’s equations. The size of the wolf effect is uncertain: with no wolves, the increase ranged from 172% to 523%. The removal results moved by only a few percentage points. These results describe the model, not Yellowstone, and do not show how much wolves changed elk numbers there.
+
+They should not be used to predict either population or to set hunting levels. The numbers are in [`scenario_summary.csv`](../reports/scenario_summary.csv) and [`scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv).
+
+### Next steps
+
+These come before adding more detail to the model.
+
+1. **Find out how the counts were made.** Ask Yellowstone and Montana wildlife staff for survey dates, areas, raw counts and corrections ([#38](https://github.com/oakb1ack/Lupus/issues/38)).
+2. **Find better evidence for how many elk wolves kill when elk are scarce.** Maximum kills is one of the inputs that changes the wolf scenario most, and low kill rates may explain why modeled wolves nearly disappear. The evidence should come from field studies, not from refitting the same counts.
+3. **Test the model on new counts.** Compare its forecasts with counts from after 2023, once their methods are known to match ([#48](https://github.com/oakb1ack/Lupus/issues/48)).
 
 ## References
 
