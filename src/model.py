@@ -11,10 +11,12 @@ PARAMETER_BOUNDS = {'growth': (0, .4), 'capacity': (5000, 30000),
 BOUND_TOLERANCE = 1e-6  # fraction of a parameter's range that counts as at a limit
 
 
-def advance(state, params, steps=52, *, elk_removal=0):
+def advance(state, params, steps=52, *, elk_removal=0,
+            half_saturation=HALF_SATURATION_ELK, conversion=WOLVES_PER_ELK_KILLED):
     """Advance (elk, wolves) one year using simultaneous per-capita updates.
 
     elk_removal is a hypothetical continuous rate per elk per year, not fitted.
+    half_saturation and conversion replace the two fixed assumptions in sensitivity tests.
     """
     if type(steps) is not int or steps < 1:
         raise ValueError('steps must be a positive integer')
@@ -24,10 +26,12 @@ def advance(state, params, steps=52, *, elk_removal=0):
         raise ValueError('Populations and rates must be finite and nonnegative')
     if not isfinite(capacity) or capacity <= 0:
         raise ValueError('Carrying capacity must be finite and positive')
+    if not all(isfinite(x) and x > 0 for x in (half_saturation, conversion)):
+        raise ValueError('Fixed constants must be finite and positive')
     for _ in range(steps):
-        rate = kills / (e + HALF_SATURATION_ELK)
+        rate = kills / (e + half_saturation)
         e, w = (e * exp((growth * (1 - e/capacity) - w*rate - elk_removal)/steps),
-                w * exp((WOLVES_PER_ELK_KILLED*rate*e - loss)/steps))
+                w * exp((conversion*rate*e - loss)/steps))
     return e, w
 
 

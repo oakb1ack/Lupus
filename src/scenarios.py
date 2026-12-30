@@ -16,16 +16,17 @@ def read_params():
     return tuple(saved[name] for name, _ in PARAMETERS)
 
 
-def project(state, params, years, *, elk_removal=0):
+def project(state, params, years, *, elk_removal=0, **constants):
     """Return years + 1 (elk, wolves) rows, starting with the given state.
 
     elk_removal is the constant rate described in advance, applied every year.
+    constants can replace the fixed half_saturation and conversion.
     """
     if type(years) is not int or years < 1:
         raise ValueError('years must be a positive integer')
     path = [tuple(state)]
     for _ in range(years):
-        path.append(advance(path[-1], params, elk_removal=elk_removal))
+        path.append(advance(path[-1], params, elk_removal=elk_removal, **constants))
     return path
 
 

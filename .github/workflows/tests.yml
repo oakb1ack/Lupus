@@ -43,6 +43,7 @@ jobs:
           python -m src.recovery_seeds
           python -m src.scenario_wolves
           python -m src.scenario_harvest
+          python -m src.scenario_sensitivity
           python -m src.snow_audit
           git diff --exit-code -- data/snow_comparison.csv
           git diff --exit-code -- reports/
