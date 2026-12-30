@@ -50,7 +50,7 @@ class ReportIntroductionTests(unittest.TestCase):
         text = ' '.join(dated)
         for words in ('14 wolves in January 1995', '17 in January 1996', 'March 1995', 'Canada'):
             self.assertIn(words, text)
-        self.assertIn('Phillips et al. (1997)', sources(text))
+        self.assertIn('Phillips & Smith (1997)', sources(text))
 
     def test_disagreement_covers_each_cause_with_two_sources(self):
         text = self.parts['Why did elk decline?']

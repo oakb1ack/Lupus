@@ -25,9 +25,9 @@ def reference_lines(text):
 
 
 def label(author, year):
-    """Return the in-text form: one surname, 'First et al.' or the agency name."""
+    """Return the in-text form: one surname, 'First & Second', 'First et al.' or the agency name."""
     names = re.findall(r"([\w'’-]+), (?:[A-Z]\. ?)+", author)
-    short = author if not names else names[0] if len(names) == 1 else f'{names[0]} et al.'
+    short = author if not names else ' & '.join(names) if len(names) < 3 else f'{names[0]} et al.'
     return f'{short} ({year})'
 
 
@@ -82,6 +82,7 @@ class ReportReferenceTests(unittest.TestCase):
 class ReferenceRuleTests(unittest.TestCase):
     def test_labels(self):
         self.assertEqual(label('Mech, L. D.', '2024'), 'Mech (2024)')
+        self.assertEqual(label('Phillips, M. K., & Smith, D. W.', '1997'), 'Phillips & Smith (1997)')
         self.assertEqual(label('Menne, M. J., Durre, I., & Vose, R. S.', '2012'), 'Menne et al. (2012)')
         self.assertEqual(label('National Park Service', '2025'), 'National Park Service (2025)')
 

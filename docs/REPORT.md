@@ -14,13 +14,13 @@ This matters for reading the numbers. Counts of the whole herd were between 4,80
 
 ### The return of wolves
 
-People shot, trapped and poisoned wolves in Yellowstone from the park’s founding in 1872 until 1933. By the mid-1930s the last pack was gone. A federal plan to recover wolves across the northern Rocky Mountains later called for returning them to the park ([Phillips et al. (1997)](https://www.nps.gov/yell/learn/nature/upload/wolfreport_95-96_508.pdf)).
+People shot, trapped and poisoned wolves in Yellowstone from the park’s founding in 1872 until 1933. By the mid-1930s the last pack was gone. A federal plan to recover wolves across the northern Rocky Mountains later called for returning them to the park ([Phillips & Smith (1997)](https://www.nps.gov/yell/learn/nature/upload/wolfreport_95-96_508.pdf)).
 
-Wolves were captured in Canada and brought to Yellowstone in two groups: 14 wolves in January 1995 and 17 in January 1996. Each group spent about ten weeks in pens. The first wolves were released in March 1995 and the second group in April 1996 ([Phillips et al. (1997)](https://www.nps.gov/yell/learn/nature/upload/wolfreport_95-96_508.pdf)). Counting later additions, 41 wolves had been released by 1997 ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)).
+Wolves were captured in Canada and brought to Yellowstone in two groups: 14 wolves in January 1995 and 17 in January 1996. Each group spent about ten weeks in pens. The first wolves were released in March 1995 and the second group in April 1996 ([Phillips & Smith (1997)](https://www.nps.gov/yell/learn/nature/upload/wolfreport_95-96_508.pdf)). Counting later additions, 41 wolves had been released by 1997 ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)).
 
 ### Why did elk decline?
 
-In the series we use, elk fell from 16,274 in 1995 to 1,727 in 2022 ([Mech (2024)](https://doi.org/10.1002/wlb3.01358)). Wolves returned at the start of that period, but other things changed too. Researchers disagree about how much each cause contributed:
+In the series we use, elk fell from 16,274 in 1995 to 1,727 in 2022 ([Mech (2024)](https://doi.org/10.1002/wlb3.01358)). Wolves returned at the start of that period, but other things changed too. Researchers disagree about how much each cause contributed. Smith and Stahler are authors on all three sources below, so these are not fully independent views.
 
 - **Hunting and climate.** [Vucetich et al. (2005)](https://doi.org/10.1111/j.0030-1299.2005.14180.x) built models from the years before wolves returned. Their best model used hunting, precipitation, snowfall and elk numbers. Without any wolves, it predicted a decline of 7.9% a year from 1995 to 2004, close to the actual 8.1%. They concluded that hunting and climate could explain most of the decline, while noting considerable uncertainty.
 - **Wolves and other predators.** [MacNulty et al. (2016)](https://www.nps.gov/yell/learn/ys-24-1-the-challenge-of-understanding-northern-yellowstone-elk-dynamics-after-wolf-reintroduction.htm) say there is little doubt that wolves contributed, but that the size of their effect is unsettled. Bears, cougars and hunters were killing elk in the same years, and the return of wolves was not a controlled experiment.
