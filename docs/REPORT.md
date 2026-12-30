@@ -117,7 +117,7 @@ Each is compared with repeating its starting count. This is a test on past data,
 ## Scenarios
 
 - State the approved baseline’s start year, initial elk and wolf counts, fitted parameters and projection length; define the two one-factor scenarios (reduced or zero wolves, and added elk removal) with their exact levels and duration. Report absolute paths and scenario-minus-baseline changes for both species at the agreed time points, with all other settings held constant ([#49](https://github.com/oakb1ack/Lupus/issues/49)).
-- Show sensitivity by changing each fitted parameter and each fixed constant by ±20%, comparing every scenario with a baseline using the same changed values. Rank which inputs alter the direction or size of conclusions; call the tested span a sensitivity range, not a confidence interval ([#54](https://github.com/oakb1ack/Lupus/issues/54)).
+- Show sensitivity by changing each fitted parameter and each fixed constant by ±20%, then by using the wider parameter sets in [`docs/SCENARIOS.md`](SCENARIOS.md), comparing every scenario with a baseline using the same changed values. Rank which inputs alter the direction or size of conclusions; call the tested span a sensitivity range, not a confidence interval ([#54](https://github.com/oakb1ack/Lupus/issues/54)).
 
 ## Limitations
 
@@ -147,7 +147,7 @@ Ready means the source file is in the repository. The tables still need to be la
 | Table 3. Average forecast errors | Validation | [`reports/predictions.csv`](../reports/predictions.csv) | Ready |
 | Table 4. Direction of forecast errors | Validation | [`reports/forecast_errors.csv`](../reports/forecast_errors.csv) | Ready |
 | Table 5. Recovery of known parameters | Validation | [`reports/synthetic_recovery_seeds.csv`](../reports/synthetic_recovery_seeds.csv) | Ready |
-| Table 6. Baseline and scenario settings | Scenarios | [`docs/SCENARIOS.md`](SCENARIOS.md) | Missing, [#49](https://github.com/oakb1ack/Lupus/issues/49) |
+| Table 6. Baseline and scenario settings | Scenarios | [`docs/SCENARIOS.md`](SCENARIOS.md) | Ready |
 | Figure 3. Scenario paths (main figure) | Scenarios | `reports/scenarios.png`*, drawn from `reports/scenario_wolves.csv` and `reports/scenario_harvest.csv` | Missing, [#57](https://github.com/oakb1ack/Lupus/issues/57) |
 | Table 7. Scenario outcomes | Scenarios | `reports/scenario_summary.csv` | Missing, [#66](https://github.com/oakb1ack/Lupus/issues/66) |
 | Table 8. Sensitivity to parameters | Scenarios | `reports/scenario_sensitivity.csv`* | Missing, [#54](https://github.com/oakb1ack/Lupus/issues/54) |
