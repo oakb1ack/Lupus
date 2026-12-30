@@ -116,6 +116,28 @@ Each is compared with repeating its starting count. This is a test on past data,
 
 ## Scenarios
 
+### First results
+
+These are the first runs of the [approved plan](SCENARIOS.md). They are not final, because the sensitivity tests have not been run yet ([#54](https://github.com/oakb1ack/Lupus/issues/54)). They show how this model behaves, not what would happen in Yellowstone.
+
+| Run | Elk in year 20 | Difference from baseline | Lowest elk (year) | Wolves in year 20 |
+|---|---|---|---|---|
+| Baseline, 60 wolves | 954 | | 760 (11) | 2.4 |
+| A. 30 wolves | 1,830 | +875 (+92%) | 1,382 (7) | 2.6 |
+| A. No wolves | 3,781 | +2,827 (+296%) | 1,727 (0) | 0 |
+| B. Removal rate 0.02 | 664 | −290 (−30%) | 608 (13) | 1.9 |
+| B. Removal rate 0.04 | 459 | −495 (−52%) | 458 (18) | 1.6 |
+
+**Fewer or no wolves.** In this model, starting with fewer wolves leaves more elk in every later year. With no wolves, elk grow from the start. With 30, they first fall and then recover.
+
+**Added elk removal.** In this model, removing more elk leaves fewer elk and slightly fewer wolves. The rates are hypothetical. The fitted parameters may already include some past hunting, so some of it could be counted twice.
+
+**Wolves nearly disappear in every run that starts with them.** There are too few elk to support them in the model, so even the baseline falls from 60 wolves to about 2. Published wolf counts did not do this: they rose from 42 in 2014 to 69 in 2023. This is a reason to doubt the baseline as a picture of the real park.
+
+The yearly numbers are in [`scenario_wolves.csv`](../reports/scenario_wolves.csv) and [`scenario_harvest.csv`](../reports/scenario_harvest.csv).
+
+### Still to write
+
 - State the approved baseline’s start year, initial elk and wolf counts, fitted parameters and projection length; define the two one-factor scenarios (reduced or zero wolves, and added elk removal) with their exact levels and duration. Report absolute paths and scenario-minus-baseline changes for both species at the agreed time points, with all other settings held constant ([#49](https://github.com/oakb1ack/Lupus/issues/49)).
 - Show sensitivity by changing each fitted parameter and each fixed constant by ±20%, then by using the wider parameter sets in [`docs/SCENARIOS.md`](SCENARIOS.md), comparing every scenario with a baseline using the same changed values. Rank which inputs alter the direction or size of conclusions; call the tested span a sensitivity range, not a confidence interval ([#54](https://github.com/oakb1ack/Lupus/issues/54)).
 
