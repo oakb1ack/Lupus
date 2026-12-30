@@ -45,6 +45,7 @@ jobs:
           python -m src.scenario_harvest
           python -m src.scenario_summary
           python -m src.scenario_sensitivity
+          python -m src.kill_rate_test
           python -m src.snow_audit
           git diff --exit-code -- data/snow_comparison.csv
           git diff --exit-code -- reports/
