@@ -96,7 +96,14 @@ The search stays inside limits set in advance.
 
 None of the fitted values is at a limit. They are the values that make this model follow these counts, not field measurements, and other combinations could fit about as well. For example, hunting is not in the model, so the fitted rates may include some of its effect.
 
-- Compare fitted values with sourced biological estimates, including unit conversions and parameters without a good published match ([#42](https://github.com/oakb1ack/Lupus/issues/42)).
+### Are the values realistic?
+
+Partly. The [methods page](METHODS.md#comparison-with-published-estimates) compares each value with published ones and lists the sources.
+
+- **Wolf loss** agrees with field data: about 21% a year in the model and about 20% in park reports.
+- **Growth and capacity** look low. Elk counts grew about 17% a year in the early 1970s, compared with about 5% in the model.
+- **Kill rates** are close to published ones while elk were plentiful. When elk are scarce, the model's rate falls to about 7 elk per wolf per year, compared with about 12 in park reports.
+- **The two fixed numbers** have no direct published source. The 5,000 elk value is probably too high.
 
 ### Training and test years
 
@@ -153,7 +160,7 @@ We repeated both scenarios with 18 other sets of values: 12 that change one inpu
 
 These are sensitivity ranges, not confidence intervals. They cover only the values we tried.
 
-**What matters most.** For the wolf scenario, wolf loss changes the result most, followed closely by maximum kills and the elk number where kills reach half their maximum. That last number is an assumption with no source yet ([#42](https://github.com/oakb1ack/Lupus/issues/42)). Growth and capacity matter least. For added removal, no input changes the result by more than 2 percentage points.
+**What matters most.** For the wolf scenario, wolf loss changes the result most, followed closely by maximum kills and the elk number where kills reach half their maximum. That last number is an assumption, and we found [no published source](METHODS.md#comparison-with-published-estimates) for it. Growth and capacity matter least. For added removal, no input changes the result by more than 2 percentage points.
 
 The percentages hide large differences in elk numbers. Across all these runs, the baseline itself ends anywhere from 383 to 2,786 elk.
 
@@ -186,7 +193,7 @@ Ready means the source file is in the repository. The tables still need to be la
 |---|---|---|---|
 | Figure 1. Published counts | Data | [`reports/published_counts.png`](../reports/published_counts.png) | Ready |
 | Table 1. Fitted parameters | Model | [`reports/fitted_parameters.csv`](../reports/fitted_parameters.csv) | Ready |
-| Table 2. Parameters beside published estimates | Model | [`docs/METHODS.md`](METHODS.md) | Missing, [#42](https://github.com/oakb1ack/Lupus/issues/42) |
+| Table 2. Parameters beside published estimates | Model | [`docs/METHODS.md`](METHODS.md#comparison-with-published-estimates) | Ready |
 | Figure 2. Forecasts against published counts | Validation | [`reports/published_forecasts.png`](../reports/published_forecasts.png) | Ready |
 | Table 3. Average forecast errors | Validation | [`reports/predictions.csv`](../reports/predictions.csv) | Ready |
 | Table 4. Direction of forecast errors | Validation | [`reports/forecast_errors.csv`](../reports/forecast_errors.csv) | Ready |
