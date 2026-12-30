@@ -182,6 +182,56 @@ The following are hypotheses. None has been tested here, and more than one could
 
 Testing these needs independent evidence or new survey years. Do not choose between them by retuning the model on 2015–2022.
 
+## Comparison with published estimates
+
+A model can match the counts and still use unrealistic numbers. This section compares the four fitted values and the two fixed constants with published ones.
+
+**Main finding.** Wolf loss agrees well with field data. Kill rates agree while elk were plentiful, but the model's rate falls too far once elk are scarce. That helps explain why wolves nearly disappear in our [scenario runs](REPORT.md#first-results).
+
+| Value in the model | Closest published evidence | Do they agree? |
+|---|---|---|
+| Growth, 0.053 per year (about 5% a year) | Counts rose about 17% a year from 1969 to 1975, or 0.157 per year [1] | No. The model is about a third of this. |
+| Capacity, 10,312 elk | We found no published figure. About 19,000 elk were counted in 1994, when some biologists thought the herd was near its limit [2] | No. The model looks low. |
+| Maximum kills, 24.8 elk per wolf per year | No measured maximum. Actual kill rates are compared below. | Cannot be checked directly |
+| Wolf loss, 0.239 per year (about 21% a year) | About 20% of collared wolves died each year, ranging from 9% to 43% [3] | Yes |
+| Half-saturation, 5,000 elk | None found for Yellowstone | No evidence. Probably too high. |
+| Conversion, 0.02 wolves per elk killed | None found. Our rough check gives 0.019 to 0.023. | Plausible, but weak evidence |
+
+### Kill rates
+
+The maximum is a limit that wolves never reach in the model, so we compare actual kill rates. The model column uses the average published elk count for each period.
+
+| Period | Average elk count | Model, elk per wolf per year | Published, elk per wolf per year |
+|---|---|---|---|
+| 1995–2000 | 13,852 | 18.2 | 21.9 [4] |
+| 2001–2004 | 8,439 | 15.6 | 13.4 [4] |
+| 2015–2022 | 1,931 | 6.9 | About 12 [5] |
+
+The first two published values were 1.8 and 1.1 elk per wolf per 30 days in winter. We multiplied by 365/30. Winter rates may not hold all year, so treat these as rough. The third is an annual figure based on winter kill rates. Its source says kills fell from about 18 to 12 as bison increased, without giving exact years, so matching it to 2015–2022 is our assumption.
+
+This gap matters. In the model, wolves need to kill about 12 elk each per year to hold steady, which takes about 4,600 elk. At the 1,727 elk counted in 2022, each modelled wolf kills only 6.4. A smaller half-saturation would keep kill rates higher when elk are scarce. That is an idea to test, not a reason to change the value now.
+
+### How the other values were compared
+
+- **Growth.** A yearly increase of 17% equals a continuous rate of ln(1.17) = 0.157. That period had no wolves and little hunting, and counts may also have risen for other reasons. Our fit covers years with hunting, bears and cougars, which the model leaves out. The fitted rate probably includes some of their effect.
+- **Capacity.** The 1994 count missed some elk. The source suggests the true number may have been about 25,000. The model's value describes the declining index after 1995, not how many elk the land can feed.
+- **Wolf loss.** A yearly death rate of 20% equals a continuous rate of −ln(1 − 0.20) = 0.223. It covers collared wolves and leaves out pups that die in summer. The model's loss also has to cover wolves that leave. A later [master's thesis](https://t4awstest.cc.ic.ac.uk/media/imperial-college/faculty-of-natural-sciences/department-of-life-sciences/public/postgraduate/masters/cmee/SurvivalOfAnExploitedGreyWolfPopulationInYellowstone.pdf#page=3) found lower survival in the park: 74% a year in 2005–2007 and 61% in 2008–2010. Those equal loss rates of 0.305 and 0.488, so loss was not constant.
+- **Half-saturation.** We found no estimate in numbers of elk. In [Banff National Park](https://www.umt.edu/ungulate-ecology-lab/files/pe_hebblewhite_ratiodependencewolfelk_2013.pdf#page=7), kill rates were best described by the number of elk per wolf, not the number of elk alone. The choice between models was uncertain, but our equation may have the wrong form as well as the wrong number.
+- **Conversion.** Early wolf numbers in the park grew about 20% a year [6]. Adding back 20% deaths gives a gain of 0.182 + 0.223 = 0.405 per year. Dividing by 18 to 21.9 elk per wolf gives 0.019 to 0.023. This mixes different areas and years, so it shows only that 0.02 is reasonable.
+
+### Sources
+
+All are National Park Service reports. Page numbers are PDF pages.
+
+1. [Yellowstone elk book, p. 35](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf#page=35), citing Houston (1982) and Eberhardt et al. (2007). Northern herd.
+2. [Yellowstone elk book, p. 36](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf#page=36), citing Coughenour and Singer (1996) and Taper and Gogan (2002). Northern herd, which also uses land outside the park.
+3. [2004 wolf report, p. 9](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf#page=9). Collared wolves, 10-year average. The [2006 report, p. 12](https://www.nps.gov/yell/learn/nature/upload/wolfrpt06.pdf#page=12) gives the same 20% over 11 years.
+4. [2004 wolf report, p. 18](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf#page=18). Northern Range, winter.
+5. [Yellowstone elk book, p. 82](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf#page=82), citing Metz et al. (2020). Northern Yellowstone.
+6. [Yellowstone elk book, p. 37](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf#page=37), citing Eberhardt et al. (2003, 2007). Whole park.
+
+We read these reports, not the journal articles they cite. Several of those are behind paywalls and should be checked before the final report quotes them.
+
 ## Continuous integration
 
 GitHub Actions runs on pull requests and pushes to main or audit branches. Run these checks from the repository root with Python 3.14. The report check uses the committed observations and needs no network access.
@@ -197,6 +247,7 @@ python3 -m src.recovery
 python3 -m src.recovery_seeds
 python3 -m src.scenario_wolves
 python3 -m src.scenario_harvest
+python3 -m src.scenario_summary
 python3 -m src.scenario_sensitivity
 python3 -m src.snow_audit
 git diff --exit-code -- data/snow_comparison.csv

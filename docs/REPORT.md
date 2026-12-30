@@ -103,7 +103,14 @@ The search stays inside limits set in advance.
 
 None of the fitted values is at a limit. They are the values that make this model follow these counts, not field measurements, and other combinations could fit about as well. For example, hunting is not in the model, so the fitted rates may include some of its effect.
 
-- Compare fitted values with sourced biological estimates, including unit conversions and parameters without a good published match ([#42](https://github.com/oakb1ack/Lupus/issues/42)).
+### Are the values realistic?
+
+Partly. The [methods page](METHODS.md#comparison-with-published-estimates) compares each value with published ones and gives page numbers.
+
+- **Wolf loss** agrees with field data: about 21% a year in the model and about 20% for collared wolves in the park ([Smith et al. (2005)](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf)).
+- **Growth and capacity** look low. Elk counts grew about 17% a year from 1969 to 1975, compared with about 5% in the model. The model levels off at about 10,300 elk, but about 19,000 were counted in 1994 ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)).
+- **Kill rates** are close to published ones while elk were plentiful ([Smith et al. (2005)](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf)). When elk are scarce, the model's rate falls to about 7 elk per wolf per year, compared with a published figure of about 12 ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)).
+- **The two fixed numbers** have no direct published source. The 5,000 elk value is probably too high.
 
 ### Training and test years
 
@@ -200,6 +207,8 @@ In scenario A, only the starting number of wolves is set. The model then decides
 
 These are the first runs of the [approved plan](SCENARIOS.md). The [sensitivity tests](#sensitivity-tests) below check how much they depend on the parameter values. They show how this model behaves, not what would happen in Yellowstone.
 
+**Table 7.** Scenario outcomes, rounded from [`scenario_summary.csv`](../reports/scenario_summary.csv).
+
 | Run | Elk in year 20 | Difference from baseline | Lowest elk (year) | Wolves in year 20 |
 |---|---|---|---|---|
 | Baseline, 60 wolves | 954 | | 760 (11) | 2.4 |
@@ -242,7 +251,7 @@ We repeated both scenarios with 18 other sets of values: 12 that change one inpu
 
 These are sensitivity ranges, not confidence intervals. They cover only the values we tried.
 
-**What matters most.** For the wolf scenario, wolf loss changes the result most, followed closely by maximum kills and the elk number where kills reach half their maximum. That last number is an assumption with no source yet ([#42](https://github.com/oakb1ack/Lupus/issues/42)). Growth and capacity matter least. For added removal, no input changes the result by more than 2 percentage points.
+**What matters most.** For the wolf scenario, wolf loss changes the result most, followed closely by maximum kills and the elk number where kills reach half their maximum. That last number is an assumption, and we found [no published source](METHODS.md#comparison-with-published-estimates) for it. Growth and capacity matter least. For added removal, no input changes the result by more than 2 percentage points.
 
 The percentages hide large differences in elk numbers. Across all these runs, the baseline itself ends anywhere from 383 to 2,786 elk.
 
@@ -275,6 +284,8 @@ The [reference checks](REFERENCES.md) record when each source was opened and wha
 - Mech, L. D. (2024). *Wolf population density: prey biomass limits via intrinsic factors*. Wildlife Biology, 2024(6), e01358. [https://doi.org/10.1002/wlb3.01358](https://doi.org/10.1002/wlb3.01358)
 - Menne, M. J., Durre, I., Korzeniewski, B., McNeill, S., Thomas, K., Yin, X., Anthony, S., Ray, R., Vose, R. S., Gleason, B. E., & Houston, T. G. (2012). *Global Historical Climatology Network - Daily (GHCN-Daily), Version 3*. NOAA National Climatic Data Center, station USC00489905. [https://doi.org/10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ) Accessed 30 December 2026.
 - National Park Service (2025). *Elk*. Yellowstone National Park, updated 18 April 2025. [Web page](https://www.nps.gov/yell/learn/nature/elk.htm) Accessed 30 December 2026.
+- Smith, D. W., Stahler, D. R., & Guernsey, D. S. (2005). *Yellowstone Wolf Project: Annual report, 2004*. National Park Service, Yellowstone Center for Resources, YCR-2005-02. [Report](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf)
+- White, P. J., Stahler, D. R., Smith, D. W., MacNulty, D. R., & Garrott, R. A. (2024). *Northern Yellowstone elk: Resilience and adaptation to changes in management policies and the ecosystem*. National Park Service. [Book](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)
 
 ## Figures and tables
 
@@ -284,14 +295,12 @@ Ready means the source file is in the repository. The tables still need to be la
 |---|---|---|---|
 | Figure 1. Published counts | Data | [`reports/published_counts.png`](../reports/published_counts.png) | Ready |
 | Table 1. Fitted parameters | Model | [`reports/fitted_parameters.csv`](../reports/fitted_parameters.csv) | Ready |
-| Table 2. Parameters beside published estimates | Model | [`docs/METHODS.md`](METHODS.md) | Missing, [#42](https://github.com/oakb1ack/Lupus/issues/42) |
+| Table 2. Parameters beside published estimates | Model | [`docs/METHODS.md`](METHODS.md#comparison-with-published-estimates) | Ready |
 | Figure 2. Forecasts against published counts | Validation | [`reports/published_forecasts.png`](../reports/published_forecasts.png) | Ready |
 | Table 3. Average forecast errors | Validation | [`reports/predictions.csv`](../reports/predictions.csv) | Ready |
 | Table 4. Direction of forecast errors | Validation | [`reports/forecast_errors.csv`](../reports/forecast_errors.csv) | Ready |
 | Table 5. Recovery of known parameters | Validation | [`reports/synthetic_recovery_seeds.csv`](../reports/synthetic_recovery_seeds.csv) | Ready |
 | Table 6. Baseline and scenario settings | Scenarios | [`docs/SCENARIOS.md`](SCENARIOS.md) | Ready |
 | Figure 3. Scenario paths (main figure) | Scenarios | `reports/scenarios.png`*, drawn from `reports/scenario_wolves.csv` and `reports/scenario_harvest.csv` | Missing, [#57](https://github.com/oakb1ack/Lupus/issues/57) |
-| Table 7. Scenario outcomes | Scenarios | `reports/scenario_summary.csv` | Missing, [#66](https://github.com/oakb1ack/Lupus/issues/66) |
+| Table 7. Scenario outcomes | Scenarios | [`reports/scenario_summary.csv`](../reports/scenario_summary.csv) | Ready |
 | Table 8. Sensitivity to parameters | Scenarios | [`reports/scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv) | Ready |
-
-Figure 3 and Table 7 also need the scenario runs in [#51](https://github.com/oakb1ack/Lupus/issues/51) and [#53](https://github.com/oakb1ack/Lupus/issues/53).
