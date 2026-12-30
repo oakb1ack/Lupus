@@ -183,6 +183,10 @@ The following are hypotheses. None has been tested here, and more than one could
 
 Testing these needs independent evidence or new survey years. Do not choose between them by retuning the model on 2015–2022.
 
+## Scenario figure
+
+With the [plotting package](#published-counts) installed, run `python3 -m src.plot_scenarios` to rebuild [Figure 3 of the report](REPORT.md#first-results). It draws the committed scenario and sensitivity files and does not rerun the model.
+
 ## Comparison with published estimates
 
 A model can match the counts and still use unrealistic numbers. This section compares the four fitted values and the two fixed constants with published ones.
@@ -293,7 +297,7 @@ git diff --exit-code -- data/snow_comparison.csv
 git diff --exit-code -- reports/
 test -z "$(git ls-files --others --exclude-standard reports/)"
 python3 -m pip install -r requirements-plots.txt
-python3 -m unittest tests.test_lint_figures tests.test_plot_counts tests.test_plot_fit_surface tests.test_plot_forecasts
+python3 -m unittest tests.test_lint_figures tests.test_plot_counts tests.test_plot_fit_surface tests.test_plot_forecasts tests.test_plot_scenarios
 python3 -m src.lint_figures
 ```
 
