@@ -1,3 +1,4 @@
+<!-- writing: allow long-page -->
 # Model and validation methods
 
 ## Model assumptions
@@ -306,6 +307,7 @@ The unit tests also check every Markdown file for writing that is hard to read. 
 |---|---|
 | `long-sentence` | A sentence over 35 words |
 | `long-paragraph` | A paragraph or list item over 110 words |
+| `long-page` | A file over 500 words, counting headings and tables |
 | `plain-words` | Wordy or filler phrases, with a shorter replacement |
 | `repeated-word` | The same word twice in a row |
 | `vague-link` | Link text such as "here" that does not say where it goes |
@@ -314,6 +316,8 @@ The unit tests also check every Markdown file for writing that is hard to read. 
 | `heading-repeat` | Two headings with the same text in one file |
 
 Code blocks and inline code are ignored. The limits catch the worst cases, so passing does not prove that a page reads well. To keep a deliberate exception, such as a quotation, put `<!-- writing: allow long-sentence -->` on the line above it.
+
+An exception for `long-page` covers the whole file and goes on its first line. The files that were too long when the rule was added have one. Remove it once the file is cut or split, and do not add it to new files.
 
 ### Training data availability
 

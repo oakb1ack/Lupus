@@ -1,3 +1,4 @@
+<!-- writing: allow long-page -->
 # Independent review of Northern Range observations
 
 Use this checklist for [issue #1](https://github.com/oakb1ack/Lupus/issues/1). One researcher should transcribe each source before opening the project comparison files. The other should reconcile the two readings. A defensible decision can be to leave a record unresolved.

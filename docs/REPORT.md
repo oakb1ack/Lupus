@@ -1,3 +1,4 @@
+<!-- writing: allow long-page -->
 # Final report
 
 This report is in progress. The Introduction, Data, Model, Validation and Scenarios sections are written, and the references cover the sources cited so far. The remaining bullets say what is still to come and will be replaced by the finished text.

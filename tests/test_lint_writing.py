@@ -1,7 +1,7 @@
 """Check the writing rules, then apply them to every Markdown file."""
 import unittest
 
-from src.lint_writing import (MAX_PARAGRAPH_WORDS, MAX_SENTENCE_WORDS, PHRASES, ROOT, lint,
+from src.lint_writing import (MAX_PAGE_WORDS, MAX_PARAGRAPH_WORDS, MAX_SENTENCE_WORDS, PHRASES, ROOT, lint,
                               markdown_files, sentences)
 
 
@@ -27,6 +27,14 @@ class WritingRuleTests(unittest.TestCase):
         self.assertEqual(rules(full), [])
         self.assertEqual(rules(f'{full} {short}'), [(1, 'long-paragraph')])
         self.assertEqual(rules(f'{full}\n\n{short}'), [])
+
+    def test_page_limit_counts_all_visible_words(self):
+        full = '\n\n'.join(['# Elk herds', '| Two words |', *[sentence(8)] * ((MAX_PAGE_WORDS - 4) // 8)])
+        self.assertEqual(rules(full), [])
+        self.assertEqual(rules(f'{full}\n\nElk.'), [(1, 'long-page')])
+        self.assertEqual(rules(f'{full}\n\n```\nsome code\n```\n<!-- a comment -->'), [])
+        self.assertEqual(rules(f'<!-- writing: allow long-page -->\n{full}\n\nElk.'), [])
+        self.assertEqual(rules(f'<!-- writing: allow long-sentence -->\n{full}\n\nElk.'), [(1, 'long-page')])
 
     def test_abbreviations_do_not_end_sentences(self):
         self.assertEqual(len(sentences('See Fig. 5 and Smith et al. 2019 for counts. Elk fell.')), 2)

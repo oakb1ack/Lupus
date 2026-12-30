@@ -1,3 +1,4 @@
+<!-- writing: allow long-page -->
 # Northern Range audit · Issue 1
 
 **First prediction test.** Using information available at the forecast date, do wolf and elk indices, winter conditions and harvest improve next-year predictions of Northern Range wolf and elk indices over repeating the latest available value?

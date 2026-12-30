@@ -1,3 +1,4 @@
+<!-- writing: allow long-page -->
 # Report reference checks
 
 This page records who opened each source in the [report's reference list](REPORT.md#references) and what it says. `tests/test_report_references.py` fails if a source is cited but not listed, listed but not cited, or missing from this table.
