@@ -105,11 +105,11 @@ None of the fitted values is at a limit. They are the values that make this mode
 
 ### Are the values realistic?
 
-Partly. The [methods page](METHODS.md#comparison-with-published-estimates) compares each value with published ones and lists the sources.
+Partly. The [methods page](METHODS.md#comparison-with-published-estimates) compares each value with published ones and gives page numbers.
 
-- **Wolf loss** agrees with field data: about 21% a year in the model and about 20% in park reports.
-- **Growth and capacity** look low. Elk counts grew about 17% a year in the early 1970s, compared with about 5% in the model.
-- **Kill rates** are close to published ones while elk were plentiful. When elk are scarce, the model's rate falls to about 7 elk per wolf per year, compared with about 12 in park reports.
+- **Wolf loss** agrees with field data: about 21% a year in the model and about 20% for collared wolves in the park ([Smith et al. (2005)](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf)).
+- **Growth and capacity** look low. Elk counts grew about 17% a year from 1969 to 1975, compared with about 5% in the model. The model levels off at about 10,300 elk, but about 19,000 were counted in 1994 ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)).
+- **Kill rates** are close to published ones while elk were plentiful ([Smith et al. (2005)](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf)). When elk are scarce, the model's rate falls to about 7 elk per wolf per year, compared with a published figure of about 12 ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)).
 - **The two fixed numbers** have no direct published source. The 5,000 elk value is probably too high.
 
 ### Training and test years
@@ -195,6 +195,8 @@ The [reference checks](REFERENCES.md) record when each source was opened and wha
 - Mech, L. D. (2024). *Wolf population density: prey biomass limits via intrinsic factors*. Wildlife Biology, 2024(6), e01358. [https://doi.org/10.1002/wlb3.01358](https://doi.org/10.1002/wlb3.01358)
 - Menne, M. J., Durre, I., Korzeniewski, B., McNeill, S., Thomas, K., Yin, X., Anthony, S., Ray, R., Vose, R. S., Gleason, B. E., & Houston, T. G. (2012). *Global Historical Climatology Network - Daily (GHCN-Daily), Version 3*. NOAA National Climatic Data Center, station USC00489905. [https://doi.org/10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ) Accessed 30 December 2026.
 - National Park Service (2025). *Elk*. Yellowstone National Park, updated 18 April 2025. [Web page](https://www.nps.gov/yell/learn/nature/elk.htm) Accessed 30 December 2026.
+- Smith, D. W., Stahler, D. R., & Guernsey, D. S. (2005). *Yellowstone Wolf Project: Annual report, 2004*. National Park Service, Yellowstone Center for Resources, YCR-2005-02. [Report](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf)
+- White, P. J., Stahler, D. R., Smith, D. W., MacNulty, D. R., & Garrott, R. A. (2024). *Northern Yellowstone elk: Resilience and adaptation to changes in management policies and the ecosystem*. National Park Service. [Book](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)
 
 ## Figures and tables
 
