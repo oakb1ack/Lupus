@@ -1,4 +1,4 @@
-"""Check the Limitations and Conclusion of docs/REPORT.md against issue #60 and the files in reports/."""
+"""Check the Summary, Limitations and Conclusion of docs/REPORT.md against issues #60 and #68 and the files in reports/."""
 import re
 import unittest
 
@@ -20,6 +20,7 @@ class ConclusionTests(unittest.TestCase):
     def setUp(self):
         sections = report_sections()
         self.limits, self.conclusion = sections['Limitations'], sections['Conclusion']
+        self.summary = sections['Summary']
 
     def test_limits_cover_every_omission(self):
         for name in ('Migration', 'Age structure', 'Weather', 'Other prey', 'Other predators', 'Hunting'):
@@ -42,6 +43,15 @@ class ConclusionTests(unittest.TestCase):
         self.assertIn(f'from {min(none):.0f}% to {max(none):.0f}%', self.conclusion)
         for key in LEVELS[2:]:
             self.assertLess(max(found[key]) - min(found[key]), 6)
+
+    def test_summary_is_short_and_matches_the_results(self):
+        self.assertLessEqual(len(self.summary.split()), 200)
+        effects = percents('scenario_summary', 'elk_difference_percent')
+        ranges = percents('scenario_sensitivity', 'percent_difference')[LEVELS[1]]
+        self.assertIn(f'{effects[LEVELS[1]][0]:.0f}% more elk than the baseline', self.summary)
+        self.assertIn(f'between {min(ranges):.0f}% and {max(ranges):.0f}%', self.summary)
+        self.assertIn(f'0.04 per year left {-effects[LEVELS[3]][0]:.0f}% fewer', self.summary)
+        self.assertIn('describe the model, not the real park', self.summary)
 
     def test_conclusion_is_about_the_model_and_has_two_or_three_steps(self):
         self.assertIn('describe the model, not Yellowstone', self.conclusion)
