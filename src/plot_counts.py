@@ -1,11 +1,10 @@
 """Plot the published elk and wolf counts. Needs matplotlib; see requirements-plots.txt."""
 from math import isnan, nan
 
-from src.figures import BLUE, MUTED, ORANGE, panels, shade_gap, write
+from src.figures import LINE, MUTED, PUBLISHED, panels, shade_gap, write
 from src.validate import ROOT, SPECIES, read_data
 
 FIGURE = ROOT/'reports/published_counts.png'
-COLORS = {'elk': BLUE, 'wolves': ORANGE}
 
 
 def series(data, species):
@@ -17,12 +16,10 @@ def series(data, species):
 
 
 def draw(data):
-    figure = panels('Published Northern Range elk and wolf counts',
-                    'Source: Mech (2024), Table 2. Each panel has its own scale.', data)
+    figure = panels(data)
     for ax, species in zip(figure.axes, SPECIES):
         years, counts = series(data, species)
-        ax.plot(years, counts, color=COLORS[species], linewidth=2, marker='o', markersize=5,
-                markeredgecolor='white', markeredgewidth=.8, solid_capstyle='round')
+        ax.plot(years, counts, **LINE, **PUBLISHED)
         ax.set_ylim(0, 1.12*max(n for n in counts if not isnan(n)))
         for year, count in zip(years, counts):
             if isnan(count):
@@ -31,6 +28,11 @@ def draw(data):
                             xytext=(-24, 0), textcoords='offset points',
                             ha='right', va='center', color=MUTED, fontsize=9)
     return figure
+
+
+def build():
+    """Return the figure from the committed data, for src.lint_figures."""
+    return draw(read_data())
 
 
 def save(data, path):
