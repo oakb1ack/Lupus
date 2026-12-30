@@ -1,6 +1,6 @@
 # Final report
 
-This report is in progress. The Data and Model sections are written. The remaining bullets say what is still to come and will be replaced by the finished text.
+This report is in progress. The Data and Model sections are written, and the references cover the sources cited so far. The remaining bullets say what is still to come and will be replaced by the finished text.
 
 ## Question
 
@@ -29,10 +29,17 @@ The table gives no elk value for 2023. We left it blank instead of estimating it
 We treat these numbers as indices, meaning that they track the size of each population but may not be exact totals. Three things are not confirmed:
 
 - **How the elk values were produced.** The source does not say whether they are separate raw surveys or were smoothed or filled in using other years. If they were, neighboring years are not independent.
-- **What each survey covered.** The source does not document the survey areas or dates behind the elk values, or whether they were corrected for missed animals. They are not counts of the whole northern herd, which also uses land outside the park.
+- **What each survey covered.** The source does not document the survey areas or dates behind the elk values, or whether they were corrected for missed animals. They are not counts of the whole northern herd, which also uses land outside the park ([National Park Service (2025)](https://www.nps.gov/yell/learn/nature/elk.htm)).
 - **When each value became public.** The table was published in 2024, so we cannot assume that a forecaster had these exact values in earlier years.
 
 The [data audit](../data/AUDIT.md) records what has been checked against other sources.
+
+### Winter and harvest data
+
+Two more data sets are used only in a [side test](ROADMAP.md#first-experiment-completed) of whether they improve one-year forecasts. The model described below does not use them.
+
+- **Snow.** Average December to March snow depth at Mammoth, Wyoming, for winters ending in 1995 to 2022, except 2006, which has too few readings. We calculated it from daily records published by the National Oceanic and Atmospheric Administration (NOAA) ([Menne et al. (2012)](https://doi.org/10.7289/V5D21VHZ)).
+- **Elk harvest.** Yearly totals from 2004 to 2017, from Table 4 of a report prepared by Montana Fish, Wildlife & Parks ([Loveless (2019)](https://bloximages.chicago2.vip.townnews.com/helenair.com/content/tncms/assets/v3/editorial/2/42/242aa89c-d731-5ca3-aab4-ba9f4d9334a7/5ca685e1acd0e.pdf.pdf#page=4)). They cover the whole northern herd, not only elk counted in the park.
 
 ## Model
 
@@ -153,8 +160,12 @@ The yearly numbers are in [`scenario_wolves.csv`](../reports/scenario_wolves.csv
 
 ## References
 
-- Use one citation style for every dataset and source behind an outside factual claim. Begin with Mech (2024), Table 2, for the population series, and check each DOI or link against the claim it supports ([#61](https://github.com/oakb1ack/Lupus/issues/61)).
-- Credit NPS, Montana FWP and NOAA for the specific data they supplied; ensure each in-text citation has a reference and remove uncited references.
+The [reference checks](REFERENCES.md) record when each source was opened and what it supports.
+
+- Loveless, K. (2019). *2019 late winter classification of northern Yellowstone elk*. Montana Fish, Wildlife & Parks, for the Northern Yellowstone Cooperative Wildlife Working Group. [Report, p. 4](https://bloximages.chicago2.vip.townnews.com/helenair.com/content/tncms/assets/v3/editorial/2/42/242aa89c-d731-5ca3-aab4-ba9f4d9334a7/5ca685e1acd0e.pdf.pdf#page=4)
+- Mech, L. D. (2024). *Wolf population density: prey biomass limits via intrinsic factors*. Wildlife Biology, 2024(6), e01358. [https://doi.org/10.1002/wlb3.01358](https://doi.org/10.1002/wlb3.01358)
+- Menne, M. J., Durre, I., Korzeniewski, B., McNeill, S., Thomas, K., Yin, X., Anthony, S., Ray, R., Vose, R. S., Gleason, B. E., & Houston, T. G. (2012). *Global Historical Climatology Network - Daily (GHCN-Daily), Version 3*. NOAA National Climatic Data Center, station USC00489905. [https://doi.org/10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ) Accessed 30 December 2026.
+- National Park Service (2025). *Elk*. Yellowstone National Park, updated 18 April 2025. [Web page](https://www.nps.gov/yell/learn/nature/elk.htm) Accessed 30 December 2026.
 
 ## Figures and tables
 
