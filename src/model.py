@@ -45,14 +45,21 @@ def at_bounds(params):
     return found
 
 
-def training_error(params, training):
-    """Return the sum of squared log errors over one-year steps, the quantity fit minimizes."""
+def training_error(params, training, **constants):
+    """Return the sum of squared log errors over one-year steps, the quantity fit minimizes.
+
+    constants can replace the fixed half_saturation and conversion.
+    """
     # Equal weight for proportional errors across species and years.
     return sum(log(a/b)**2 for x, y in zip(training, training[1:])
-               for a, b in zip(advance(x, params), y))
+               for a, b in zip(advance(x, params, **constants), y))
 
 
-def fit(training):
+def fit(training, *, extra_starts=(), **constants):
+    """Return the parameters with the lowest training error found from several starting guesses.
+
+    extra_starts adds guesses to the usual three. constants are passed to training_error.
+    """
     if len(training) < 2 or any(
         len(pair) != 2 or any(x is None or not isfinite(x) or x <= 0 for x in pair)
         for pair in training
@@ -60,7 +67,7 @@ def fit(training):
         raise ValueError('Log-error fitting requires at least two positive population pairs')
 
     def objective(p):
-        return training_error(p, training)
+        return training_error(p, training, **constants)
 
     bounds = list(PARAMETER_BOUNDS.values())
     def search(start):
@@ -81,4 +88,4 @@ def fit(training):
         return best, p
 
     return min(search(p) for p in ([.18,16000,24,.25], [.05,8000,10,.1],
-                                   [.3,25000,35,.45]))[1]
+                                   [.3,25000,35,.45], *map(list, extra_starts)))[1]

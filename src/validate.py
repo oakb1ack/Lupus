@@ -20,13 +20,13 @@ def read_data():
                 for r in csv.DictReader(f)}
 
 
-def evaluate(data, params):
+def evaluate(data, params, **constants):
     trajectory = data[CUTOFF]
     rows = []
     for year in range(CUTOFF+1, max(data)+1):
         previous = data[year-1]
-        step = advance(previous, params)
-        trajectory = advance(trajectory, params)
+        step = advance(previous, params, **constants)
+        trajectory = advance(trajectory, params, **constants)
         for i, species in enumerate(SPECIES):
             actual = data[year][i]
             if actual is not None:

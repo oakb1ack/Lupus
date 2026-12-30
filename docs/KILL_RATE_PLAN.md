@@ -1,6 +1,6 @@
 # Plan: test a lower elk number for the wolf kill rate
 
-**Status:** proposed on 30 December 2026 for [issue #108](https://github.com/oakb1ack/Lupus/issues/108). We both approve this page before running anything. Any later change needs a dated note saying why.
+**Status:** approved on 30 December 2026 by oakb1ack and rom375 in [PR #110](https://github.com/oakb1ack/Lupus/pull/110), for [issue #108](https://github.com/oakb1ack/Lupus/issues/108). No values had been fitted before then. Any later change needs a dated note saying why.
 
 ## Why
 
