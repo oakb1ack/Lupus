@@ -1,3 +1,4 @@
+<!-- writing: allow long-page -->
 # Baseline and scenarios
 
 **Status:** approved by both collaborators on 30 December 2026, before any scenario was run ([issue #49](https://github.com/oakb1ack/Lupus/issues/49)). Any later change needs a dated note saying why.
