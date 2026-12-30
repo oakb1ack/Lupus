@@ -38,6 +38,8 @@ Our model cannot settle that debate. The forecast test checks how well the model
 
 The model uses one published elk count and one published wolf count per year for Yellowstone’s Northern Range. Both come from Table 2 of [Mech (2024)](https://doi.org/10.1002/wlb3.01358), which credits the Yellowstone Center for Resources, National Park Service. The series covers 1995 to 2023, 29 years. We copied the values without adjusting them and kept the table’s year labels. Our copy is [`data/northern_range.csv`](../data/northern_range.csv).
 
+**Table 1.** Published counts in the first and last years of the series and in 2014, the last year used for fitting.
+
 | Year | Elk | Wolves |
 |---|---|---|
 | 1995 | 16,274 | 21 |
@@ -91,6 +93,8 @@ $$E \leftarrow E \exp\left(\frac{a}{52}\right)$$
 
 $$W \leftarrow W \exp\left(\frac{b}{52}\right)$$
 
+**Table 2.** Symbols used in the equations.
+
 | Symbol | Meaning | Unit |
 |---|---|---|
 | $E$ | Elk population | elk |
@@ -116,7 +120,7 @@ Four values are estimated from the counts: $r$, $K$, $m$ and $\text{loss}$. We l
 
 The search stays inside limits set in advance.
 
-**Table 1.** Fitted values, rounded from [`reports/fitted_parameters.csv`](../reports/fitted_parameters.csv), and the limits of the search.
+**Table 3.** Fitted values, rounded from [`reports/fitted_parameters.csv`](../reports/fitted_parameters.csv), and the limits of the search.
 
 | Parameter | Fitted value | Search limits |
 |---|---|---|
@@ -153,9 +157,9 @@ This section asks whether the model can predict counts it was not fitted to. It 
 
 ### Forecast errors
 
-The model was fitted to counts through 2014 and tested on [later years](#training-and-test-years). Each forecast is compared with repeating the count it started from. Table 3 shows two measures of error, in animals. Mean absolute error (MAE) is the average size of the misses. Root mean squared error (RMSE) is similar but gives large misses more weight. Lower is better for both.
+The model was fitted to counts through 2014 and tested on [later years](#training-and-test-years). Each forecast is compared with repeating the count it started from. Table 4 shows two measures of error, in animals. Mean absolute error (MAE) is the average size of the misses. Root mean squared error (RMSE) is similar but gives large misses more weight. Lower is better for both.
 
-**Table 3.** Average forecast errors for elk, 2015 to 2022, and wolves, 2015 to 2023, calculated from [`predictions.csv`](../reports/predictions.csv).
+**Table 4.** Average forecast errors for elk, 2015 to 2022, and wolves, 2015 to 2023, calculated from [`predictions.csv`](../reports/predictions.csv).
 
 | Species | Forecast | MAE | RMSE |
 |---|---|---|---|
@@ -176,7 +180,7 @@ The model was closer in some single years. Its one-year forecasts beat last year
 
 ### Direction of the errors
 
-**Table 4.** Average errors with their sign, from [`forecast_errors.csv`](../reports/forecast_errors.csv). A minus sign means that the forecast was too low.
+**Table 5.** Average errors with their sign, from [`forecast_errors.csv`](../reports/forecast_errors.csv). A minus sign means that the forecast was too low.
 
 | One-year forecasts | Too low | Average error (animals) | Average error (%) |
 |---|---|---|---|
@@ -193,7 +197,7 @@ The methods page lists [possible reasons](METHODS.md#why-one-year-elk-forecasts-
 
 We also tested the fitting method on made-up data, where the true values are known. We created 20 sets of data with random changes in the populations and random counting errors, then fitted the model to each.
 
-**Table 5.** True and fitted values with both kinds of random error, from [`synthetic_recovery_seeds.csv`](../reports/synthetic_recovery_seeds.csv).
+**Table 6.** True and fitted values with both kinds of random error, from [`synthetic_recovery_seeds.csv`](../reports/synthetic_recovery_seeds.csv).
 
 | Value | True | Median fitted | Middle half of the fits |
 |---|---|---|---|
@@ -214,7 +218,7 @@ This test checks the fitting method only. It does not show that the model descri
 
 Each scenario changes one thing and is compared with a baseline that keeps everything else the same.
 
-**Table 6.** Baseline and scenario settings, from the [approved plan](SCENARIOS.md).
+**Table 7.** Baseline and scenario settings, from the [approved plan](SCENARIOS.md).
 
 | Setting | Value |
 |---|---|
@@ -231,7 +235,7 @@ In scenario A, only the starting number of wolves is set. The model then decides
 
 These are the first runs of the [approved plan](SCENARIOS.md). The [sensitivity tests](#sensitivity-tests) below check how much they depend on the parameter values. They show how this model behaves, not what would happen in Yellowstone.
 
-**Table 7.** Scenario outcomes, rounded from [`scenario_summary.csv`](../reports/scenario_summary.csv).
+**Table 8.** Scenario outcomes, rounded from [`scenario_summary.csv`](../reports/scenario_summary.csv).
 
 | Run | Elk in year 20 | Difference from baseline | Lowest elk (year) | Wolves in year 20 |
 |---|---|---|---|---|
@@ -247,7 +251,7 @@ These are the first runs of the [approved plan](SCENARIOS.md). The [sensitivity 
 
 The size of the difference changes over time.
 
-**Table 8.** Differences from the baseline over time, from [`scenario_wolves.csv`](../reports/scenario_wolves.csv) and [`scenario_harvest.csv`](../reports/scenario_harvest.csv). A plus sign means more animals than the baseline in the same year.
+**Table 9.** Differences from the baseline over time, from [`scenario_wolves.csv`](../reports/scenario_wolves.csv) and [`scenario_harvest.csv`](../reports/scenario_harvest.csv). A plus sign means more animals than the baseline in the same year.
 
 | Difference from baseline | Elk, year 5 | Elk, year 10 | Elk, year 20 | Wolves, year 5 | Wolves, year 10 | Wolves, year 20 |
 |---|---|---|---|---|---|---|
@@ -270,9 +274,9 @@ We repeated both scenarios with 18 other sets of values: 12 that change one inpu
 
 **The direction held in every run.** Fewer wolves always meant more elk than the baseline, and added removal always meant fewer. This was [expected](#why-the-scenarios-behave-this-way) and is not strong evidence about Yellowstone.
 
-**The size of the wolf effect is uncertain. The size of the removal effect barely changes.** Table 9 shows the ranges.
+**The size of the wolf effect is uncertain. The size of the removal effect barely changes.** Table 10 shows the ranges.
 
-**Table 9.** Difference in year 20 elk from the baseline, from [`scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv).
+**Table 10.** Difference in year 20 elk from the baseline, from [`scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv).
 
 | Scenario level | Fitted values | One input changed by 20% | Wider sets |
 |---|---|---|---|
@@ -368,14 +372,15 @@ Ready means the source file is in the repository. The tables still need to be la
 | Item | Section | Backing or planned file | Status |
 |---|---|---|---|
 | Figure 1. Published counts | Data | [`reports/published_counts.png`](../reports/published_counts.png) | Ready |
-| Table 1. Fitted parameters | Model | [`reports/fitted_parameters.csv`](../reports/fitted_parameters.csv) | Ready |
-| Table 2. Parameters beside published estimates | Model | [`docs/METHODS.md`](METHODS.md#comparison-with-published-estimates) | Ready |
+| Table 1. Counts in three years | Data | [`data/northern_range.csv`](../data/northern_range.csv) | Ready |
+| Table 2. Symbols | Model | [`docs/METHODS.md`](METHODS.md#model-assumptions) | Ready |
+| Table 3. Fitted parameters | Model | [`reports/fitted_parameters.csv`](../reports/fitted_parameters.csv) | Ready |
 | Figure 2. Forecasts against published counts | Validation | [`reports/published_forecasts.png`](../reports/published_forecasts.png) | Ready |
-| Table 3. Average forecast errors | Validation | [`reports/predictions.csv`](../reports/predictions.csv) | Ready |
-| Table 4. Direction of forecast errors | Validation | [`reports/forecast_errors.csv`](../reports/forecast_errors.csv) | Ready |
-| Table 5. Recovery of known parameters | Validation | [`reports/synthetic_recovery_seeds.csv`](../reports/synthetic_recovery_seeds.csv) | Ready |
-| Table 6. Baseline and scenario settings | Scenarios | [`docs/SCENARIOS.md`](SCENARIOS.md) | Ready |
+| Table 4. Average forecast errors | Validation | [`reports/predictions.csv`](../reports/predictions.csv) | Ready |
+| Table 5. Direction of forecast errors | Validation | [`reports/forecast_errors.csv`](../reports/forecast_errors.csv) | Ready |
+| Table 6. Recovery of known parameters | Validation | [`reports/synthetic_recovery_seeds.csv`](../reports/synthetic_recovery_seeds.csv) | Ready |
+| Table 7. Baseline and scenario settings | Scenarios | [`docs/SCENARIOS.md`](SCENARIOS.md) | Ready |
 | Figure 3. Scenario paths (main figure) | Scenarios | [`reports/scenarios.png`](../reports/scenarios.png) | Ready |
-| Table 7. Scenario outcomes | Scenarios | [`reports/scenario_summary.csv`](../reports/scenario_summary.csv) | Ready |
-| Table 8. Scenario differences over time | Scenarios | [`reports/scenario_wolves.csv`](../reports/scenario_wolves.csv), [`reports/scenario_harvest.csv`](../reports/scenario_harvest.csv) | Ready |
-| Table 9. Sensitivity to parameters | Scenarios | [`reports/scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv) | Ready |
+| Table 8. Scenario outcomes | Scenarios | [`reports/scenario_summary.csv`](../reports/scenario_summary.csv) | Ready |
+| Table 9. Scenario differences over time | Scenarios | [`reports/scenario_wolves.csv`](../reports/scenario_wolves.csv), [`reports/scenario_harvest.csv`](../reports/scenario_harvest.csv) | Ready |
+| Table 10. Sensitivity to parameters | Scenarios | [`reports/scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv) | Ready |

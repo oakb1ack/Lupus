@@ -274,6 +274,29 @@ All are National Park Service reports. Page numbers are PDF pages.
 
 We read these reports, not the journal articles they cite. Several of those are behind paywalls and should be checked before the final report quotes them.
 
+## Report as a PDF
+
+To build a PDF of the [report](REPORT.md), run:
+
+```sh
+python3 -m pip install -r requirements-pdf.txt
+python3 -m src.report_pdf
+```
+
+The file is saved as `build/loba-report.pdf`. Git ignores that folder, so drafts are not committed. Pandoc reads the Markdown and Typst lays out the pages. The first command installs both.
+
+The pages follow the style of an IEEE conference paper: two columns, a Times-style font, numbered sections and equations, and sources numbered in the order they are cited. We matched the style ourselves and did not use the official IEEE template. The title, authors and index terms are set at the top of `src/report_pdf.py`. A "Summary" section in the report becomes the abstract.
+
+When you add a source to the report, also add its IEEE form to `src/report_references.py`. A test fails if one is missing.
+
+Links to project files open on GitHub. For a release, use its tag, so that the links keep showing the same version:
+
+```sh
+python3 -m src.report_pdf --ref v1.0
+```
+
+The PDF leaves out the "Figures and tables" list, which is only for planning. Figures and wide tables move to the top of a page, so they may appear slightly before or after the text around them. Each pull request also builds the PDF. To download it, open the "Report PDF" check on GitHub, choose Summary and look under Artifacts.
+
 ## Continuous integration
 
 GitHub Actions runs on pull requests and pushes to main or audit branches. Run these checks from the repository root with Python 3.14. The report check uses the committed observations and needs no network access.
@@ -299,6 +322,9 @@ test -z "$(git ls-files --others --exclude-standard reports/)"
 python3 -m pip install -r requirements-plots.txt
 python3 -m unittest tests.test_lint_figures tests.test_plot_counts tests.test_plot_fit_surface tests.test_plot_forecasts tests.test_plot_scenarios
 python3 -m src.lint_figures
+python3 -m pip install -r requirements-pdf.txt
+python3 -m unittest tests.test_report_pdf
+python3 -m src.report_pdf
 ```
 
 Review changes to generated reports alongside the inputs or code that caused them. The audit tests preserve known disagreements between sources. Update the corresponding evidence when a discrepancy is resolved.
