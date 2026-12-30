@@ -1,3 +1,4 @@
+<!-- writing: allow long-page -->
 # Final report
 
 This is an outline. The bullets say what each section will cover and will be replaced by the finished text.

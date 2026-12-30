@@ -1,3 +1,4 @@
+<!-- writing: allow long-page -->
 # Loba | Yellowstone research plan
 
 ## First prediction test

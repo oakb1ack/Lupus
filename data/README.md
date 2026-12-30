@@ -1,3 +1,4 @@
+<!-- writing: allow long-page -->
 # Northern Range data review
 
 These files are staged separately from fitted model inputs. Blanks indicate excluded or unavailable values. Check dates, coverage and publication timing before joining. Follow [the audit](https://github.com/oakb1ack/Lupus/issues/1).

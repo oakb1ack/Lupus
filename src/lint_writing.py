@@ -2,6 +2,7 @@
 
 To keep a deliberate exception, put a comment naming the rule on the line above:
 <!-- writing: allow long-sentence -->
+An exception for long-page covers the whole file, so put it at the top.
 """
 import re
 import subprocess
@@ -12,6 +13,7 @@ from typing import NamedTuple
 ROOT = Path(__file__).resolve().parents[1]
 MAX_SENTENCE_WORDS = 35
 MAX_PARAGRAPH_WORDS = 110
+MAX_PAGE_WORDS = 500
 
 # Each phrase maps to what to write instead.
 PHRASES = {
@@ -118,7 +120,7 @@ def excerpt(text, words=8):
 
 def lint(text):
     """Return the findings for one Markdown document, in line order."""
-    found, level, titles, allowed = [], 0, {}, {}
+    found, level, titles, allowed, total = [], 0, {}, {}, 0
 
     def add(line, rule, message):
         if rule not in allowed.get(start, ()):
@@ -146,6 +148,7 @@ def lint(text):
                 add(at, 'vague-link', f'"{label}" does not say where the link goes')
 
         words = plain(raw)
+        total += count_words(words)
         for phrase, advice in PHRASES.items():
             pattern = r'\b' + phrase.replace(' ', r'\s+') + r'\b'
             for match in re.finditer(pattern, words, re.I):
@@ -161,6 +164,9 @@ def lint(text):
         if kind in ('paragraph', 'item') and count_words(words) > MAX_PARAGRAPH_WORDS:
             add(line, 'long-paragraph', f'{count_words(words)} words (limit {MAX_PARAGRAPH_WORDS}), '
                                         f'break it up: "{excerpt(words)}"')
+    if total > MAX_PAGE_WORDS and not any('long-page' in rules for rules in allowed.values()):
+        found.append(Finding(1, 'long-page', f'{total} words (limit {MAX_PAGE_WORDS}), '
+                                             'cut it or split it into separate files'))
     return sorted(found)
 
 
