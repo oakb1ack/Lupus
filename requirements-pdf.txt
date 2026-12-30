@@ -1,0 +1,3 @@
+# Optional. Only the PDF of the report needs these. Exact versions give everyone the same pages.
+pypandoc_binary==1.17
+typst==0.15.2
