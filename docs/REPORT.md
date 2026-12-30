@@ -241,6 +241,10 @@ These are the first runs of the [approved plan](SCENARIOS.md). The [sensitivity 
 | B. Removal rate 0.02 | 664 | −290 (−30%) | 608 (13) | 1.9 |
 | B. Removal rate 0.04 | 459 | −495 (−52%) | 458 (18) | 1.6 |
 
+![Simulated elk and wolves over 20 years for the baseline and four scenario levels, and the range of year 20 elk differences in the sensitivity tests.](../reports/scenarios.png)
+
+**Figure 3.** Simulations, not observations or forecasts. Every run starts from the published 2022 counts of 1,727 elk and 60 wolves, unless it changes the wolves. The left panels show (A) elk and (C) wolves when the model starts with 30 or no wolves. The right panels show (B) elk and (D) wolves when elk are removed at a rate of 0.02 or 0.04 per year. Panel (E) shows how far elk in year 20 are above or below the baseline. Diamonds use the fitted values, and bars show the lowest and highest results in each [sensitivity test](#sensitivity-tests). The bars are not confidence intervals.
+
 The size of the difference changes over time.
 
 **Table 8.** Differences from the baseline over time, from [`scenario_wolves.csv`](../reports/scenario_wolves.csv) and [`scenario_harvest.csv`](../reports/scenario_harvest.csv). A plus sign means more animals than the baseline in the same year.
@@ -258,7 +262,7 @@ The size of the difference changes over time.
 
 **Wolves nearly disappear in every run that starts with them.** Even the baseline falls from 60 wolves to about 2. Published wolf counts did not do this: they rose from 42 in 2014 to 69 in 2023. This is a reason to doubt the baseline as a picture of the real park.
 
-The yearly numbers are in [`scenario_wolves.csv`](../reports/scenario_wolves.csv) and [`scenario_harvest.csv`](../reports/scenario_harvest.csv).
+The yearly numbers are in [`scenario_wolves.csv`](../reports/scenario_wolves.csv) and [`scenario_harvest.csv`](../reports/scenario_harvest.csv). The methods page gives the [command that rebuilds Figure 3](METHODS.md#scenario-figure).
 
 ### Sensitivity tests
 
@@ -320,7 +324,7 @@ The [reference checks](REFERENCES.md) record when each source was opened and wha
 
 ## Figures and tables
 
-Ready means the source file is in the repository. The tables still need to be laid out for the report. File names for missing items come from their issues, except those marked with an asterisk, which are suggestions.
+Ready means the source file is in the repository. The tables still need to be laid out for the report.
 
 | Item | Section | Backing or planned file | Status |
 |---|---|---|---|
@@ -332,7 +336,7 @@ Ready means the source file is in the repository. The tables still need to be la
 | Table 4. Direction of forecast errors | Validation | [`reports/forecast_errors.csv`](../reports/forecast_errors.csv) | Ready |
 | Table 5. Recovery of known parameters | Validation | [`reports/synthetic_recovery_seeds.csv`](../reports/synthetic_recovery_seeds.csv) | Ready |
 | Table 6. Baseline and scenario settings | Scenarios | [`docs/SCENARIOS.md`](SCENARIOS.md) | Ready |
-| Figure 3. Scenario paths (main figure) | Scenarios | `reports/scenarios.png`*, drawn from `reports/scenario_wolves.csv` and `reports/scenario_harvest.csv` | Missing, [#57](https://github.com/oakb1ack/Lupus/issues/57) |
+| Figure 3. Scenario paths (main figure) | Scenarios | [`reports/scenarios.png`](../reports/scenarios.png) | Ready |
 | Table 7. Scenario outcomes | Scenarios | [`reports/scenario_summary.csv`](../reports/scenario_summary.csv) | Ready |
 | Table 8. Scenario differences over time | Scenarios | [`reports/scenario_wolves.csv`](../reports/scenario_wolves.csv), [`reports/scenario_harvest.csv`](../reports/scenario_harvest.csv) | Ready |
 | Table 9. Sensitivity to parameters | Scenarios | [`reports/scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv) | Ready |

@@ -19,20 +19,24 @@ def blank(height):
     return Figure(figsize=(WIDTH, height), dpi=DPI, facecolor='white', layout='constrained')
 
 
+def style_panel(ax, letter, title, grid='y'):
+    """Give one lettered panel the shared title, grid and frame."""
+    ax.set_title(f'{letter}  {title}', loc='left', color=INK, fontsize=12, fontweight='bold')
+    ax.grid(axis=grid, color=GRID, linewidth=.8)
+    ax.set_axisbelow(True)
+    ax.spines[['top', 'right', 'left']].set_visible(False)
+    ax.spines['bottom'].set_color(GRID)
+    ax.tick_params(colors=MUTED, length=0, labelbottom=True)
+
+
 def panels(years):
     """Return a figure with one lettered panel per species, sharing the year axis."""
     figure = blank(6)
     axes = figure.subplots(2, 1, sharex=True)
     for letter, ax, species in zip('AB', axes, SPECIES):
-        ax.set_title(f'{letter}  {species.capitalize()}', loc='left', color=INK, fontsize=12,
-                     fontweight='bold')
+        style_panel(ax, letter, species.capitalize())
         ax.set_ylabel(f'Number of {species}', color=MUTED)
         ax.yaxis.set_major_formatter('{x:,.0f}')
-        ax.grid(axis='y', color=GRID, linewidth=.8)
-        ax.set_axisbelow(True)
-        ax.spines[['top', 'right', 'left']].set_visible(False)
-        ax.spines['bottom'].set_color(GRID)
-        ax.tick_params(colors=MUTED, length=0, labelbottom=True)
     axes[-1].set_xlim(min(years)-.7, max(years)+.7)
     axes[-1].set_xlabel('Year', color=MUTED)
     return figure
