@@ -247,6 +247,7 @@ python3 -m src.recovery
 python3 -m src.recovery_seeds
 python3 -m src.scenario_wolves
 python3 -m src.scenario_harvest
+python3 -m src.scenario_summary
 python3 -m src.scenario_sensitivity
 python3 -m src.snow_audit
 git diff --exit-code -- data/snow_comparison.csv

@@ -134,6 +134,8 @@ Each is compared with repeating its starting count. This is a test on past data,
 
 These are the first runs of the [approved plan](SCENARIOS.md). The [sensitivity tests](#sensitivity-tests) below check how much they depend on the parameter values. They show how this model behaves, not what would happen in Yellowstone.
 
+**Table 7.** Scenario outcomes, rounded from [`scenario_summary.csv`](../reports/scenario_summary.csv).
+
 | Run | Elk in year 20 | Difference from baseline | Lowest elk (year) | Wolves in year 20 |
 |---|---|---|---|---|
 | Baseline, 60 wolves | 954 | | 760 (11) | 2.4 |
@@ -213,7 +215,5 @@ Ready means the source file is in the repository. The tables still need to be la
 | Table 5. Recovery of known parameters | Validation | [`reports/synthetic_recovery_seeds.csv`](../reports/synthetic_recovery_seeds.csv) | Ready |
 | Table 6. Baseline and scenario settings | Scenarios | [`docs/SCENARIOS.md`](SCENARIOS.md) | Ready |
 | Figure 3. Scenario paths (main figure) | Scenarios | `reports/scenarios.png`*, drawn from `reports/scenario_wolves.csv` and `reports/scenario_harvest.csv` | Missing, [#57](https://github.com/oakb1ack/Lupus/issues/57) |
-| Table 7. Scenario outcomes | Scenarios | `reports/scenario_summary.csv` | Missing, [#66](https://github.com/oakb1ack/Lupus/issues/66) |
+| Table 7. Scenario outcomes | Scenarios | [`reports/scenario_summary.csv`](../reports/scenario_summary.csv) | Ready |
 | Table 8. Sensitivity to parameters | Scenarios | [`reports/scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv) | Ready |
-
-Figure 3 and Table 7 also need the scenario runs in [#51](https://github.com/oakb1ack/Lupus/issues/51) and [#53](https://github.com/oakb1ack/Lupus/issues/53).
