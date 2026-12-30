@@ -41,7 +41,24 @@ jobs:
           python -m src.survey_calendar
           python -m src.recovery
           python -m src.recovery_seeds
+          python -m src.scenario_wolves
+          python -m src.scenario_harvest
+          python -m src.scenario_summary
+          python -m src.scenario_sensitivity
+          python -m src.kill_rate_test
           python -m src.snow_audit
           git diff --exit-code -- data/snow_comparison.csv
           git diff --exit-code -- reports/
           test -z "$(git ls-files --others --exclude-standard reports/)"
+
+  figures:
+    name: Figure checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements-plots.txt
+      - run: python -m unittest tests.test_lint_figures tests.test_plot_counts tests.test_plot_fit_surface tests.test_plot_forecasts
+      - run: python -m src.lint_figures

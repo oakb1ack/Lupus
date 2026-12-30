@@ -76,6 +76,8 @@ Week 1 matches the hand calculation, and week 52 matches `advance`. The yearly e
 
 ![Published Northern Range elk and wolf counts by year, in separate panels. Elk have no 2023 value.](../reports/published_counts.png)
 
+**Caption.** Published Northern Range counts of (A) elk, 1995–2022, and (B) wolves, 1995–2023. Shading marks the missing 2023 elk value. Each panel has its own scale. Source: Mech (2024), Table 2.
+
 The published elk count fell from 16,274 in 1995 to 1,727 in 2022, a drop of 89%, with 2017 the only year that rose. Most of the fall came before 2012, and the count changed much less from year to year after that. The published wolf count rose from 21 in 1995 to 98 in 2003, then reached a second high of 94 in 2007. It fell to 34 by 2012 and has varied between 33 and 79 since, ending at 69 in 2023.
 
 These sentences describe the published values and do not say what caused them. The missing 2023 elk value is left as a gap. Figures are the only part of the project that needs a package. To rebuild this one, run:
@@ -84,6 +86,38 @@ These sentences describe the published values and do not say what caused them. T
 python3 -m pip install -r requirements-plots.txt
 python3 -m src.plot_counts
 ```
+
+### Figure checks
+
+All report figures share one format, set in `src/figures.py`. With the plotting package installed, run `python3 -m src.lint_figures` to list any problems.
+
+| Rule | What each figure needs | Basis |
+|---|---|---|
+| `size` | 7.5 inches wide, at most 8.75 high | PLOS maximum |
+| `resolution` | 300 dots per inch | PLOS |
+| `title-in-image` | Title and source in the caption, not the image | PLOS, Cambridge |
+| `text-size` | Text from 8 to 12 points | PLOS |
+| `font` | One font, DejaVu Sans | Project choice |
+| `line-width` | Lines at least 1 point wide | Cambridge |
+| `contrast` | Contrast with white of 3 for lines and 4.5 for text | WCAG |
+| `color-only` | Lines in a panel that differ by style or marker, not only color | Cambridge advice on color blindness, made stricter |
+| `background` | Plain white background | Cambridge |
+| `panel-letter` | A, B and so on at the start of each panel title | Both papers below |
+| `axis-label` | A label for every axis; panels may share one | Both papers below |
+| `frame` | No top or right border | Project choice |
+| `count-axis` | Axes labelled "Number of" start at zero | Project choice |
+| `series-style` | The same data drawn the same way in every figure | Project choice |
+| `legend-cover`, `text-overlap`, `text-cut-off` | Nothing hidden or cut off | Readability |
+| `caption` | Alt text and a caption that describes each panel letter | PLOS |
+| `file` | A saved image with the right size, drawn by a `src/plot_*.py` module | Reproducibility |
+
+The limits come from the [PLOS figure rules](https://journals.plos.org/plosone/s/figures), the [Cambridge artwork guide](https://cambridge.org/core/services/authors/journals-artwork-guide) and WCAG contrast rules for [graphics](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html) and [text](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html). Journals differ, so check the target journal before submitting. PLOS also requires TIFF or EPS files and Arial, Times or Symbol. We keep PNG files for the web and DejaVu Sans because it comes with matplotlib and looks the same on every computer.
+
+We also compared the format with figures in two published studies of Yellowstone-area elk: [Tallian et al. (2017)](https://qanr.usu.edu/wild/labs/macnulty-lab/files/tallian-et-al-2017-functional-ecology.pdf#page=5), Figs. 2 and 3, and a [2014 study of elk and wolf colonization](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0102330), Figs. 1 and 4. Both use lettered panels, labelled axes and no overall title in the image. Both also show 95% intervals around fitted lines. Our forecasts have no intervals yet, and this check does not look for them.
+
+The checks cover lines and text. They do not check the contrast of bars, shaded bands or scatter points, whether the saved image matches the latest data, or whether a figure is the right one for its point. Look at each figure before committing it.
+
+To add a figure, create `src/plot_<name>.py` with `FIGURE`, the PNG path, and `build()`, which returns the figure. The check finds it automatically.
 
 ## Historical test
 
@@ -97,6 +131,20 @@ The Python model uses the 52 steps and two fixed constants described above. Boun
 
 Predictions start in 2015. One-year predictions use the previous published pair. Recursive predictions use only the 2014 pair. Each is compared with keeping its own starting counts unchanged. MAE averages absolute errors in animals. RMSE gives more weight to large errors. The short, correlated series does not support precise uncertainty estimates or causal conclusions. This retrospective test assesses prediction of published values only.
 
+### How growth and capacity trade off
+
+![Heatmap of training error for growth from 0 to 0.4 and capacity from 5,000 to 30,000 elk. A pale band of low error runs across every capacity.](../reports/fit_surface.png)
+
+**Caption.** Increase in the total training error, 1995–2014, compared with the fitted parameters. The circle marks the fitted growth and capacity. The dashed line shows the best growth value for each capacity. Maximum kills and wolf loss stay at their fitted values.
+
+There is one lowest point, but it lies in a long, flat valley rather than a clear dip. Total error stays within 1% of the minimum for some growth value at every capacity tested, and at the fitted capacity for any growth from 0 to 0.105 a year.
+
+This is only one slice of the problem. Letting maximum kills and wolf loss change too could only make the valley wider.
+
+The valley is so flat partly because wolves supply 96% of the total error, and growth and capacity barely affect one-year wolf forecasts. Elk errors are more informative. Setting growth to zero raises the squared elk error by 23%, although the total rises by less than 1%. So the elk counts do favor some growth, but the fit gives that evidence little weight. Treat the fitted growth and capacity as loosely determined.
+
+With the [plotting package](#published-counts) installed, run `python3 -m src.plot_fit_surface` to rebuild the figure.
+
 Run `python3 -m unittest` for model and historical checks. Future model comparisons should use rolling forecast origins and reserve new survey years for independent confirmation. Prioritize survey dates, coverage, detectability, winter severity and harvest before fitting additional species.
 
 See the [winter and hunting comparison](../reports/driver_predictions.csv) and [data source notes](../data/README.md).
@@ -105,7 +153,7 @@ See the [winter and hunting comparison](../reports/driver_predictions.csv) and [
 
 ![Published counts, one-year forecasts and forecasts from 2014 for elk and wolves, in separate panels.](../reports/published_forecasts.png)
 
-**Caption.** Published counts (solid), one-year forecasts (dashed) and forecasts made from the 2014 counts alone (dotted), for elk (2015–2022) and wolves (2015–2023). An unchanged count was closer on average in every comparison. For one-year forecasts, the mean absolute error is 174 elk against 87 when repeating the previous count, and 13 wolves against 12. For forecasts from 2014, it is 346 elk against 248 when repeating the 2014 count, and 28 wolves against 14.
+**Caption.** Published counts (solid), one-year forecasts (dashed) and forecasts made from the 2014 counts alone (dotted), for (A) elk, 2015–2022, and (B) wolves, 2015–2023. Shading marks the missing 2023 elk value. Each panel has its own scale. Parameters were fitted to 1995–2014. Published counts: Mech (2024), Table 2. An unchanged count was closer on average in every comparison. For one-year forecasts, the mean absolute error is 174 elk against 87 when repeating the previous count, and 13 wolves against 12. For forecasts from 2014, it is 346 elk against 248 when repeating the 2014 count, and 28 wolves against 14.
 
 With the [plotting package](#published-counts) installed, run `python3 -m src.plot_forecasts` to rebuild the figure from the committed forecasts.
 
@@ -135,6 +183,93 @@ The following are hypotheses. None has been tested here, and more than one could
 
 Testing these needs independent evidence or new survey years. Do not choose between them by retuning the model on 2015–2022.
 
+## Comparison with published estimates
+
+A model can match the counts and still use unrealistic numbers. This section compares the four fitted values and the two fixed constants with published ones.
+
+**Main finding.** Wolf loss agrees well with field data. Kill rates agree while elk were plentiful, but the model's rate falls too far once elk are scarce. That helps explain why wolves nearly disappear in our [scenario runs](REPORT.md#first-results).
+
+| Value in the model | Closest published evidence | Do they agree? |
+|---|---|---|
+| Growth, 0.053 per year (about 5% a year) | Counts rose about 17% a year from 1969 to 1975, or 0.157 per year [1] | No. The model is about a third of this. |
+| Capacity, 10,312 elk | We found no published figure. About 19,000 elk were counted in 1994, when some biologists thought the herd was near its limit [2] | No. The model looks low. |
+| Maximum kills, 24.8 elk per wolf per year | No measured maximum. Actual kill rates are compared below. | Cannot be checked directly |
+| Wolf loss, 0.239 per year (about 21% a year) | About 20% of collared wolves died each year, ranging from 9% to 43% [3] | Yes |
+| Half-saturation, 5,000 elk | None found for Yellowstone | No evidence. Lower values [fit the counts worse](#test-of-lower-half-saturation-values). |
+| Conversion, 0.02 wolves per elk killed | None found. Our rough check gives 0.019 to 0.023. | Plausible, but weak evidence |
+
+### Kill rates
+
+The maximum is a limit that wolves never reach in the model, so we compare actual kill rates. The model column uses the average published elk count for each period.
+
+| Period | Average elk count | Model, elk per wolf per year | Published, elk per wolf per year |
+|---|---|---|---|
+| 1995–2000 | 13,852 | 18.2 | 21.9 [4] |
+| 2001–2004 | 8,439 | 15.6 | 13.4 [4] |
+| 2015–2022 | 1,931 | 6.9 | About 12 [5] |
+
+The first two published values were 1.8 and 1.1 elk per wolf per 30 days in winter. We multiplied by 365/30. Winter rates may not hold all year, so treat these as rough. The third is an annual figure based on winter kill rates. Its source says kills fell from about 18 to 12 as bison increased, without giving exact years, so matching it to 2015–2022 is our assumption.
+
+This gap matters. In the model, wolves need to kill about 12 elk each per year to hold steady, which takes about 4,600 elk. At the 1,727 elk counted in 2022, each modelled wolf kills only 6.4. A smaller half-saturation would keep kill rates higher when elk are scarce, so we [tested lower values](#test-of-lower-half-saturation-values). None passed.
+
+### How the other values were compared
+
+- **Growth.** A yearly increase of 17% equals a continuous rate of ln(1.17) = 0.157. That period had no wolves and little hunting, and counts may also have risen for other reasons. Our fit covers years with hunting, bears and cougars, which the model leaves out. The fitted rate probably includes some of their effect.
+- **Capacity.** The 1994 count missed some elk. The source suggests the true number may have been about 25,000. The model's value describes the declining index after 1995, not how many elk the land can feed.
+- **Wolf loss.** A yearly death rate of 20% equals a continuous rate of −ln(1 − 0.20) = 0.223. It covers collared wolves and leaves out pups that die in summer. The model's loss also has to cover wolves that leave. A later [master's thesis](https://t4awstest.cc.ic.ac.uk/media/imperial-college/faculty-of-natural-sciences/department-of-life-sciences/public/postgraduate/masters/cmee/SurvivalOfAnExploitedGreyWolfPopulationInYellowstone.pdf#page=3) found lower survival in the park: 74% a year in 2005–2007 and 61% in 2008–2010. Those equal loss rates of 0.305 and 0.488, so loss was not constant.
+- **Half-saturation.** We found no estimate in numbers of elk. In [Banff National Park](https://www.umt.edu/ungulate-ecology-lab/files/pe_hebblewhite_ratiodependencewolfelk_2013.pdf#page=7), kill rates were best described by the number of elk per wolf, not the number of elk alone. The choice between models was uncertain, but our equation may have the wrong form as well as the wrong number.
+- **Conversion.** Early wolf numbers in the park grew about 20% a year [6]. Adding back 20% deaths gives a gain of 0.182 + 0.223 = 0.405 per year. Dividing by 18 to 21.9 elk per wolf gives 0.019 to 0.023. This mixes different areas and years, so it shows only that 0.02 is reasonable.
+
+### Test of lower half-saturation values
+
+We tested whether kills should reach half their maximum at fewer than 5,000 elk. The [approved plan](KILL_RATE_PLAN.md) set the values and the pass rules before anything was fitted.
+
+**None of the lower values passed, so the plan says to keep 5,000.** Three of the four match published kill rates better, but all four fit the 1995–2014 counts worse than the plan allows.
+
+| Half-saturation (elk) | Training error compared with 5,000 | Average kill rate gap | At a search limit? | Wolves lost a year | Passes? |
+|---|---|---|---|---|---|
+| Rule | At most +1% | Below 23% | No | 9% to 43% | All four |
+| 500 | +7.8% | 40% | Yes, capacity | 13% | No |
+| 1,000 | +6.3% | 21% | No | 19% | No |
+| 2,000 | +3.7% | 18% | No | 22% | No |
+| 3,000 | +2.1% | 21% | No | 22% | No |
+| 5,000 |  | 23% | No | 21% | Current value |
+
+This does not show that 5,000 is right. We still have no source for it, and we did not test higher values. It shows that lower values make this model fit the counts worse.
+
+The 1% limit was a judgement call, and it decided the result for three values. A limit of 2.1% would have let 3,000 pass, and 3.8% would have let 2,000 pass. We set the limit first, so we are not changing it now.
+
+#### Forecasts and baseline
+
+The plan says to report these results but not use them to choose. Forecast errors are average misses for 2015–2022 (elk) and 2015–2023 (wolves). The last two columns are the baseline scenario after 20 years.
+
+| Elk at half the maximum | Kill rate at the 2014 elk count | One-year error, elk | One-year error, wolves | Error from 2014, elk | Error from 2014, wolves | Baseline elk | Baseline wolves |
+|---|---|---|---|---|---|---|---|
+| 500 | 8.0 | 284 | 12 | 942 | 17 | 1 | 6.6 |
+| 1,000 | 9.8 | 278 | 12 | 801 | 21 | 61 | 2.7 |
+| 2,000 | 10.2 | 236 | 13 | 533 | 25 | 632 | 2.2 |
+| 3,000 | 9.1 | 205 | 13 | 417 | 27 | 909 | 2.4 |
+| 5,000 | 7.5 | 174 | 13 | 346 | 28 | 954 | 2.4 |
+
+- **Wolves still nearly disappear.** They fall from 60 to 7 or fewer at every value, so a lower half-saturation does not fix this problem by itself. After refitting, no value brings the 2014 kill rate up to the published 12.
+- **Elk nearly disappear too at the lowest values.** The baseline ends with about 1 elk at 500 and 61 at 1,000.
+- **Elk forecasts get worse as the value falls, while wolf forecasts from 2014 get better.** One-year wolf forecasts barely change.
+
+Run `python3 -m src.kill_rate_test` to rebuild [all the results](../reports/kill_rate_test.csv). As a check, we refitted every value with a different search method. It gave the same errors to within 0.01 percentage points and the same decision.
+
+### Sources
+
+All are National Park Service reports. Page numbers are PDF pages.
+
+1. [Yellowstone elk book, p. 35](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf#page=35), citing Houston (1982) and Eberhardt et al. (2007). Northern herd.
+2. [Yellowstone elk book, p. 36](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf#page=36), citing Coughenour and Singer (1996) and Taper and Gogan (2002). Northern herd, which also uses land outside the park.
+3. [2004 wolf report, p. 9](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf#page=9). Collared wolves, 10-year average. The [2006 report, p. 12](https://www.nps.gov/yell/learn/nature/upload/wolfrpt06.pdf#page=12) gives the same 20% over 11 years.
+4. [2004 wolf report, p. 18](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf#page=18). Northern Range, winter.
+5. [Yellowstone elk book, p. 82](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf#page=82), citing Metz et al. (2020). Northern Yellowstone.
+6. [Yellowstone elk book, p. 37](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf#page=37), citing Eberhardt et al. (2003, 2007). Whole park.
+
+We read these reports, not the journal articles they cite. Several of those are behind paywalls and should be checked before the final report quotes them.
+
 ## Continuous integration
 
 GitHub Actions runs on pull requests and pushes to main or audit branches. Run these checks from the repository root with Python 3.14. The report check uses the committed observations and needs no network access.
@@ -148,10 +283,18 @@ python3 -m src.availability
 python3 -m src.survey_calendar
 python3 -m src.recovery
 python3 -m src.recovery_seeds
+python3 -m src.scenario_wolves
+python3 -m src.scenario_harvest
+python3 -m src.scenario_summary
+python3 -m src.scenario_sensitivity
+python3 -m src.kill_rate_test
 python3 -m src.snow_audit
 git diff --exit-code -- data/snow_comparison.csv
 git diff --exit-code -- reports/
 test -z "$(git ls-files --others --exclude-standard reports/)"
+python3 -m pip install -r requirements-plots.txt
+python3 -m unittest tests.test_lint_figures tests.test_plot_counts tests.test_plot_fit_surface tests.test_plot_forecasts
+python3 -m src.lint_figures
 ```
 
 Review changes to generated reports alongside the inputs or code that caused them. The audit tests preserve known disagreements between sources. Update the corresponding evidence when a discrepancy is resolved.
