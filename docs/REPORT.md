@@ -118,7 +118,7 @@ Each is compared with repeating its starting count. This is a test on past data,
 
 ### First results
 
-These are the first runs of the [approved plan](SCENARIOS.md). They are not final, because the sensitivity tests have not been run yet ([#54](https://github.com/oakb1ack/Lupus/issues/54)). They show how this model behaves, not what would happen in Yellowstone.
+These are the first runs of the [approved plan](SCENARIOS.md). The [sensitivity tests](#sensitivity-tests) below check how much they depend on the parameter values. They show how this model behaves, not what would happen in Yellowstone.
 
 | Run | Elk in year 20 | Difference from baseline | Lowest elk (year) | Wolves in year 20 |
 |---|---|---|---|---|
@@ -136,10 +136,32 @@ These are the first runs of the [approved plan](SCENARIOS.md). They are not fina
 
 The yearly numbers are in [`scenario_wolves.csv`](../reports/scenario_wolves.csv) and [`scenario_harvest.csv`](../reports/scenario_harvest.csv).
 
+### Sensitivity tests
+
+We repeated both scenarios with 18 other sets of values: 12 that change one input by 20%, and the six wider sets in the [plan](SCENARIOS.md#sensitivity-tests). Each run is compared with a baseline that uses the same values.
+
+**The direction held in every run.** Fewer wolves always meant more elk than the baseline, and added removal always meant fewer. This is not strong evidence about Yellowstone. The model's equations have wolves and removal reduce elk, so these directions are expected.
+
+**The size of the wolf effect is uncertain. The size of the removal effect barely changes.** The table shows the difference in year 20 elk from the baseline.
+
+| Scenario level | Fitted values | One input changed by 20% | Wider sets |
+|---|---|---|---|
+| A. 30 wolves | +92% | +64% to +128% | +67% to +102% |
+| A. No wolves | +296% | +172% to +523% | +198% to +351% |
+| B. Removal rate 0.02 | −30% | −31% to −30% | −32% to −28% |
+| B. Removal rate 0.04 | −52% | −53% to −51% | −54% to −48% |
+
+These are sensitivity ranges, not confidence intervals. They cover only the values we tried.
+
+**What matters most.** For the wolf scenario, wolf loss changes the result most, followed closely by maximum kills and the elk number where kills reach half their maximum. That last number is an assumption with no source yet ([#42](https://github.com/oakb1ack/Lupus/issues/42)). Growth and capacity matter least. For added removal, no input changes the result by more than 2 percentage points.
+
+The percentages hide large differences in elk numbers. Across all these runs, the baseline itself ends anywhere from 383 to 2,786 elk.
+
+All runs are in [`scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv), and the order of the inputs is in [`scenario_sensitivity_ranking.csv`](../reports/scenario_sensitivity_ranking.csv).
+
 ### Still to write
 
 - State the approved baseline’s start year, initial elk and wolf counts, fitted parameters and projection length; define the two one-factor scenarios (reduced or zero wolves, and added elk removal) with their exact levels and duration. Report absolute paths and scenario-minus-baseline changes for both species at the agreed time points, with all other settings held constant ([#49](https://github.com/oakb1ack/Lupus/issues/49)).
-- Show sensitivity by changing each fitted parameter and each fixed constant by ±20%, then by using the wider parameter sets in [`docs/SCENARIOS.md`](SCENARIOS.md), comparing every scenario with a baseline using the same changed values. Rank which inputs alter the direction or size of conclusions; call the tested span a sensitivity range, not a confidence interval ([#54](https://github.com/oakb1ack/Lupus/issues/54)).
 
 ## Limitations
 
@@ -172,6 +194,6 @@ Ready means the source file is in the repository. The tables still need to be la
 | Table 6. Baseline and scenario settings | Scenarios | [`docs/SCENARIOS.md`](SCENARIOS.md) | Ready |
 | Figure 3. Scenario paths (main figure) | Scenarios | `reports/scenarios.png`*, drawn from `reports/scenario_wolves.csv` and `reports/scenario_harvest.csv` | Missing, [#57](https://github.com/oakb1ack/Lupus/issues/57) |
 | Table 7. Scenario outcomes | Scenarios | `reports/scenario_summary.csv` | Missing, [#66](https://github.com/oakb1ack/Lupus/issues/66) |
-| Table 8. Sensitivity to parameters | Scenarios | `reports/scenario_sensitivity.csv`* | Missing, [#54](https://github.com/oakb1ack/Lupus/issues/54) |
+| Table 8. Sensitivity to parameters | Scenarios | [`reports/scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv) | Ready |
 
 Figure 3 and Table 7 also need the scenario runs in [#51](https://github.com/oakb1ack/Lupus/issues/51) and [#53](https://github.com/oakb1ack/Lupus/issues/53).
