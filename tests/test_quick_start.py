@@ -26,6 +26,10 @@ class QuickStartTests(unittest.TestCase):
         blocks = re.findall(r'^```sh\n(.*?)^```', quick_start(), re.M | re.S)
         self.assertEqual([c for block in blocks for c in block.splitlines()][:len(COMMANDS)], COMMANDS)
 
+    def test_every_figure_has_a_command(self):
+        listed = re.findall(r'^python3 -m src\.(plot_\w+)$', quick_start(), re.M)
+        self.assertEqual(listed, sorted(p.stem for p in (ROOT/'src').glob('plot_*.py')))
+
     def test_python_version_matches_ci(self):
         workflow = (ROOT/'.github/workflows/tests.yml').read_text(encoding='utf-8')
         oldest = re.search(r"python-version: \['([\d.]+)'", workflow)[1]
