@@ -1,0 +1,20 @@
+# Report reference checks
+
+This page records who opened each source in the [report's reference list](REPORT.md#references) and what it says. `tests/test_report_references.py` fails if a source is cited but not listed, listed but not cited, or missing from this table.
+
+| Source | Claim in the report | What the source shows | Checked |
+|---|---|---|---|
+| [Loveless (2019)](https://bloximages.chicago2.vip.townnews.com/helenair.com/content/tncms/assets/v3/editorial/2/42/242aa89c-d731-5ca3-aab4-ba9f4d9334a7/5ca685e1acd0e.pdf.pdf#page=4) | Yearly elk harvest, 2004 to 2017, for the whole northern herd | Supported. Table 4 gives harvest for "northern Yellowstone elk". All 14 rows match [our copy](../data/harvest.csv). Page 1 names Montana Fish, Wildlife and Parks as the preparer. | 2026-12-30 |
+| [Mech (2024)](https://doi.org/10.1002/wlb3.01358) | Yearly elk and wolf counts, credited to the Yellowstone Center for Resources | Supported by the Table 2 caption and rows that rom375 supplied from the paper. All 29 years match [our copy](../data/northern_range.csv). Claude could not open the page because the publisher blocks automated access. | 2026-12-30 |
+| [Menne et al. (2012)](https://doi.org/10.7289/V5D21VHZ) | Daily snow depth at Mammoth, Wyoming | Supported. The DOI opens NOAA's dataset page, which includes snow depth. Rebuilding [our copy](../data/winter.csv) from the live station file, USC00489905, gave the same values for all 28 winters. | 2026-12-30 |
+| [National Park Service (2025)](https://www.nps.gov/yell/learn/nature/elk.htm) | The northern herd also uses land outside the park | Supported. The page says most of the herd now migrates out of the park, into national forest and private land. | 2026-12-30 |
+
+Claude opened the Loveless, Menne and National Park Service links. The Loveless report is a copy hosted for a newspaper, the Helena Independent Record. Replace it if Montana Fish, Wildlife & Parks publishes its own copy.
+
+NOAA also asks users to cite [an article describing the dataset](https://doi.org/10.1175/JTECH-D-11-00103.1). It is not in the reference list because the publisher blocked our attempt to open it. Add it once someone has read it.
+
+## Adding a source
+
+1. Cite it in the report as a link, such as `[Mech (2024)](https://doi.org/10.1002/wlb3.01358)`. Use "et al." for two or more authors.
+2. Add it to the report's reference list in alphabetical order, in the same format as the others.
+3. Open the link, confirm that it supports the claim, and add a row here with the date.
