@@ -1,6 +1,6 @@
 # Final report
 
-This report is in progress. The Introduction, Data and Model sections are written, and the references cover the sources cited so far. The remaining bullets say what is still to come and will be replaced by the finished text.
+This report is in progress. The Introduction, Data, Model, Validation and Scenarios sections are written, and the references cover the sources cited so far. The remaining bullets say what is still to come and will be replaced by the finished text.
 
 ## Introduction
 
@@ -148,10 +148,83 @@ Each is compared with repeating its starting count. This is a test on past data,
 
 ## Validation
 
-- Define the retrospective forecast test clearly: fit through 2014, then score elk forecasts for 2015–2022 and wolf forecasts for 2015–2023 without refitting to those years. Compare each model method with the matching unchanged-count baseline using MAE, RMSE and signed errors; identify the consecutive elk underestimates and state that the simple baseline is closer on average ([#59](https://github.com/oakb1ack/Lupus/issues/59)).
-- Report synthetic parameter-recovery results alongside forecast error, including which parameters the fitter does and does not recover reliably. Explain that recovery diagnoses the calibration procedure and identifiability in these synthetic cases; it does not validate the ecological model or establish real-world parameter values.
+This section asks whether the model can predict counts it was not fitted to. It cannot do so reliably: on average, it lost to the unchanged count in all four comparisons.
+
+### Forecast errors
+
+The model was fitted to counts through 2014 and tested on [later years](#training-and-test-years). Each forecast is compared with repeating the count it started from. Table 3 shows two measures of error, in animals. Mean absolute error (MAE) is the average size of the misses. Root mean squared error (RMSE) is similar but gives large misses more weight. Lower is better for both.
+
+**Table 3.** Average forecast errors for elk, 2015 to 2022, and wolves, 2015 to 2023, calculated from [`predictions.csv`](../reports/predictions.csv).
+
+| Species | Forecast | MAE | RMSE |
+|---|---|---|---|
+| Elk | One-year forecast | 174 | 201 |
+| Elk | Repeating last year’s count | 87 | 93 |
+| Elk | Forecast from 2014 | 346 | 363 |
+| Elk | Repeating the 2014 count | 248 | 282 |
+| Wolves | One-year forecast | 13 | 15 |
+| Wolves | Repeating last year’s count | 12 | 14 |
+| Wolves | Forecast from 2014 | 28 | 35 |
+| Wolves | Repeating the 2014 count | 14 | 18 |
+
+The model was closer in some single years. Its one-year forecasts beat last year’s count in 3 of 8 elk years and 3 of 9 wolf years. Its forecasts from 2014 beat the 2014 count in 2 of 8 elk years and 1 of 9 wolf years.
+
+![Published counts, one-year forecasts and forecasts from 2014 for elk and wolves, in separate panels.](../reports/published_forecasts.png)
+
+**Figure 2.** Published counts (solid), one-year forecasts (dashed) and forecasts from 2014 (dotted) for (A) elk and (B) wolves. Shading marks the missing 2023 elk value. Each panel has its own scale.
+
+### Direction of the errors
+
+**Table 4.** Average errors with their sign, from [`forecast_errors.csv`](../reports/forecast_errors.csv). A minus sign means that the forecast was too low.
+
+| One-year forecasts | Too low | Average error (animals) | Average error (%) |
+|---|---|---|---|
+| Elk, training years, 1996 to 2014 | 9 of 19 | +4 | +0.2% |
+| Elk, test years, 2015 to 2022 | 8 of 8 | −174 | −9.1% |
+| Wolves, training years, 1996 to 2014 | 10 of 19 | +1 | +3.9% |
+| Wolves, test years, 2015 to 2023 | 6 of 9 | −8 | −12.3% |
+
+One-year elk forecasts were too low in all eight test years. Every forecast from 2014 was too low, for both species. The training years are not a fair test, because the model was fitted to them.
+
+The methods page lists [possible reasons](METHODS.md#why-one-year-elk-forecasts-are-too-low) for the low elk forecasts. None has been tested.
+
+### Can the fitting method find known values?
+
+We also tested the fitting method on made-up data, where the true values are known. We created 20 sets of data with random changes in the populations and random counting errors, then fitted the model to each.
+
+**Table 5.** True and fitted values with both kinds of random error, from [`synthetic_recovery_seeds.csv`](../reports/synthetic_recovery_seeds.csv).
+
+| Value | True | Median fitted | Middle half of the fits |
+|---|---|---|---|
+| Growth | 0.2 | 0.40 | 0.30 to 0.40 |
+| Capacity | 10,000 | 9,656 | 8,565 to 10,493 |
+| Maximum kills | 20 | 26.7 | 22.6 to 32.3 |
+| Wolf loss | 0.2 | 0.27 | 0.23 to 0.33 |
+
+- **Capacity was recovered best.** The middle half of its fits stayed within 15% of the true value, whether the data had one or both kinds of random error.
+- **Growth, maximum kills and wolf loss usually came out too high.** With both kinds of error, median growth was at the top of its search limits. Even with no random error, growth came out as 0.22 instead of 0.20.
+- **Wrong values made forecasts worse.** With both kinds of error, the median five-year elk error was 494 elk with the fitted values and 238 with the true ones.
+
+This test checks the fitting method only. It does not show that the model describes Yellowstone, or how far off our own fitted values are. It is a reason not to read them as measurements.
 
 ## Scenarios
+
+### What we ran
+
+Each scenario changes one thing and is compared with a baseline that keeps everything else the same.
+
+**Table 6.** Baseline and scenario settings, from the [approved plan](SCENARIOS.md).
+
+| Setting | Value |
+|---|---|
+| Starting counts | 1,727 elk and 60 wolves, published for 2022 |
+| Model values | The fitted values in [`fitted_parameters.csv`](../reports/fitted_parameters.csv) and the two fixed numbers |
+| Length | 20 years |
+| Baseline | No other change |
+| Scenario A | Start with 30 or 0 wolves |
+| Scenario B | Remove elk at a rate of 0.02 or 0.04 per year, every year |
+
+In scenario A, only the starting number of wolves is set. The model then decides whether they increase or decline. The removal rates in scenario B are hypothetical and do not come from hunting records.
 
 ### First results
 
@@ -167,11 +240,22 @@ These are the first runs of the [approved plan](SCENARIOS.md). The [sensitivity 
 | B. Removal rate 0.02 | 664 | −290 (−30%) | 608 (13) | 1.9 |
 | B. Removal rate 0.04 | 459 | −495 (−52%) | 458 (18) | 1.6 |
 
+The size of the difference changes over time.
+
+**Table 8.** Differences from the baseline over time, from [`scenario_wolves.csv`](../reports/scenario_wolves.csv) and [`scenario_harvest.csv`](../reports/scenario_harvest.csv). A plus sign means more animals than the baseline in the same year.
+
+| Difference from baseline | Elk, year 5 | Elk, year 10 | Elk, year 20 | Wolves, year 5 | Wolves, year 10 | Wolves, year 20 |
+|---|---|---|---|---|---|---|
+| A. 30 wolves | +496 | +645 | +875 | −13.3 | −4.2 | +0.2 |
+| A. No wolves | +1,227 | +1,863 | +2,827 | −29.6 | −12.7 | −2.4 |
+| B. Removal rate 0.02 | −88 | −133 | −290 | −0.5 | −0.7 | −0.4 |
+| B. Removal rate 0.04 | −167 | −242 | −495 | −1.0 | −1.4 | −0.8 |
+
 **Fewer or no wolves.** In this model, starting with fewer wolves leaves more elk in every later year. With no wolves, elk grow from the start. With 30, they first fall and then recover.
 
-**Added elk removal.** In this model, removing more elk leaves fewer elk and slightly fewer wolves. The rates are hypothetical. The fitted parameters may already include some past hunting, so some of it could be counted twice.
+**Added elk removal.** In this model, removing more elk leaves fewer elk and slightly fewer wolves.
 
-**Wolves nearly disappear in every run that starts with them.** There are too few elk to support them in the model, so even the baseline falls from 60 wolves to about 2. Published wolf counts did not do this: they rose from 42 in 2014 to 69 in 2023. This is a reason to doubt the baseline as a picture of the real park.
+**Wolves nearly disappear in every run that starts with them.** Even the baseline falls from 60 wolves to about 2. Published wolf counts did not do this: they rose from 42 in 2014 to 69 in 2023. This is a reason to doubt the baseline as a picture of the real park.
 
 The yearly numbers are in [`scenario_wolves.csv`](../reports/scenario_wolves.csv) and [`scenario_harvest.csv`](../reports/scenario_harvest.csv).
 
@@ -179,9 +263,11 @@ The yearly numbers are in [`scenario_wolves.csv`](../reports/scenario_wolves.csv
 
 We repeated both scenarios with 18 other sets of values: 12 that change one input by 20%, and the six wider sets in the [plan](SCENARIOS.md#sensitivity-tests). Each run is compared with a baseline that uses the same values.
 
-**The direction held in every run.** Fewer wolves always meant more elk than the baseline, and added removal always meant fewer. This is not strong evidence about Yellowstone. The model's equations have wolves and removal reduce elk, so these directions are expected.
+**The direction held in every run.** Fewer wolves always meant more elk than the baseline, and added removal always meant fewer. This was [expected](#why-the-scenarios-behave-this-way) and is not strong evidence about Yellowstone.
 
-**The size of the wolf effect is uncertain. The size of the removal effect barely changes.** The table shows the difference in year 20 elk from the baseline.
+**The size of the wolf effect is uncertain. The size of the removal effect barely changes.** Table 9 shows the ranges.
+
+**Table 9.** Difference in year 20 elk from the baseline, from [`scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv).
 
 | Scenario level | Fitted values | One input changed by 20% | Wider sets |
 |---|---|---|---|
@@ -198,9 +284,14 @@ The percentages hide large differences in elk numbers. Across all these runs, th
 
 All runs are in [`scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv), and the order of the inputs is in [`scenario_sensitivity_ranking.csv`](../reports/scenario_sensitivity_ranking.csv).
 
-### Still to write
+### Why the scenarios behave this way
 
-- State the approved baseline’s start year, initial elk and wolf counts, fitted parameters and projection length; define the two one-factor scenarios (reduced or zero wolves, and added elk removal) with their exact levels and duration. Report absolute paths and scenario-minus-baseline changes for both species at the agreed time points, with all other settings held constant ([#49](https://github.com/oakb1ack/Lupus/issues/49)).
+These explanations come from how the model is built. They are not findings about Yellowstone.
+
+- **The directions are expected.** The model's equations have both wolves and removal reduce elk.
+- **Wolves decline because there are too few elk.** With the fitted values, wolves hold steady only if they kill about 12 elk per wolf per year. That takes about 4,600 elk, and no run that included wolves had that many.
+- **Fewer wolves at the start can mean slightly more at the end.** The run that starts with 30 wolves keeps more elk, so its wolves decline more slowly than in the baseline.
+- **Removal may count some hunting twice.** The fitted values may already include the effect of past hunting.
 
 ## Limitations
 
@@ -242,4 +333,5 @@ Ready means the source file is in the repository. The tables still need to be la
 | Table 6. Baseline and scenario settings | Scenarios | [`docs/SCENARIOS.md`](SCENARIOS.md) | Ready |
 | Figure 3. Scenario paths (main figure) | Scenarios | `reports/scenarios.png`*, drawn from `reports/scenario_wolves.csv` and `reports/scenario_harvest.csv` | Missing, [#57](https://github.com/oakb1ack/Lupus/issues/57) |
 | Table 7. Scenario outcomes | Scenarios | [`reports/scenario_summary.csv`](../reports/scenario_summary.csv) | Ready |
-| Table 8. Sensitivity to parameters | Scenarios | [`reports/scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv) | Ready |
+| Table 8. Scenario differences over time | Scenarios | [`reports/scenario_wolves.csv`](../reports/scenario_wolves.csv), [`reports/scenario_harvest.csv`](../reports/scenario_harvest.csv) | Ready |
+| Table 9. Sensitivity to parameters | Scenarios | [`reports/scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv) | Ready |
