@@ -283,7 +283,11 @@ python3 -m pip install -r requirements-pdf.txt
 python3 -m src.report_pdf
 ```
 
-The file is saved as `build/loba-report.pdf`. Git ignores that folder, so drafts are not committed. Pandoc reads the Markdown and Typst lays out the pages. Both are installed by the first command.
+The file is saved as `build/loba-report.pdf`. Git ignores that folder, so drafts are not committed. Pandoc reads the Markdown and Typst lays out the pages. The first command installs both.
+
+The pages follow the style of an IEEE conference paper: two columns, a Times-style font, numbered sections and equations, and sources numbered in the order they are cited. We matched the style ourselves and did not use the official IEEE template. The title, authors and index terms are set at the top of `src/report_pdf.py`. A "Summary" section in the report becomes the abstract.
+
+When you add a source to the report, also add its IEEE form to `src/report_references.py`. A test fails if one is missing.
 
 Links to project files open on GitHub. For a release, use its tag, so that the links keep showing the same version:
 
@@ -291,7 +295,7 @@ Links to project files open on GitHub. For a release, use its tag, so that the l
 python3 -m src.report_pdf --ref v1.0
 ```
 
-The PDF leaves out the "Figures and tables" list, which is only for planning. Figures can move to the top or bottom of a page, so they may appear slightly before or after the text around them. Each pull request also builds the PDF. To download it, open the "Report PDF" check on GitHub, choose Summary and look under Artifacts.
+The PDF leaves out the "Figures and tables" list, which is only for planning. Figures and wide tables move to the top of a page, so they may appear slightly before or after the text around them. Each pull request also builds the PDF. To download it, open the "Report PDF" check on GitHub, choose Summary and look under Artifacts.
 
 ## Continuous integration
 
