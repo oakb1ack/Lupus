@@ -110,7 +110,7 @@ Partly. The [methods page](METHODS.md#comparison-with-published-estimates) compa
 - **Wolf loss** agrees with field data: about 21% a year in the model and about 20% for collared wolves in the park ([Smith et al. (2005)](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf)).
 - **Growth and capacity** look low. Elk counts grew about 17% a year from 1969 to 1975, compared with about 5% in the model. The model levels off at about 10,300 elk, but about 19,000 were counted in 1994 ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)).
 - **Kill rates** are close to published ones while elk were plentiful ([Smith et al. (2005)](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf)). When elk are scarce, the model's rate falls to about 7 elk per wolf per year, compared with a published figure of about 12 ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)).
-- **The two fixed numbers** have no direct published source. The 5,000 elk value is probably too high.
+- **The two fixed numbers** have no direct published source. We [tested lower values](METHODS.md#test-of-lower-half-saturation-values) than 5,000 elk. Three of the four matched published kill rates better, but all four fitted the counts worse than our plan allowed, so we kept 5,000. Wolves still nearly disappeared at every value.
 
 ### Training and test years
 

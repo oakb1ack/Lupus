@@ -194,7 +194,7 @@ A model can match the counts and still use unrealistic numbers. This section com
 | Capacity, 10,312 elk | We found no published figure. About 19,000 elk were counted in 1994, when some biologists thought the herd was near its limit [2] | No. The model looks low. |
 | Maximum kills, 24.8 elk per wolf per year | No measured maximum. Actual kill rates are compared below. | Cannot be checked directly |
 | Wolf loss, 0.239 per year (about 21% a year) | About 20% of collared wolves died each year, ranging from 9% to 43% [3] | Yes |
-| Half-saturation, 5,000 elk | None found for Yellowstone | No evidence. Probably too high. |
+| Half-saturation, 5,000 elk | None found for Yellowstone | No evidence. Lower values [fit the counts worse](#test-of-lower-half-saturation-values). |
 | Conversion, 0.02 wolves per elk killed | None found. Our rough check gives 0.019 to 0.023. | Plausible, but weak evidence |
 
 ### Kill rates
@@ -209,7 +209,7 @@ The maximum is a limit that wolves never reach in the model, so we compare actua
 
 The first two published values were 1.8 and 1.1 elk per wolf per 30 days in winter. We multiplied by 365/30. Winter rates may not hold all year, so treat these as rough. The third is an annual figure based on winter kill rates. Its source says kills fell from about 18 to 12 as bison increased, without giving exact years, so matching it to 2015–2022 is our assumption.
 
-This gap matters. In the model, wolves need to kill about 12 elk each per year to hold steady, which takes about 4,600 elk. At the 1,727 elk counted in 2022, each modelled wolf kills only 6.4. A smaller half-saturation would keep kill rates higher when elk are scarce. That is an idea to test, not a reason to change the value now.
+This gap matters. In the model, wolves need to kill about 12 elk each per year to hold steady, which takes about 4,600 elk. At the 1,727 elk counted in 2022, each modelled wolf kills only 6.4. A smaller half-saturation would keep kill rates higher when elk are scarce, so we [tested lower values](#test-of-lower-half-saturation-values). None passed.
 
 ### How the other values were compared
 
@@ -218,6 +218,43 @@ This gap matters. In the model, wolves need to kill about 12 elk each per year t
 - **Wolf loss.** A yearly death rate of 20% equals a continuous rate of −ln(1 − 0.20) = 0.223. It covers collared wolves and leaves out pups that die in summer. The model's loss also has to cover wolves that leave. A later [master's thesis](https://t4awstest.cc.ic.ac.uk/media/imperial-college/faculty-of-natural-sciences/department-of-life-sciences/public/postgraduate/masters/cmee/SurvivalOfAnExploitedGreyWolfPopulationInYellowstone.pdf#page=3) found lower survival in the park: 74% a year in 2005–2007 and 61% in 2008–2010. Those equal loss rates of 0.305 and 0.488, so loss was not constant.
 - **Half-saturation.** We found no estimate in numbers of elk. In [Banff National Park](https://www.umt.edu/ungulate-ecology-lab/files/pe_hebblewhite_ratiodependencewolfelk_2013.pdf#page=7), kill rates were best described by the number of elk per wolf, not the number of elk alone. The choice between models was uncertain, but our equation may have the wrong form as well as the wrong number.
 - **Conversion.** Early wolf numbers in the park grew about 20% a year [6]. Adding back 20% deaths gives a gain of 0.182 + 0.223 = 0.405 per year. Dividing by 18 to 21.9 elk per wolf gives 0.019 to 0.023. This mixes different areas and years, so it shows only that 0.02 is reasonable.
+
+### Test of lower half-saturation values
+
+We tested whether kills should reach half their maximum at fewer than 5,000 elk. The [approved plan](KILL_RATE_PLAN.md) set the values and the pass rules before anything was fitted.
+
+**None of the lower values passed, so the plan says to keep 5,000.** Three of the four match published kill rates better, but all four fit the 1995–2014 counts worse than the plan allows.
+
+| Half-saturation (elk) | Training error compared with 5,000 | Average kill rate gap | At a search limit? | Wolves lost a year | Passes? |
+|---|---|---|---|---|---|
+| Rule | At most +1% | Below 23% | No | 9% to 43% | All four |
+| 500 | +7.8% | 40% | Yes, capacity | 13% | No |
+| 1,000 | +6.3% | 21% | No | 19% | No |
+| 2,000 | +3.7% | 18% | No | 22% | No |
+| 3,000 | +2.1% | 21% | No | 22% | No |
+| 5,000 |  | 23% | No | 21% | Current value |
+
+This does not show that 5,000 is right. We still have no source for it, and we did not test higher values. It shows that lower values make this model fit the counts worse.
+
+The 1% limit was a judgement call, and it decided the result for three values. A limit of 2.1% would have let 3,000 pass, and 3.8% would have let 2,000 pass. We set the limit first, so we are not changing it now.
+
+#### Forecasts and baseline
+
+The plan says to report these results but not use them to choose. Forecast errors are average misses for 2015–2022 (elk) and 2015–2023 (wolves). The last two columns are the baseline scenario after 20 years.
+
+| Elk at half the maximum | Kill rate at the 2014 elk count | One-year error, elk | One-year error, wolves | Error from 2014, elk | Error from 2014, wolves | Baseline elk | Baseline wolves |
+|---|---|---|---|---|---|---|---|
+| 500 | 8.0 | 284 | 12 | 942 | 17 | 1 | 6.6 |
+| 1,000 | 9.8 | 278 | 12 | 801 | 21 | 61 | 2.7 |
+| 2,000 | 10.2 | 236 | 13 | 533 | 25 | 632 | 2.2 |
+| 3,000 | 9.1 | 205 | 13 | 417 | 27 | 909 | 2.4 |
+| 5,000 | 7.5 | 174 | 13 | 346 | 28 | 954 | 2.4 |
+
+- **Wolves still nearly disappear.** They fall from 60 to 7 or fewer at every value, so a lower half-saturation does not fix this problem by itself. After refitting, no value brings the 2014 kill rate up to the published 12.
+- **Elk nearly disappear too at the lowest values.** The baseline ends with about 1 elk at 500 and 61 at 1,000.
+- **Elk forecasts get worse as the value falls, while wolf forecasts from 2014 get better.** One-year wolf forecasts barely change.
+
+Run `python3 -m src.kill_rate_test` to rebuild [all the results](../reports/kill_rate_test.csv). As a check, we refitted every value with a different search method. It gave the same errors to within 0.01 percentage points and the same decision.
 
 ### Sources
 
@@ -249,6 +286,7 @@ python3 -m src.scenario_wolves
 python3 -m src.scenario_harvest
 python3 -m src.scenario_summary
 python3 -m src.scenario_sensitivity
+python3 -m src.kill_rate_test
 python3 -m src.snow_audit
 git diff --exit-code -- data/snow_comparison.csv
 git diff --exit-code -- reports/
