@@ -217,7 +217,9 @@ These are the first runs of the [approved plan](SCENARIOS.md). The [sensitivity 
 | B. Removal rate 0.02 | 664 | −290 (−30%) | 608 (13) | 1.9 |
 | B. Removal rate 0.04 | 459 | −495 (−52%) | 458 (18) | 1.6 |
 
-The size of the difference changes over time. A plus sign means more animals than the baseline in the same year.
+The size of the difference changes over time.
+
+**Table 8.** Differences from the baseline over time, from [`scenario_wolves.csv`](../reports/scenario_wolves.csv) and [`scenario_harvest.csv`](../reports/scenario_harvest.csv). A plus sign means more animals than the baseline in the same year.
 
 | Difference from baseline | Elk, year 5 | Elk, year 10 | Elk, year 20 | Wolves, year 5 | Wolves, year 10 | Wolves, year 20 |
 |---|---|---|---|---|---|---|
@@ -240,7 +242,9 @@ We repeated both scenarios with 18 other sets of values: 12 that change one inpu
 
 **The direction held in every run.** Fewer wolves always meant more elk than the baseline, and added removal always meant fewer. This was [expected](#why-the-scenarios-behave-this-way) and is not strong evidence about Yellowstone.
 
-**The size of the wolf effect is uncertain. The size of the removal effect barely changes.** The table shows the difference in year 20 elk from the baseline.
+**The size of the wolf effect is uncertain. The size of the removal effect barely changes.** Table 9 shows the ranges.
+
+**Table 9.** Difference in year 20 elk from the baseline, from [`scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv).
 
 | Scenario level | Fitted values | One input changed by 20% | Wider sets |
 |---|---|---|---|
@@ -261,7 +265,7 @@ All runs are in [`scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv
 
 These explanations come from how the model is built. They are not findings about Yellowstone.
 
-- **The directions are expected.** The model's equations have both wolves and removal reduce elk, so the runs agreeing on direction is not strong evidence about the real park.
+- **The directions are expected.** The model's equations have both wolves and removal reduce elk.
 - **Wolves decline because there are too few elk.** With the fitted values, wolves hold steady only if they kill about 12 elk per wolf per year. That takes about 4,600 elk, and no run that included wolves had that many.
 - **Fewer wolves at the start can mean slightly more at the end.** The run that starts with 30 wolves keeps more elk, so its wolves decline more slowly than in the baseline.
 - **Removal may count some hunting twice.** The fitted values may already include the effect of past hunting.
@@ -303,4 +307,5 @@ Ready means the source file is in the repository. The tables still need to be la
 | Table 6. Baseline and scenario settings | Scenarios | [`docs/SCENARIOS.md`](SCENARIOS.md) | Ready |
 | Figure 3. Scenario paths (main figure) | Scenarios | `reports/scenarios.png`*, drawn from `reports/scenario_wolves.csv` and `reports/scenario_harvest.csv` | Missing, [#57](https://github.com/oakb1ack/Lupus/issues/57) |
 | Table 7. Scenario outcomes | Scenarios | [`reports/scenario_summary.csv`](../reports/scenario_summary.csv) | Ready |
-| Table 8. Sensitivity to parameters | Scenarios | [`reports/scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv) | Ready |
+| Table 8. Scenario differences over time | Scenarios | [`reports/scenario_wolves.csv`](../reports/scenario_wolves.csv), [`reports/scenario_harvest.csv`](../reports/scenario_harvest.csv) | Ready |
+| Table 9. Sensitivity to parameters | Scenarios | [`reports/scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv) | Ready |
