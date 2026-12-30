@@ -1,14 +1,37 @@
 # Final report
 
-This report is in progress. The Data and Model sections are written, and the references cover the sources cited so far. The remaining bullets say what is still to come and will be replaced by the finished text.
+This report is in progress. The Introduction, Data and Model sections are written, and the references cover the sources cited so far. The remaining bullets say what is still to come and will be replaced by the finished text.
 
-## Question
+## Introduction
+
+### The Northern Range
+
+The Northern Range is low grassland and shrubland along the Yellowstone River and its tributaries, in the north of Yellowstone National Park ([MacNulty et al. (2016)](https://www.nps.gov/yell/learn/ys-24-1-the-challenge-of-understanding-northern-yellowstone-elk-dynamics-after-wolf-reintroduction.htm)). It covers about a tenth of the park and is the winter home of the park’s largest elk herd ([National Park Service (2025)](https://www.nps.gov/yell/learn/nature/elk.htm)).
+
+The herd’s winter range does not stop at the park boundary. It covers about 1,500 square kilometers, of which about two-thirds is inside the park. The rest is to the north in Montana, mostly on national forest and private land. Elk that leave the park can be hunted, while those that stay inside cannot ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)).
+
+This matters for reading the numbers. Counts of the whole herd were between 4,800 and 5,400 elk from 2015 to 2017 ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)). The published series we use gives only 1,982 to 2,119 for the same years ([Mech (2024)](https://doi.org/10.1002/wlb3.01358)). The two should not be mixed. The share of the herd wintering inside the park also fell, from about 80% in 2000 to 20% in 2020 ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)). We could not confirm what area our series covers. If it covers only the park, part of its decline could be elk that moved, not elk that died.
+
+### The return of wolves
+
+People shot, trapped and poisoned wolves in Yellowstone from the park’s founding in 1872 until 1933. By the mid-1930s the last pack was gone. A federal plan to recover wolves across the northern Rocky Mountains later called for returning them to the park ([Phillips & Smith (1997)](https://www.nps.gov/yell/learn/nature/upload/wolfreport_95-96_508.pdf)).
+
+Wolves were captured in Canada and brought to Yellowstone in two groups: 14 wolves in January 1995 and 17 in January 1996. Each group spent about ten weeks in pens. The first wolves were released in March 1995 and the second group in April 1996 ([Phillips & Smith (1997)](https://www.nps.gov/yell/learn/nature/upload/wolfreport_95-96_508.pdf)). Counting later additions, 41 wolves had been released by 1997 ([White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)).
+
+### Why did elk decline?
+
+In the series we use, elk fell from 16,274 in 1995 to 1,727 in 2022 ([Mech (2024)](https://doi.org/10.1002/wlb3.01358)). Wolves returned at the start of that period, but other things changed too. Researchers disagree about how much each cause contributed. Smith and Stahler are authors on all three sources below, so these are not fully independent views.
+
+- **Hunting and climate.** [Vucetich et al. (2005)](https://doi.org/10.1111/j.0030-1299.2005.14180.x) built models from the years before wolves returned. Their best model used hunting, precipitation, snowfall and elk numbers. Without any wolves, it predicted a decline of 7.9% a year from 1995 to 2004, close to the actual 8.1%. They concluded that hunting and climate could explain most of the decline, while noting considerable uncertainty.
+- **Wolves and other predators.** [MacNulty et al. (2016)](https://www.nps.gov/yell/learn/ys-24-1-the-challenge-of-understanding-northern-yellowstone-elk-dynamics-after-wolf-reintroduction.htm) say there is little doubt that wolves contributed, but that the size of their effect is unsettled. Bears, cougars and hunters were killing elk in the same years, and the return of wolves was not a controlled experiment.
+- **Different causes at different times.** [White et al. (2024)](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf) say that the decline began before wolves had much effect. In their account, wolves became a primary factor by about 2003, alongside bears and cougars, but hunting still had the larger effect because it removed more elk of breeding age.
+
+### Research question
+
+Our model cannot settle that debate. The forecast test checks how well the model predicts later counts. The scenarios change one input at a time and hold the others fixed. Neither measures how much wolves changed elk numbers in the real Yellowstone. We ask a narrower question about the model itself:
 
 <!-- writing: allow long-sentence -->
 > In a predator–prey model fitted to published counts of wolves (*Canis lupus*) and elk (*Cervus canadensis*) in Yellowstone National Park’s Northern Range, how do simulated populations change with fewer or no wolves, or with added elk removal, and how sensitive are those differences to changes in the model inputs?
-
-- Locate the Northern Range and distinguish it from the wider elk herd area; give sourced dates for wolf reintroduction and summarize the competing explanations for the elk decline (wolves, hunting and climate) ([#67](https://github.com/oakb1ack/Lupus/issues/67)).
-- End the context with the research question. Explain that the forecast test checks the model and that the scenarios vary specified inputs while holding the others fixed; neither estimates wolves’ causal effect in Yellowstone.
 
 ## Data
 
@@ -194,10 +217,13 @@ All runs are in [`scenario_sensitivity.csv`](../reports/scenario_sensitivity.csv
 The [reference checks](REFERENCES.md) record when each source was opened and what it supports.
 
 - Loveless, K. (2019). *2019 late winter classification of northern Yellowstone elk*. Montana Fish, Wildlife & Parks, for the Northern Yellowstone Cooperative Wildlife Working Group. [Report, p. 4](https://bloximages.chicago2.vip.townnews.com/helenair.com/content/tncms/assets/v3/editorial/2/42/242aa89c-d731-5ca3-aab4-ba9f4d9334a7/5ca685e1acd0e.pdf.pdf#page=4)
+- MacNulty, D. R., Stahler, D. R., Wyman, C. T., Ruprecht, J., & Smith, D. W. (2016). *The challenge of understanding northern Yellowstone elk dynamics after wolf reintroduction*. Yellowstone Science, 24(1). [Article](https://www.nps.gov/yell/learn/ys-24-1-the-challenge-of-understanding-northern-yellowstone-elk-dynamics-after-wolf-reintroduction.htm)
 - Mech, L. D. (2024). *Wolf population density: prey biomass limits via intrinsic factors*. Wildlife Biology, 2024(6), e01358. [https://doi.org/10.1002/wlb3.01358](https://doi.org/10.1002/wlb3.01358)
 - Menne, M. J., Durre, I., Korzeniewski, B., McNeill, S., Thomas, K., Yin, X., Anthony, S., Ray, R., Vose, R. S., Gleason, B. E., & Houston, T. G. (2012). *Global Historical Climatology Network - Daily (GHCN-Daily), Version 3*. NOAA National Climatic Data Center, station USC00489905. [https://doi.org/10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ) Accessed 30 December 2026.
 - National Park Service (2025). *Elk*. Yellowstone National Park, updated 18 April 2025. [Web page](https://www.nps.gov/yell/learn/nature/elk.htm) Accessed 30 December 2026.
+- Phillips, M. K., & Smith, D. W. (1997). *Yellowstone Wolf Project: Biennial report, 1995 and 1996*. National Park Service, Yellowstone Center for Resources, YCR-NR-97-4. [Report](https://www.nps.gov/yell/learn/nature/upload/wolfreport_95-96_508.pdf)
 - Smith, D. W., Stahler, D. R., & Guernsey, D. S. (2005). *Yellowstone Wolf Project: Annual report, 2004*. National Park Service, Yellowstone Center for Resources, YCR-2005-02. [Report](https://www.nps.gov/yell/learn/nature/upload/wolfrpt04.pdf)
+- Vucetich, J. A., Smith, D. W., & Stahler, D. R. (2005). *Influence of harvest, climate and wolf predation on Yellowstone elk, 1961–2004*. Oikos, 111(2), 259–270. [https://doi.org/10.1111/j.0030-1299.2005.14180.x](https://doi.org/10.1111/j.0030-1299.2005.14180.x)
 - White, P. J., Stahler, D. R., Smith, D. W., MacNulty, D. R., & Garrott, R. A. (2024). *Northern Yellowstone elk: Resilience and adaptation to changes in management policies and the ecosystem*. National Park Service. [Book](https://www.nps.gov/yell/learn/nature/upload/ELK-BOOK-FOR-WEB_accessible.pdf)
 
 ## Figures and tables

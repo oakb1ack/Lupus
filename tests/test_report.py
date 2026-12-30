@@ -4,7 +4,7 @@ import unittest
 
 from src.validate import ROOT
 
-SECTIONS = ('Question', 'Data', 'Model', 'Validation', 'Scenarios',
+SECTIONS = ('Introduction', 'Data', 'Model', 'Validation', 'Scenarios',
             'Limitations', 'Conclusion', 'References')
 ISSUE = r'\[#\d+\]\(https://github\.com/oakb1ack/Lupus/issues/\d+\)'
 
@@ -31,7 +31,7 @@ class ReportTests(unittest.TestCase):
                 self.assertTrue(sections[name].strip())
 
     def test_readme_asks_the_same_question(self):
-        question = re.search(r'^> (.+\?)$', report_sections()['Question'], re.M)
+        question = re.search(r'^> (.+\?)$', report_sections()['Introduction'], re.M)
         self.assertIsNotNone(question)
         self.assertIn(question[1], (ROOT/'README.md').read_text(encoding='utf-8'))
 
