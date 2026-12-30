@@ -117,7 +117,7 @@ Each is compared with repeating its starting count. This is a test on past data,
 ## Scenarios
 
 - State the approved baseline’s start year, initial elk and wolf counts, fitted parameters and projection length; define the two one-factor scenarios (reduced or zero wolves, and added elk removal) with their exact levels and duration. Report absolute paths and scenario-minus-baseline changes for both species at the agreed time points, with all other settings held constant ([#49](https://github.com/oakb1ack/Lupus/issues/49)).
-- Show sensitivity by changing each fitted parameter and each fixed constant by ±20%, comparing every scenario with a baseline using the same changed values. Rank which inputs alter the direction or size of conclusions; call the tested span a sensitivity range, not a confidence interval ([#54](https://github.com/oakb1ack/Lupus/issues/54)).
+- Show sensitivity by changing each fitted parameter and each fixed constant by ±20%, then by using the wider parameter sets in [`docs/SCENARIOS.md`](SCENARIOS.md), comparing every scenario with a baseline using the same changed values. Rank which inputs alter the direction or size of conclusions; call the tested span a sensitivity range, not a confidence interval ([#54](https://github.com/oakb1ack/Lupus/issues/54)).
 
 ## Limitations
 
