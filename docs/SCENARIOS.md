@@ -1,6 +1,6 @@
 # Baseline and scenarios
 
-**Status:** proposed for [issue #49](https://github.com/oakb1ack/Lupus/issues/49). We both approve this page before running any scenario. Any later change needs a dated note saying why.
+**Status:** approved by both collaborators on 30 December 2026, before any scenario was run ([issue #49](https://github.com/oakb1ack/Lupus/issues/49)). Any later change needs a dated note saying why.
 
 We will run the model with fewer wolves, then with extra elk removal, and see how the elk numbers change. This tests the model. It does not show what wolves caused in Yellowstone, and it does not predict the future.
 
