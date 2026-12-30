@@ -195,6 +195,8 @@ python3 -m src.availability
 python3 -m src.survey_calendar
 python3 -m src.recovery
 python3 -m src.recovery_seeds
+python3 -m src.scenario_wolves
+python3 -m src.scenario_harvest
 python3 -m src.snow_audit
 git diff --exit-code -- data/snow_comparison.csv
 git diff --exit-code -- reports/
