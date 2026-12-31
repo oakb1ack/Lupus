@@ -4,62 +4,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lupus · Wolf–elk scenarios</title>
 <style>
+@font-face {font-family:"Libre Franklin"; font-weight:400; src:url(data:font/ttf;base64,FONT_REGULAR)}
+@font-face {font-family:"Libre Franklin"; font-weight:700; src:url(data:font/ttf;base64,FONT_BOLD)}
+:root {--ink:#141414; --muted:#5a5a57; --grid:#dcdad4; --shade:#efede7}
 * {box-sizing:border-box}
-body {margin:0; color:#192f2b; background:#f8f6ee; font:16px/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums}
-header {background:#192f2b; color:#fff}
-.wrap {max-width:1280px; margin:auto; padding:0 clamp(16px,4vw,60px)}
-header .wrap,.tools,.time {display:flex; align-items:center; gap:16px}
-header .wrap {padding-block:14px; justify-content:space-between; font-size:14px}
-header strong {display:flex; align-items:center; gap:10px; font:36px Georgia,serif}
-h1 {font:clamp(32px,4vw,48px)/1.15 Georgia,serif; margin:0}
-h2,legend {font-weight:650; font-size:17px}
-.tools {margin:30px 0 24px; flex-wrap:wrap}
-.tools h1 {margin-right:auto}
-button {cursor:pointer; font:inherit; font-weight:550; font-size:14px; padding:10px 16px; border:1px solid #096854; background:transparent; color:#096854; border-radius:4px}
-button:hover {background:#e1ece4}
-button:focus-visible,input:focus-visible,label:has(:focus-visible) {outline:3px solid #a74920; outline-offset:3px}
-.layout {display:grid; grid-template-columns:minmax(272px,29%) minmax(0,1fr); gap:clamp(20px,4vw,54px); align-items:start}
-aside {padding-top:12px; border-top:3px solid #192f2b}
+body {margin:0; color:var(--ink); background:white; font:16px/1.45 "Libre Franklin",Arial,sans-serif}
+.wrap {max-width:1280px; margin:auto; padding:0 clamp(16px,4vw,48px)}
+header {background:black; color:white}
+header .wrap {display:grid; grid-template-columns:minmax(250px,28%) 1fr 1fr; gap:clamp(20px,4vw,48px); padding-block:22px 26px}
+header strong {font-size:64px; line-height:1; letter-spacing:-.02em}
+header p {margin:4px 0 0; color:white; font-size:16px; line-height:1.35}
+h1 {font-size:clamp(24px,2.6vw,32px); line-height:1.2; letter-spacing:-.01em; margin:0 auto 0 0; max-width:25em; text-wrap:balance}
+.tools {display:flex; align-items:center; gap:10px; margin:28px 0; flex-wrap:wrap}
+button {cursor:pointer; font:inherit; font-weight:700; font-size:14px; padding:10px 16px; border:2px solid var(--ink); border-radius:0; background:white; color:var(--ink)}
+button:hover {background:var(--shade)}
+button:focus-visible,input:focus-visible,label:has(:focus-visible) {outline:3px solid #38749f; outline-offset:2px}
+.layout {display:grid; grid-template-columns:minmax(250px,28%) minmax(0,1fr); gap:clamp(20px,4vw,48px); align-items:start}
+aside {border-top:4px solid var(--ink)}
 fieldset {min-width:0; margin:0; border:0; padding:0}
-legend {padding:0 0 12px}
-label:has([type=radio]) {display:flex; align-items:center; gap:10px; cursor:pointer; padding:10px; border-bottom:1px solid #c8d2ca; font-size:15px}
-label:has(:checked) {background:#dbe9df; color:#124c3e; font-weight:650}
-input {accent-color:#096854; cursor:pointer; margin:0}
-p {font-size:15px; color:#465e58}
-table {border-collapse:collapse; width:100%; font-size:15px; text-align:right}
-th,td {padding:7px 0; border-bottom:1px solid #c8d2ca}
+legend {font-weight:700; font-size:17px; padding:8px 0}
+label:has([type=radio]) {display:flex; align-items:center; gap:10px; cursor:pointer; padding:11px 8px; border-top:1px solid var(--grid); font-size:15px}
+label:has([type=radio]):hover,label:has(:checked) {background:var(--shade)}
+label:has(:checked) {font-weight:700}
+label svg {margin-left:auto; flex:none}
+input {accent-color:var(--ink); cursor:pointer; margin:0}
+aside p {font-size:14px; color:var(--muted); margin:14px 0}
+table {border-collapse:collapse; width:100%; font-size:15px; text-align:right; border-top:4px solid var(--ink)}
+th,td {padding:8px 0; border-bottom:1px solid var(--grid)}
+th {font-weight:400}
+thead th {font-weight:700}
 th:first-child {text-align:left}
-tbody tr:last-child {color:#096854; font-weight:650}
-figure {min-width:0; margin:0; background:white; padding:18px clamp(10px,2vw,26px); border:1px solid #dbe3dd}
+tbody tr:last-child > * {font-weight:700; border-bottom-color:var(--ink)}
+figure {min-width:0; margin:0}
 #chart {display:block; width:100%; cursor:crosshair}
-.time {font-size:14px; font-weight:650}
+.time {display:flex; align-items:center; gap:16px; margin-top:12px; font-size:15px; font-weight:700}
 .time label {min-width:64px}
 #year {flex:1; min-width:60px; height:38px}
-#play {color:white; background:#096854; min-width:76px}
-#play:hover {background:#154c3f}
-figcaption,footer {font-size:14px; color:#465e58; padding-top:14px}
-footer {border-top:1px solid #b7c6ba; margin:24px 0}
+#play {color:white; background:var(--ink); min-width:80px}
+#play:hover {background:#3a3a38}
+figcaption,footer {font-size:14px; color:var(--muted); padding-top:12px}
+footer {border-top:1px solid var(--ink); margin:28px 0}
+footer b {color:var(--ink)}
 @media (max-width:800px) {
-  .layout {grid-template-columns:minmax(0,1fr); gap:12px}
-  .tools {margin:18px 0; gap:10px}
+  header .wrap {grid-template-columns:1fr 1fr; gap:10px 16px; padding-block:16px 18px}
+  header strong {grid-column:1/-1; font-size:48px}
+  header p {font-size:14px; margin:0}
+  .layout {grid-template-columns:minmax(0,1fr); gap:16px}
+  .tools {margin:20px 0}
   h1 {width:100%}
-  header .wrap {font-size:12px; text-align:right}
-  fieldset {display:grid; grid-template-columns:1fr 1fr}
-  label:has([type=radio]) {font-size:14px; padding:9px 6px}
   aside {display:contents}
   aside p {margin:0}
+  legend {width:100%; border-top:4px solid var(--ink)}
   table {order:2}
-  figure {padding-block:12px}
-  .time {gap:8px}
+  .time {gap:10px}
+}
+@media (min-width:480px) and (max-width:800px) {
+  fieldset {display:grid; grid-template-columns:1fr 1fr; column-gap:16px}
 }
 </style>
 <header><div class="wrap">
-<strong><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true">
-<path fill="white" d="M1 91L14 65 8 68 23 39 20 6 40 22 52 4 56 26 69 35 74 45 98 54 93 63 77 69 60 69 48 91 34 70 24 79 29 68Z"/>
-<path fill="#192f2b" d="M56 38L66 41 64 44Z"/><path fill="#82bfaa" d="M5 96L33 77 45 96Z"/>
-</svg>Lupus</strong>Yellowstone Northern Range</div></header>
+<strong>Lupus</strong>
+<p><b>Wolf–elk population<br>dynamics in Python</b></p>
+<p>Northern Range<br>Yellowstone</p></div></header>
 <main class="wrap">
-<div class="tools"><h1>Wolf–elk scenarios</h1>
+<div class="tools"><h1>What happens to the elk with fewer wolves, or with more elk removed?</h1>
 <button id="csv">Export CSV</button><button id="svg">Save figure</button></div>
 <div class="layout">
 <aside>
@@ -92,18 +100,28 @@ const runs = JSON.parse(document.getElementById('runs').textContent);
 const get = id => document.getElementById(id);
 const chart = get('chart'), slider = get('year'), baseline = runs.starting_wolves['60'];
 const number = value => value.toLocaleString('en-US', {maximumFractionDigits:2});
+const LEFT = 46, RIGHT = 10;
 let timer;
 
 function selection() {
   const radio = document.querySelector('input:checked');
   const level = radio.value;
   const key = level.includes('.') ? 'removal_rate' : 'starting_wolves';
-  return {level, key, path:runs[key][level], label:radio.parentNode.textContent};
+  return {level, key, path:runs[key][level], label:radio.parentNode.textContent.trim()};
+}
+
+// Colors and dashes match src/plot_scenarios.py. Solid lines are kept for published counts.
+const INK = '#141414', MUTED = '#5a5a57', LONG = '14 2', MEDIUM = '6.4 2', SHORT = '2 1.6';
+const STYLES = {'30':['#86651a',MEDIUM], '0':['#b0421a',SHORT], '0.02':['#38749f',MEDIUM], '0.04':['#1d4568',SHORT]};
+for (const radio of document.querySelectorAll('[type=radio]')) {
+  const [color,dash] = STYLES[radio.value];
+  radio.parentNode.insertAdjacentHTML('beforeend', `<svg width="40" height="4" aria-hidden="true">` +
+    `<line x2="40" y1="2" y2="2" stroke="${color}" stroke-width="3" stroke-dasharray="${dash}"/></svg>`);
 }
 
 function draw() {
   const {key, path, label, level} = selection();
-  const accent = {'30':'#096854','0':'#a74920','0.02':'#27618a','0.04':'#82405c'}[level];
+  const [accent, dash] = STYLES[level];
   const year = Number(slider.value);
   const row = path[year], base = baseline[year];
   get('context').textContent = key === 'removal_rate'
@@ -116,33 +134,42 @@ function draw() {
     `<tr><th>${name}</th><td>${number(e)}</td><td>${number(w)}</td></tr>`).join('');
 
   const width = Math.max(280,Math.floor(chart.clientWidth));
-  const height = width < 480 ? 420 : 478;
+  const height = width < 480 ? 500 : 580;
   chart.setAttribute('viewBox', `0 0 ${width} ${height}`);
   chart.setAttribute('aria-label', label + ' compared with baseline, elk and wolves over 20 simulated years');
-  const x = t => 52 + (width-68)*t/20;
-  const text = (a,b,value,anchor='start',size=12,weight=400) =>
-    `<text x="${a}" y="${b}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${value}</text>`;
-  const line = (a,b,c,d,color='#dbe3dd',style='') =>
+  const x = t => LEFT + (width-LEFT-RIGHT)*t/20;
+  const text = (a,b,value,anchor='start',size=13,weight=400,color=MUTED) =>
+    `<text x="${a}" y="${b}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" fill="${color}">${value}</text>`;
+  const line = (a,b,c,d,color='#dcdad4',style='') =>
     `<line x1="${a}" x2="${c}" y1="${b}" y2="${d}" stroke="${color}" ${style}/>`;
-  let svg = '<rect width="100%" height="100%" fill="white"/><g fill="#192f2b" font-family="system-ui,sans-serif">';
-  svg += line(2,12,29,12,'#192f2b','stroke-width="2" stroke-dasharray="6 4"') + text(35,16,'Baseline');
-  svg += line(104,12,129,12,accent,'stroke-width="3"') + text(135,16,label);
-  for (const [species,top,max] of [['elk',70,Math.max(...path.map(r=>r.elk))>2000?4000:2000],['wolves',height/2+38,60]]) {
-    const y = n => top + (height/2-96)*(1-n/max);
-    svg += text(0,top-17,species === 'elk' ? 'Elk' : 'Wolves','start',16,650);
-    for(let tick=0; tick<=max; tick+=max/4) {
-      svg += line(52,y(tick),x(20),y(tick)) + text(42,y(tick)+4,number(tick),'end');
+  let svg = '<rect width="100%" height="100%" fill="white"/><g fill="#141414" font-family="Libre Franklin,Arial,sans-serif">';
+  const block = (height-54)/2, plot = block-108;
+  for (const [index,[species,max,steps]] of [['elk',Math.max(...path.map(r=>r.elk))>2000?4000:2000,2],['wolves',60,3]].entries()) {
+    const start = index*(block+22), top = start+76;
+    const y = n => top + plot*(1-n/max);
+    svg += line(LEFT,start+2,x(20),start+2,INK,'stroke-width="4"');
+    svg += text(LEFT,start+25,species === 'elk' ? 'Elk' : 'Wolves','start',17,700,INK);
+    svg += text(LEFT,start+44,'Number of '+species);
+    for(let step=0; step<=steps; step++) {
+      const tick = max*step/steps;
+      svg += line(LEFT,y(tick),x(20),y(tick),step ? '#dcdad4' : INK) + text(LEFT-9,y(tick)+4.5,number(tick),'end');
     }
-    svg += line(x(year),top,x(year),y(0),'#a74920');
-    for (const run of [path,baseline]) {
-      const color = run===path ? accent : '#192f2b';
+    svg += line(x(year),top,x(year),y(0),MUTED);
+    for (const run of [baseline,path]) {
+      const [color,dashes] = run===path ? [accent,dash] : [INK,LONG];
       const points = run.map(r => x(r.year)+','+y(r[species])).join(' ');
-      svg += `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="${run===path?3:2}" stroke-dasharray="${run===path?'none':'6 4'}"/>`;
-      svg += `<circle cx="${x(year)}" cy="${y(run[year][species])}" r="${run===path?5:3}" fill="${color}" stroke="white"/>`;
+      svg += `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.6" stroke-dasharray="${dashes}"/>`;
+      svg += `<circle cx="${x(year)}" cy="${y(run[year][species])}" r="5" fill="${color}" stroke="white" stroke-width="1.5"/>`;
     }
-    for (const t of [0,5,10,15,20]) svg += text(x(t),y(0)+19,t,'middle');
+    for (const t of [0,5,10,15,20]) svg += text(x(t),y(0)+20,t,'middle');
   }
-  svg += text(width/2,height-15,'Simulated year','middle',13,600);
+  // The key sits beside the first heading, or under it on a phone.
+  const wide = width >= 480;
+  [['Baseline (60 wolves)',INK,LONG],[label,accent,dash]].forEach(([name,color,dashes],i) => {
+    const sample = width < 340 ? 14 : 34, a = x(20)-(wide ? 156 : 124)-sample, b = 20+i*20;
+    svg += line(a,b,a+sample,b,color,`stroke-width="2.6" stroke-dasharray="${dashes}"`) + text(a+sample+6,b+4.5,name,'start',wide?13:12,700,color);
+  });
+  svg += text((x(0)+x(20))/2,height-8,'Simulated year','middle');
   chart.innerHTML = svg+'</g>';
 }
 
@@ -165,7 +192,7 @@ get('play').onclick = () => {
 chart.onclick = event => {
   stop();
   const chartPoint = (event.clientX-chart.getBoundingClientRect().left)*chart.viewBox.baseVal.width/chart.clientWidth;
-  slider.value = Math.round(20*(chartPoint-52)/(chart.viewBox.baseVal.width-68));
+  slider.value = Math.round(20*(chartPoint-LEFT)/(chart.viewBox.baseVal.width-LEFT-RIGHT));
   draw();
 };
 document.querySelectorAll('input').forEach(input => input.oninput = () => { stop(); draw(); });
@@ -199,7 +226,7 @@ get('svg').onclick = () => {
     'Only the named input changes.'
   ].entries()) {
     const note = document.createElementNS(copy.namespaceURI,'text');
-    note.setAttribute('x',4);
+    note.setAttribute('x',LEFT);
     note.setAttribute('y',height+14+index*19);
     note.setAttribute('font-size',12);
     note.textContent = label;

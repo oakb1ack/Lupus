@@ -18,7 +18,7 @@ class ReproductionTests(unittest.TestCase):
     def test_clean_run_and_custom_example(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            for directory in ('src', 'data'):
+            for directory in ('src', 'data', 'assets'):
                 shutil.copytree(ROOT/directory, root/directory,
                                 ignore=shutil.ignore_patterns('__pycache__'))
             subprocess.run([sys.executable, '-m', 'src.reproduce'], cwd=root,
@@ -33,6 +33,7 @@ class ReproductionTests(unittest.TestCase):
             page = (root/'build/lupus.html').read_text(encoding='utf-8')
             data = json.loads(re.search(r'<script id="runs" type="application/json">(.+?)</script>', page)[1])
             self.assertEqual(data, scenario_summary.read_runs())
+            self.assertNotIn('FONT_', page)
             example = (ROOT/'docs/RUNS.md').read_text(encoding='utf-8').split('```python\n')[1].split('```')[0]
             subprocess.run([sys.executable, '-c', example], cwd=root, check=True, capture_output=True)
             with (root/'build/custom.csv').open() as stream:

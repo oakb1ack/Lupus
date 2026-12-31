@@ -1,5 +1,6 @@
 """Rebuild the fitted model, scenario tables and optional graphical outputs."""
 import argparse
+import base64
 import hashlib
 import json
 import platform
@@ -45,9 +46,12 @@ def manifest():
 
 
 def explorer():
-    """Embed only numeric simulation results so the viewer works offline."""
+    """Embed the simulation results and the figure font so the viewer works offline."""
     template = (ROOT/'src/explorer.html').read_text(encoding='utf-8')
     data = json.dumps(scenario_summary.read_runs(), allow_nan=False)
+    for weight in ('Regular', 'Bold'):
+        font = (ROOT/f'assets/fonts/LibreFranklin-{weight}.ttf').read_bytes()
+        template = template.replace(f'FONT_{weight.upper()}', base64.b64encode(font).decode())
     return template.replace('RUN_DATA', data)
 
 
