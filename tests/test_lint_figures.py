@@ -70,13 +70,13 @@ class FigureTests(unittest.TestCase):
             'resolution': lambda: self.figure.set_dpi(200),
             'background': lambda: self.top.set_facecolor('#eeeeee'),
             'title-in-image': lambda: self.figure.suptitle('Title', fontsize=12),
-            'text-size': lambda: self.top.set_ylabel('Number of elk', fontsize=7),
-            'font': lambda: self.top.set_ylabel('Number of elk', fontfamily='DejaVu Serif'),
+            'text-size': lambda: self.top.yaxis.label.set_fontsize(7),
+            'font': lambda: self.top.yaxis.label.set_fontfamily('DejaVu Serif'),
             'contrast': lambda: self.line.set_color('#f47230'),
             'text-cut-off': lambda: self.top.text(2002, 1, 'A long note past the edge',
                                                   in_layout=False),
             'text-overlap': lambda: [self.top.text(2001, 1, word) for word in ('one', 'two')],
-            'panel-letter': lambda: self.bottom.set_title('Wolves', loc='left'),
+            'panel-letter': lambda: self.bottom.set_title('Wolves', loc='left', pad=16),
             'axis-label': lambda: self.bottom.set_xlabel(''),
             'count-axis': lambda: self.top.set_ylim(1, 4),
             'frame': lambda: self.top.spines['top'].set_visible(True),
@@ -91,7 +91,7 @@ class FigureTests(unittest.TestCase):
                 self.assertEqual(self.rules(), {rule})
 
     def test_faint_text_and_transparent_lines_fail_contrast(self):
-        self.top.set_ylabel('Number of elk', color='#999999')
+        self.top.yaxis.label.set_color('#999999')
         self.assertEqual(self.rules(), {'contrast'})
         self.setUp()
         self.line.set_alpha(.2)

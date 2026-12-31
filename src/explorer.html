@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lupus · Wolf–elk scenarios</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; color:#192f2b; background:#f8f6ee; font:16px/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums}
+header {background:#192f2b; color:#fff}
+.wrap {max-width:1280px; margin:auto; padding:0 clamp(16px,4vw,60px)}
+header .wrap,.tools,.time {display:flex; align-items:center; gap:16px}
+header .wrap {padding-block:14px; justify-content:space-between; font-size:14px}
+header strong {display:flex; align-items:center; gap:10px; font:36px Georgia,serif}
+h1 {font:clamp(32px,4vw,48px)/1.15 Georgia,serif; margin:0}
+h2,legend {font-weight:650; font-size:17px}
+.tools {margin:30px 0 24px; flex-wrap:wrap}
+.tools h1 {margin-right:auto}
+button {cursor:pointer; font:inherit; font-weight:550; font-size:14px; padding:10px 16px; border:1px solid #096854; background:transparent; color:#096854; border-radius:4px}
+button:hover {background:#e1ece4}
+button:focus-visible,input:focus-visible,label:has(:focus-visible) {outline:3px solid #a74920; outline-offset:3px}
+.layout {display:grid; grid-template-columns:minmax(272px,29%) minmax(0,1fr); gap:clamp(20px,4vw,54px); align-items:start}
+aside {padding-top:12px; border-top:3px solid #192f2b}
+fieldset {min-width:0; margin:0; border:0; padding:0}
+legend {padding:0 0 12px}
+label:has([type=radio]) {display:flex; align-items:center; gap:10px; cursor:pointer; padding:10px; border-bottom:1px solid #c8d2ca; font-size:15px}
+label:has(:checked) {background:#dbe9df; color:#124c3e; font-weight:650}
+input {accent-color:#096854; cursor:pointer; margin:0}
+p {font-size:15px; color:#465e58}
+table {border-collapse:collapse; width:100%; font-size:15px; text-align:right}
+th,td {padding:7px 0; border-bottom:1px solid #c8d2ca}
+th:first-child {text-align:left}
+tbody tr:last-child {color:#096854; font-weight:650}
+figure {min-width:0; margin:0; background:white; padding:18px clamp(10px,2vw,26px); border:1px solid #dbe3dd}
+#chart {display:block; width:100%; cursor:crosshair}
+.time {font-size:14px; font-weight:650}
+.time label {min-width:64px}
+#year {flex:1; min-width:60px; height:38px}
+#play {color:white; background:#096854; min-width:76px}
+#play:hover {background:#154c3f}
+figcaption,footer {font-size:14px; color:#465e58; padding-top:14px}
+footer {border-top:1px solid #b7c6ba; margin:24px 0}
+@media (max-width:800px) {
+  .layout {grid-template-columns:minmax(0,1fr); gap:12px}
+  .tools {margin:18px 0; gap:10px}
+  h1 {width:100%}
+  header .wrap {font-size:12px; text-align:right}
+  fieldset {display:grid; grid-template-columns:1fr 1fr}
+  label:has([type=radio]) {font-size:14px; padding:9px 6px}
+  aside {display:contents}
+  aside p {margin:0}
+  table {order:2}
+  figure {padding-block:12px}
+  .time {gap:8px}
+}
+</style>
+<header><div class="wrap">
+<strong><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true">
+<path fill="white" d="M1 91L14 65 8 68 23 39 20 6 40 22 52 4 56 26 69 35 74 45 98 54 93 63 77 69 60 69 48 91 34 70 24 79 29 68Z"/>
+<path fill="#192f2b" d="M56 38L66 41 64 44Z"/><path fill="#82bfaa" d="M5 96L33 77 45 96Z"/>
+</svg>Lupus</strong>Yellowstone Northern Range</div></header>
+<main class="wrap">
+<div class="tools"><h1>Wolf–elk scenarios</h1>
+<button id="csv">Export CSV</button><button id="svg">Save figure</button></div>
+<div class="layout">
+<aside>
+<fieldset><legend>Compare with baseline</legend>
+<label><input type="radio" name="run" value="30" checked>Start with 30 wolves</label>
+<label><input type="radio" name="run" value="0">Start with no wolves</label>
+<label><input type="radio" name="run" value="0.02">Removal 0.02 / year</label>
+<label><input type="radio" name="run" value="0.04">Removal 0.04 / year</label>
+</fieldset>
+<p id="context"></p>
+<table aria-live="polite">
+<thead><tr><th id="at"></th><th>Elk</th><th>Wolves</th></tr></thead>
+<tbody id="numbers"></tbody></table>
+<p>All paths start with 1,727 elk. The baseline starts with 60 wolves and no added removal.</p>
+</aside>
+<figure>
+<svg id="chart" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="time"><button id="play">Play</button>
+<label for="year">Year <output id="position"></output></label>
+<input type="range" min="0" max="20" value="20" id="year"></div>
+<figcaption>Simulated abundance in animals. Select a year on either plot or use the slider. Fractional values represent continuous populations.</figcaption>
+</figure>
+</div>
+<footer><b>Interpretation.</b> These experiments vary one input at a time. Repeating the previous count beat the model in historical one-year tests for both species. These paths cannot predict the effect of wildlife management.</footer>
+</main>
+<script id="runs" type="application/json">RUN_DATA</script>
+<script>
+'use strict';
+const runs = JSON.parse(document.getElementById('runs').textContent);
+const get = id => document.getElementById(id);
+const chart = get('chart'), slider = get('year'), baseline = runs.starting_wolves['60'];
+const number = value => value.toLocaleString('en-US', {maximumFractionDigits:2});
+let timer;
+
+function selection() {
+  const radio = document.querySelector('input:checked');
+  const level = radio.value;
+  const key = level.includes('.') ? 'removal_rate' : 'starting_wolves';
+  return {level, key, path:runs[key][level], label:radio.parentNode.textContent};
+}
+
+function draw() {
+  const {key, path, label, level} = selection();
+  const accent = {'30':'#096854','0':'#a74920','0.02':'#27618a','0.04':'#82405c'}[level];
+  const year = Number(slider.value);
+  const row = path[year], base = baseline[year];
+  get('context').textContent = key === 'removal_rate'
+    ? 'Start with 60 wolves. Extra removal acts continuously on elk. The rate is hypothetical.'
+    : 'Only the initial wolf count changes. After year zero, both populations evolve together.';
+  get('position').value = year;
+  get('at').textContent = 'Year ' + year;
+  get('numbers').innerHTML = [['Baseline',base.elk,base.wolves],['Scenario',row.elk,row.wolves],
+    ['Difference',row.elk_difference,row.wolf_difference]].map(([name,e,w]) =>
+    `<tr><th>${name}</th><td>${number(e)}</td><td>${number(w)}</td></tr>`).join('');
+
+  const width = Math.max(280,Math.floor(chart.clientWidth));
+  const height = width < 480 ? 420 : 478;
+  chart.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  chart.setAttribute('aria-label', label + ' compared with baseline, elk and wolves over 20 simulated years');
+  const x = t => 52 + (width-68)*t/20;
+  const text = (a,b,value,anchor='start',size=12,weight=400) =>
+    `<text x="${a}" y="${b}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${value}</text>`;
+  const line = (a,b,c,d,color='#dbe3dd',style='') =>
+    `<line x1="${a}" x2="${c}" y1="${b}" y2="${d}" stroke="${color}" ${style}/>`;
+  let svg = '<rect width="100%" height="100%" fill="white"/><g fill="#192f2b" font-family="system-ui,sans-serif">';
+  svg += line(2,12,29,12,'#192f2b','stroke-width="2" stroke-dasharray="6 4"') + text(35,16,'Baseline');
+  svg += line(104,12,129,12,accent,'stroke-width="3"') + text(135,16,label);
+  for (const [species,top,max] of [['elk',70,Math.max(...path.map(r=>r.elk))>2000?4000:2000],['wolves',height/2+38,60]]) {
+    const y = n => top + (height/2-96)*(1-n/max);
+    svg += text(0,top-17,species === 'elk' ? 'Elk' : 'Wolves','start',16,650);
+    for(let tick=0; tick<=max; tick+=max/4) {
+      svg += line(52,y(tick),x(20),y(tick)) + text(42,y(tick)+4,number(tick),'end');
+    }
+    svg += line(x(year),top,x(year),y(0),'#a74920');
+    for (const run of [path,baseline]) {
+      const color = run===path ? accent : '#192f2b';
+      const points = run.map(r => x(r.year)+','+y(r[species])).join(' ');
+      svg += `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="${run===path?3:2}" stroke-dasharray="${run===path?'none':'6 4'}"/>`;
+      svg += `<circle cx="${x(year)}" cy="${y(run[year][species])}" r="${run===path?5:3}" fill="${color}" stroke="white"/>`;
+    }
+    for (const t of [0,5,10,15,20]) svg += text(x(t),y(0)+19,t,'middle');
+  }
+  svg += text(width/2,height-15,'Simulated year','middle',13,600);
+  chart.innerHTML = svg+'</g>';
+}
+
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  get('play').textContent = 'Play';
+}
+get('play').onclick = () => {
+  if (timer) return stop();
+  if (slider.value === slider.max) slider.value = 0;
+  draw();
+  get('play').textContent = 'Pause';
+  timer = setInterval(() => {
+    slider.stepUp();
+    draw();
+    if (slider.value === slider.max) stop();
+  },500);
+};
+chart.onclick = event => {
+  stop();
+  const chartPoint = (event.clientX-chart.getBoundingClientRect().left)*chart.viewBox.baseVal.width/chart.clientWidth;
+  slider.value = Math.round(20*(chartPoint-52)/(chart.viewBox.baseVal.width-68));
+  draw();
+};
+document.querySelectorAll('input').forEach(input => input.oninput = () => { stop(); draw(); });
+window.addEventListener('resize',draw);
+draw();
+
+function save(content,type,extension) {
+  const {key,level} = selection();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], {type}));
+  a.download = `lupus-${key}-${level}.${extension}`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+get('csv').onclick = () => {
+  const {path,key,level} = selection();
+  const header = [key,...Object.keys(path[0]),'baseline_elk','baseline_wolves'];
+  const rows = path.map((r,i) => [level,...Object.values(r),baseline[i].elk,baseline[i].wolves]);
+  save([header,...rows].map(row=>row.join(',')).join('\n')+'\n','text/csv','csv');
+};
+get('svg').onclick = () => {
+  const copy = chart.cloneNode(true);
+  const {width,height} = copy.viewBox.baseVal;
+  copy.setAttribute('viewBox', [0,0,width,height+68].join(' '));
+  copy.setAttribute('width',width);
+  copy.setAttribute('height',height+68);
+  const group = copy.querySelector('g');
+  for (const [index, label] of [
+    'Lupus · Simulated animals · Year ' + slider.value,
+    'Baseline starts at 1,727 elk and 60 wolves.',
+    'Only the named input changes.'
+  ].entries()) {
+    const note = document.createElementNS(copy.namespaceURI,'text');
+    note.setAttribute('x',4);
+    note.setAttribute('y',height+14+index*19);
+    note.setAttribute('font-size',12);
+    note.textContent = label;
+    group.append(note);
+  }
+  save(copy.outerHTML,'image/svg+xml','svg');
+};
+</script>
+</html>

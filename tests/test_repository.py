@@ -23,12 +23,18 @@ class RepositoryChecks(unittest.TestCase):
                 self.assertTrue(keys)
 
     def test_local_links(self):
-        pages = [ROOT/'README.md']
+        pages = list(ROOT.glob('*.md'))
         for directory in ('docs', 'data'):
             pages.extend((ROOT/directory).glob('*.md'))
         for page in pages:
             for target in re.findall(r'(?:\]\(|href=")([^")]+)', page.read_text()):
-                if target.startswith(('https://', 'http://', '#')):
+                if target.startswith(('https://', 'http://')):
                     continue
                 with self.subTest(page=page.name, target=target):
-                    self.assertTrue((page.parent/target.split('#')[0]).is_file())
+                    file, _, anchor = target.partition('#')
+                    path = page.parent/file if file else page
+                    self.assertTrue(path.is_file())
+                    if anchor and path.suffix == '.md':
+                        titles = re.findall(r'^#+ (.+)$', path.read_text(encoding='utf-8'), re.M)
+                        slugs = [re.sub(r'[^\w -]', '', t.lower()).replace(' ', '-') for t in titles]
+                        self.assertIn(anchor, slugs)

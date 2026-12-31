@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite Lupus and identify the Git revision used. Cite the underlying data separately."
+title: "Lupus: Wolf–elk population dynamics in Yellowstone’s Northern Range"
+type: software
+authors:
+  - name: "Lupus contributors"
+repository-code: "https://github.com/oakb1ack/Lupus"
+abstract: "A deterministic predator–prey model with retrospective forecast evaluation, paired scenarios and sensitivity analysis using published Northern Range indices."
+keywords:
+  - population dynamics
+  - computational ecology
+  - sensitivity analysis
+  - Yellowstone
