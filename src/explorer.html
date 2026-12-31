@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lupus · Wolf–elk scenarios</title>
+<style>
+@font-face {font-family:"Libre Franklin"; font-weight:400; src:url(data:font/ttf;base64,FONT_REGULAR)}
+@font-face {font-family:"Libre Franklin"; font-weight:700; src:url(data:font/ttf;base64,FONT_BOLD)}
+:root {--ink:#141414; --muted:#5a5a57; --grid:#dcdad4; --shade:#efede7}
+* {box-sizing:border-box}
+body {margin:0; color:var(--ink); background:white; font:16px/1.45 "Libre Franklin",Arial,sans-serif}
+.wrap {max-width:1280px; margin:auto; padding:0 clamp(16px,4vw,48px)}
+header {background:black; color:white}
+header .wrap {display:grid; grid-template-columns:minmax(250px,28%) 1fr 1fr; gap:clamp(20px,4vw,48px); padding-block:22px 26px}
+header strong {font-size:64px; line-height:1; letter-spacing:-.02em}
+header p {margin:4px 0 0; color:white; font-size:16px; line-height:1.35}
+h1 {font-size:clamp(24px,2.6vw,32px); line-height:1.2; letter-spacing:-.01em; margin:0 auto 0 0; max-width:25em; text-wrap:balance}
+.tools {display:flex; align-items:center; gap:10px; margin:28px 0; flex-wrap:wrap}
+button {cursor:pointer; font:inherit; font-weight:700; font-size:14px; padding:10px 16px; border:2px solid var(--ink); border-radius:0; background:white; color:var(--ink)}
+button:hover {background:var(--shade)}
+button:focus-visible,input:focus-visible,label:has(:focus-visible) {outline:3px solid #38749f; outline-offset:2px}
+.layout {display:grid; grid-template-columns:minmax(250px,28%) minmax(0,1fr); gap:clamp(20px,4vw,48px); align-items:start}
+aside {border-top:4px solid var(--ink)}
+fieldset {min-width:0; margin:0; border:0; padding:0}
+legend {font-weight:700; font-size:17px; padding:8px 0}
+label:has([type=radio]) {display:flex; align-items:center; gap:10px; cursor:pointer; padding:11px 8px; border-top:1px solid var(--grid); font-size:15px}
+label:has([type=radio]):hover,label:has(:checked) {background:var(--shade)}
+label:has(:checked) {font-weight:700}
+label svg {margin-left:auto; flex:none}
+input {accent-color:var(--ink); cursor:pointer; margin:0}
+aside p {font-size:14px; color:var(--muted); margin:14px 0}
+table {border-collapse:collapse; width:100%; font-size:15px; text-align:right; border-top:4px solid var(--ink)}
+th,td {padding:8px 0; border-bottom:1px solid var(--grid)}
+th {font-weight:400}
+thead th {font-weight:700}
+th:first-child {text-align:left}
+tbody tr:last-child > * {font-weight:700; border-bottom-color:var(--ink)}
+figure {min-width:0; margin:0}
+#chart {display:block; width:100%; cursor:crosshair}
+.time {display:flex; align-items:center; gap:16px; margin-top:12px; font-size:15px; font-weight:700}
+.time label {min-width:64px}
+#year {flex:1; min-width:60px; height:38px}
+#play {color:white; background:var(--ink); min-width:80px}
+#play:hover {background:#3a3a38}
+figcaption,footer {font-size:14px; color:var(--muted); padding-top:12px}
+footer {border-top:1px solid var(--ink); margin:28px 0}
+footer b {color:var(--ink)}
+@media (max-width:800px) {
+  header .wrap {grid-template-columns:1fr 1fr; gap:10px 16px; padding-block:16px 18px}
+  header strong {grid-column:1/-1; font-size:48px}
+  header p {font-size:14px; margin:0}
+  .layout {grid-template-columns:minmax(0,1fr); gap:16px}
+  .tools {margin:20px 0}
+  h1 {width:100%}
+  aside {display:contents}
+  aside p {margin:0}
+  legend {width:100%; border-top:4px solid var(--ink)}
+  table {order:2}
+  .time {gap:10px}
+}
+@media (min-width:480px) and (max-width:800px) {
+  fieldset {display:grid; grid-template-columns:1fr 1fr; column-gap:16px}
+}
+</style>
+<header><div class="wrap">
+<strong>Lupus</strong>
+<p><b>Wolf–elk population<br>dynamics in Python</b></p>
+<p>Northern Range<br>Yellowstone</p></div></header>
+<main class="wrap">
+<div class="tools"><h1>What happens to the elk with fewer wolves, or with more elk removed?</h1>
+<button id="csv">Export CSV</button><button id="svg">Save figure</button></div>
+<div class="layout">
+<aside>
+<fieldset><legend>Compare with baseline</legend>
+<label><input type="radio" name="run" value="30" checked>Start with 30 wolves</label>
+<label><input type="radio" name="run" value="0">Start with no wolves</label>
+<label><input type="radio" name="run" value="0.02">Removal 0.02 / year</label>
+<label><input type="radio" name="run" value="0.04">Removal 0.04 / year</label>
+</fieldset>
+<p id="context"></p>
+<table aria-live="polite">
+<thead><tr><th id="at"></th><th>Elk</th><th>Wolves</th></tr></thead>
+<tbody id="numbers"></tbody></table>
+<p>All paths start with 1,727 elk. The baseline starts with 60 wolves and no added removal.</p>
+</aside>
+<figure>
+<svg id="chart" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="time"><button id="play">Play</button>
+<label for="year">Year <output id="position"></output></label>
+<input type="range" min="0" max="20" value="20" id="year"></div>
+<figcaption>Simulated abundance in animals. Select a year on either plot or use the slider. Fractional values represent continuous populations.</figcaption>
+</figure>
+</div>
+<footer><b>Interpretation.</b> These experiments vary one input at a time. Repeating the previous count beat the model in historical one-year tests for both species. These paths cannot predict the effect of wildlife management.</footer>
+</main>
+<script id="runs" type="application/json">RUN_DATA</script>
+<script>
+'use strict';
+const runs = JSON.parse(document.getElementById('runs').textContent);
+const get = id => document.getElementById(id);
+const chart = get('chart'), slider = get('year'), baseline = runs.starting_wolves['60'];
+const number = value => value.toLocaleString('en-US', {maximumFractionDigits:2});
+const LEFT = 46, RIGHT = 10;
+let timer;
+
+function selection() {
+  const radio = document.querySelector('input:checked');
+  const level = radio.value;
+  const key = level.includes('.') ? 'removal_rate' : 'starting_wolves';
+  return {level, key, path:runs[key][level], label:radio.parentNode.textContent.trim()};
+}
+
+// Colors and dashes match src/plot_scenarios.py. Solid lines are kept for published counts.
+const INK = '#141414', MUTED = '#5a5a57', LONG = '14 2', MEDIUM = '6.4 2', SHORT = '2 1.6';
+const STYLES = {'30':['#86651a',MEDIUM], '0':['#b0421a',SHORT], '0.02':['#38749f',MEDIUM], '0.04':['#1d4568',SHORT]};
+for (const radio of document.querySelectorAll('[type=radio]')) {
+  const [color,dash] = STYLES[radio.value];
+  radio.parentNode.insertAdjacentHTML('beforeend', `<svg width="40" height="4" aria-hidden="true">` +
+    `<line x2="40" y1="2" y2="2" stroke="${color}" stroke-width="3" stroke-dasharray="${dash}"/></svg>`);
+}
+
+function draw() {
+  const {key, path, label, level} = selection();
+  const [accent, dash] = STYLES[level];
+  const year = Number(slider.value);
+  const row = path[year], base = baseline[year];
+  get('context').textContent = key === 'removal_rate'
+    ? 'Start with 60 wolves. Extra removal acts continuously on elk. The rate is hypothetical.'
+    : 'Only the initial wolf count changes. After year zero, both populations evolve together.';
+  get('position').value = year;
+  get('at').textContent = 'Year ' + year;
+  get('numbers').innerHTML = [['Baseline',base.elk,base.wolves],['Scenario',row.elk,row.wolves],
+    ['Difference',row.elk_difference,row.wolf_difference]].map(([name,e,w]) =>
+    `<tr><th>${name}</th><td>${number(e)}</td><td>${number(w)}</td></tr>`).join('');
+
+  const width = Math.max(280,Math.floor(chart.clientWidth));
+  const height = width < 480 ? 500 : 580;
+  chart.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  chart.setAttribute('aria-label', label + ' compared with baseline, elk and wolves over 20 simulated years');
+  const x = t => LEFT + (width-LEFT-RIGHT)*t/20;
+  const text = (a,b,value,anchor='start',size=13,weight=400,color=MUTED) =>
+    `<text x="${a}" y="${b}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" fill="${color}">${value}</text>`;
+  const line = (a,b,c,d,color='#dcdad4',style='') =>
+    `<line x1="${a}" x2="${c}" y1="${b}" y2="${d}" stroke="${color}" ${style}/>`;
+  let svg = '<rect width="100%" height="100%" fill="white"/><g fill="#141414" font-family="Libre Franklin,Arial,sans-serif">';
+  const block = (height-54)/2, plot = block-108;
+  for (const [index,[species,max,steps]] of [['elk',Math.max(...path.map(r=>r.elk))>2000?4000:2000,2],['wolves',60,3]].entries()) {
+    const start = index*(block+22), top = start+76;
+    const y = n => top + plot*(1-n/max);
+    svg += line(LEFT,start+2,x(20),start+2,INK,'stroke-width="4"');
+    svg += text(LEFT,start+25,species === 'elk' ? 'Elk' : 'Wolves','start',17,700,INK);
+    svg += text(LEFT,start+44,'Number of '+species);
+    for(let step=0; step<=steps; step++) {
+      const tick = max*step/steps;
+      svg += line(LEFT,y(tick),x(20),y(tick),step ? '#dcdad4' : INK) + text(LEFT-9,y(tick)+4.5,number(tick),'end');
+    }
+    svg += line(x(year),top,x(year),y(0),MUTED);
+    for (const run of [baseline,path]) {
+      const [color,dashes] = run===path ? [accent,dash] : [INK,LONG];
+      const points = run.map(r => x(r.year)+','+y(r[species])).join(' ');
+      svg += `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.6" stroke-dasharray="${dashes}"/>`;
+      svg += `<circle cx="${x(year)}" cy="${y(run[year][species])}" r="5" fill="${color}" stroke="white" stroke-width="1.5"/>`;
+    }
+    for (const t of [0,5,10,15,20]) svg += text(x(t),y(0)+20,t,'middle');
+  }
+  // The key sits beside the first heading, or under it on a phone.
+  const wide = width >= 480;
+  [['Baseline (60 wolves)',INK,LONG],[label,accent,dash]].forEach(([name,color,dashes],i) => {
+    const sample = width < 340 ? 14 : 34, a = x(20)-(wide ? 156 : 124)-sample, b = 20+i*20;
+    svg += line(a,b,a+sample,b,color,`stroke-width="2.6" stroke-dasharray="${dashes}"`) + text(a+sample+6,b+4.5,name,'start',wide?13:12,700,color);
+  });
+  svg += text((x(0)+x(20))/2,height-8,'Simulated year','middle');
+  chart.innerHTML = svg+'</g>';
+}
+
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  get('play').textContent = 'Play';
+}
+get('play').onclick = () => {
+  if (timer) return stop();
+  if (slider.value === slider.max) slider.value = 0;
+  draw();
+  get('play').textContent = 'Pause';
+  timer = setInterval(() => {
+    slider.stepUp();
+    draw();
+    if (slider.value === slider.max) stop();
+  },500);
+};
+chart.onclick = event => {
+  stop();
+  const chartPoint = (event.clientX-chart.getBoundingClientRect().left)*chart.viewBox.baseVal.width/chart.clientWidth;
+  slider.value = Math.round(20*(chartPoint-LEFT)/(chart.viewBox.baseVal.width-LEFT-RIGHT));
+  draw();
+};
+document.querySelectorAll('input').forEach(input => input.oninput = () => { stop(); draw(); });
+window.addEventListener('resize',draw);
+draw();
+
+function save(content,type,extension) {
+  const {key,level} = selection();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], {type}));
+  a.download = `lupus-${key}-${level}.${extension}`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+get('csv').onclick = () => {
+  const {path,key,level} = selection();
+  const header = [key,...Object.keys(path[0]),'baseline_elk','baseline_wolves'];
+  const rows = path.map((r,i) => [level,...Object.values(r),baseline[i].elk,baseline[i].wolves]);
+  save([header,...rows].map(row=>row.join(',')).join('\n')+'\n','text/csv','csv');
+};
+get('svg').onclick = () => {
+  const copy = chart.cloneNode(true);
+  const {width,height} = copy.viewBox.baseVal;
+  copy.setAttribute('viewBox', [0,0,width,height+68].join(' '));
+  copy.setAttribute('width',width);
+  copy.setAttribute('height',height+68);
+  const group = copy.querySelector('g');
+  for (const [index, label] of [
+    'Lupus · Simulated animals · Year ' + slider.value,
+    'Baseline starts at 1,727 elk and 60 wolves.',
+    'Only the named input changes.'
+  ].entries()) {
+    const note = document.createElementNS(copy.namespaceURI,'text');
+    note.setAttribute('x',LEFT);
+    note.setAttribute('y',height+14+index*19);
+    note.setAttribute('font-size',12);
+    note.textContent = label;
+    group.append(note);
+  }
+  save(copy.outerHTML,'image/svg+xml','svg');
+};
+</script>
+</html>

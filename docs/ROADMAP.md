@@ -1,5 +1,5 @@
 <!-- writing: allow long-page -->
-# Loba | Yellowstone research plan
+# Lupus | Yellowstone research plan
 
 **Current goal:** publish the [scenario report](REPORT.md) as version 1.0. The target date is 31 December 2026.
 

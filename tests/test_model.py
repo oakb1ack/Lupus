@@ -76,3 +76,17 @@ class ModelTests(unittest.TestCase):
             for actual, refined in zip(coarse, fine):
                 self.assertGreater(actual, 0)
                 self.assertTrue(math.isclose(actual, refined, rel_tol=.01))
+
+    def test_first_order_against_logistic_solution(self):
+        growth, capacity, _, _ = PARAMS
+        initial = 3000
+        exact = capacity / (1 + (capacity/initial - 1)*math.exp(-growth))
+        errors = [abs(advance((initial, 0), PARAMS, steps)[0] - exact)
+                  for steps in (26, 52, 104)]
+        for coarse, fine in zip(errors, errors[1:]):
+            self.assertAlmostEqual(coarse/fine, 2, delta=.02)
+
+    def test_positive_equilibrium_at_multiple_step_sizes(self):
+        # At half saturation each wolf kills ten elk, balancing both per-capita rates.
+        for steps in (1, 52, 104):
+            self.assertEqual(advance((5000, 50), (.2, 10000, 20, .2), steps), (5000, 50))

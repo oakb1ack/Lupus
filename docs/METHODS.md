@@ -11,7 +11,7 @@ E and W are elk and wolf abundances. Time is in years. The model takes 52 steps 
 - Wolves change at dW/dt = W (0.02 q − loss). The model assumes one additional wolf per 50 elk killed. Loss is a continuous annual rate.
 - The comparison sets W to zero and keeps every other input identical.
 
-All parameters are illustrative. Fractional animals represent continuous abundance, so a rounded zero can recover. Hunting is excluded unless a removal rate is set. There is no migration, age structure, weather, other prey or other predator. The gap between scenarios measures the effect of wolves under these assumptions only.
+The four fitted values describe the published series. The two fixed constants are assumptions. Fractional animals represent continuous abundance, so a rounded zero can recover. Hunting is excluded unless a removal rate is set. There is no migration, age structure, weather, other prey or other predator. The gap between scenarios measures the effect of wolves under these assumptions only.
 
 `project` in `src/scenarios.py` repeats `advance` for a chosen number of years and returns every year, starting with the initial state. `compare` subtracts a baseline path from a scenario path year by year. Both paths are deterministic and carry no uncertainty.
 
@@ -80,7 +80,7 @@ Week 1 matches the hand calculation, and week 52 matches `advance`. The yearly e
 
 The published elk count fell from 16,274 in 1995 to 1,727 in 2022, a drop of 89%, with 2017 the only year that rose. Most of the fall came before 2012, and the count changed much less from year to year after that. The published wolf count rose from 21 in 1995 to 98 in 2003, then reached a second high of 94 in 2007. It fell to 34 by 2012 and has varied between 33 and 79 since, ending at 69 in 2023.
 
-These sentences describe the published values and do not say what caused them. The missing 2023 elk value is left as a gap. Figures are the only part of the project that needs a package. To rebuild this one, run:
+These sentences describe the published values and do not say what caused them. The missing 2023 elk value is left as a gap. Plotting requires Matplotlib. To rebuild this one, run:
 
 ```sh
 python3 -m pip install -r requirements-plots.txt
@@ -89,7 +89,9 @@ python3 -m src.plot_counts
 
 ### Figure checks
 
-All report figures share one format, set in `src/figures.py`. With the plotting package installed, run `python3 -m src.lint_figures` to list any problems.
+[Lupus guide](README.md) · [Equations and units](MODEL.md) · [Experiment gallery](GALLERY.md)
+
+All report figures share one format, set in `src/figures.py`. The heavy rules, bold headings and map colors follow the [Unigrid](https://www.nps.gov/subjects/hfc/a-brief-history-of-the-unigrid.htm), Massimo Vignelli's layout for national park brochures. With the plotting package installed, run `python3 -m src.lint_figures` to list any problems.
 
 | Rule | What each figure needs | Basis |
 |---|---|---|
@@ -97,9 +99,9 @@ All report figures share one format, set in `src/figures.py`. With the plotting 
 | `resolution` | 300 dots per inch | PLOS |
 | `title-in-image` | Title and source in the caption, not the image | PLOS, Cambridge |
 | `text-size` | Text from 8 to 12 points | PLOS |
-| `font` | One font, DejaVu Sans | Project choice |
+| `font` | One font, Libre Franklin | Project choice |
 | `line-width` | Lines at least 1 point wide | Cambridge |
-| `contrast` | Contrast with white of 3 for lines and 4.5 for text | WCAG |
+| `contrast` | Contrast of 3 for lines and 4.5 for text against white or its opaque backing | WCAG |
 | `color-only` | Lines in a panel that differ by style or marker, not only color | Cambridge advice on color blindness, made stricter |
 | `background` | Plain white background | Cambridge |
 | `panel-letter` | A, B and so on at the start of each panel title | Both papers below |
@@ -111,7 +113,7 @@ All report figures share one format, set in `src/figures.py`. With the plotting 
 | `caption` | Alt text and a caption that describes each panel letter | PLOS |
 | `file` | A saved image with the right size, drawn by a `src/plot_*.py` module | Reproducibility |
 
-The limits come from the [PLOS figure rules](https://journals.plos.org/plosone/s/figures), the [Cambridge artwork guide](https://cambridge.org/core/services/authors/journals-artwork-guide) and WCAG contrast rules for [graphics](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html) and [text](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html). Journals differ, so check the target journal before submitting. PLOS also requires TIFF or EPS files and Arial, Times or Symbol. We keep PNG files for the web and DejaVu Sans because it comes with matplotlib and looks the same on every computer.
+The limits come from the [PLOS figure rules](https://journals.plos.org/plosone/s/figures), the [Cambridge artwork guide](https://cambridge.org/core/services/authors/journals-artwork-guide) and WCAG contrast rules for [graphics](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html) and [text](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html). Journals differ, so check the target journal before submitting. PLOS also requires TIFF or EPS files and Arial, Times or Symbol. We keep PNG files for the web. Libre Franklin is in [assets/fonts](../assets/fonts/OFL.txt) under the SIL Open Font License, so figures look the same on every computer.
 
 We also compared the format with figures in two published studies of Yellowstone-area elk: [Tallian et al. (2017)](https://qanr.usu.edu/wild/labs/macnulty-lab/files/tallian-et-al-2017-functional-ecology.pdf#page=5), Figs. 2 and 3, and a [2014 study of elk and wolf colonization](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0102330), Figs. 1 and 4. Both use lettered panels, labelled axes and no overall title in the image. Both also show 95% intervals around fitted lines. Our forecasts have no intervals yet, and this check does not look for them.
 
@@ -133,7 +135,7 @@ Predictions start in 2015. One-year predictions use the previous published pair.
 
 ### How growth and capacity trade off
 
-![Heatmap of training error for growth from 0 to 0.4 and capacity from 5,000 to 30,000 elk. A pale band of low error runs across every capacity.](../reports/fit_surface.png)
+![Contour map of training error for growth from 0 to 0.4 and capacity from 5,000 to 30,000 elk. A green band of low error runs across every capacity.](../reports/fit_surface.png)
 
 **Caption.** Increase in the total training error, 1995–2014, compared with the fitted parameters. The circle marks the fitted growth and capacity. The dashed line shows the best growth value for each capacity. Maximum kills and wolf loss stay at their fitted values.
 
@@ -283,7 +285,7 @@ python3 -m pip install -r requirements-pdf.txt
 python3 -m src.report_pdf
 ```
 
-The file is saved as `build/loba-report.pdf`. Git ignores that folder, so drafts are not committed. Pandoc reads the Markdown and Typst lays out the pages. The first command installs both.
+The file is saved as `build/lupus-report.pdf`. Git ignores that folder, so drafts are not committed. Pandoc reads the Markdown and Typst lays out the pages. The first command installs both.
 
 The pages follow the style of an IEEE conference paper: two columns, a Times-style font, numbered sections and equations, and sources numbered in the order they are cited. We matched the style ourselves and did not use the official IEEE template. The title, authors and index terms are set at the top of `src/report_pdf.py`. A "Summary" section in the report becomes the abstract.
 
@@ -320,7 +322,8 @@ git diff --exit-code -- data/snow_comparison.csv
 git diff --exit-code -- reports/
 test -z "$(git ls-files --others --exclude-standard reports/)"
 python3 -m pip install -r requirements-plots.txt
-python3 -m unittest tests.test_lint_figures tests.test_plot_counts tests.test_plot_fit_surface tests.test_plot_forecasts tests.test_plot_scenarios
+python3 -m unittest tests.test_lint_figures tests.test_plot_counts tests.test_plot_fit_surface tests.test_plot_forecasts tests.test_plot_scenarios tests.test_reproduce
+python3 -m src.reproduce --figures
 python3 -m src.lint_figures
 python3 -m pip install -r requirements-pdf.txt
 python3 -m unittest tests.test_report_pdf

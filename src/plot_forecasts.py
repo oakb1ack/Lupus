@@ -2,7 +2,7 @@
 import csv
 from math import isnan, nan
 
-from src.figures import BLUE, INK, LINE, MUTED, ORANGE, PUBLISHED, panels, shade_gap, write
+from src.figures import INK, LAKE, LINE, MUTED, PUBLISHED, RUST, panels, shade_gap, write
 from src.validate import CUTOFF, ROOT, SPECIES
 
 PREDICTIONS = ROOT/'reports/predictions.csv'
@@ -10,8 +10,8 @@ FIGURE = ROOT/'reports/published_forecasts.png'
 # Line style and marker differ as well as color, so the lines work in black and white.
 STYLES = {
     'published': PUBLISHED,
-    'one_year': dict(label='One-year forecast', color=BLUE, linestyle='--', marker='s'),
-    'from_2014': dict(label=f'Forecast from {CUTOFF}', color=ORANGE, linestyle=':', marker='^'),
+    'one_year': dict(label='One-year forecast', color=LAKE, linestyle='--', marker='s'),
+    'from_2014': dict(label=f'Forecast from {CUTOFF}', color=RUST, linestyle=':', marker='^'),
 }
 
 
@@ -47,7 +47,8 @@ def draw(rows):
                         ha='center', va='center', color=MUTED, fontsize=9)
     ax.set_xticks(years)
     # Forecasts stay well above zero in the elk panel, which leaves room for the legend.
-    figure.axes[0].legend(loc='lower left', frameon=False, labelcolor=INK, handlelength=3.5)
+    figure.axes[0].legend(loc='lower left', facecolor='white', framealpha=1, edgecolor='none',
+                          labelcolor=INK, handlelength=3, fontsize=9.5, borderaxespad=.8)
     return figure
 
 

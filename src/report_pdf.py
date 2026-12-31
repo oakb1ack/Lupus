@@ -12,10 +12,10 @@ from src.report_references import REFERENCES
 from src.validate import ROOT
 
 REPORT = ROOT/'docs/REPORT.md'
-PDF = ROOT/'build/loba-report.pdf'
+PDF = ROOT/'build/lupus-report.pdf'
 REPOSITORY = 'https://github.com/oakb1ack/Lupus'
 TITLE = 'Simulated Effects of Fewer Wolves and Added Elk Removal in a Model of Yellowstone’s Northern Range'
-AUTHORS = 'Author names to be added'
+AUTHORS = 'Lupus contributors'
 INDEX_TERMS = 'Elk, population model, predator–prey model, sensitivity analysis, wolves, Yellowstone'
 # This section becomes the abstract. Until it is written, the opening note is used.
 ABSTRACT = 'Summary'
@@ -35,7 +35,7 @@ STYLE = r'''
 #set text(font: "STIXGeneral", size: 10pt, lang: "en")
 #set page(paper: "us-letter", columns: 2, margin: (top: .75in, bottom: 1in, x: .625in), footer: context [
   #set text(size: 8pt)
-  LOBA report, version REF #h(1fr) #counter(page).display()
+  Lupus report, version REF #h(1fr) #counter(page).display()
 ])
 #set columns(gutter: .25in)
 #set par(justify: true, first-line-indent: 1em, leading: .5em, spacing: .5em)

@@ -89,7 +89,10 @@ def check_figure(figure):
                                 f'{TEXT_SIZES[0]}–{TEXT_SIZES[1]}')
         if text.get_fontname() != FONT:
             yield 'font', f'{name} uses {text.get_fontname()}, should be {FONT}'
-        if (found := ratio(text, white[:3])) < TEXT_CONTRAST:
+        # Annotated heatmaps supply an opaque backing matching each cell.
+        patch = text.get_bbox_patch()
+        background = patch.get_facecolor() if patch is not None else white
+        if (found := ratio(text, background[:3] if background[3] == 1 else white[:3])) < TEXT_CONTRAST:
             yield 'contrast', f'{name} has contrast {found:.2f}, needs {TEXT_CONTRAST}'
         if not (frame.x0 <= box.x0 and box.x1 <= frame.x1
                 and frame.y0 <= box.y0 and box.y1 <= frame.y1):
